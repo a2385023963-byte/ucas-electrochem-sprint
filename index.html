@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>电化学原理及应用B · 九章闭卷冲刺（原版蓝紫UI · 线上冲刺版）</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-2: #eef4ff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --primary: #2563eb;
+    --primary-bg: #dbeafe;
+    --accent: #7c3aed;
+    --accent-bg: #f3e8ff;
+    --success: #059669;
+    --success-bg: #ecfdf5;
+    --warn: #d97706;
+    --warn-bg: #fffbeb;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --l1: #e11d48;
+    --l1-bg: #fff1f2;
+    --l1-bd: #fecdd3;
+    --l2: #d97706;
+    --l2-bg: #fffbeb;
+    --l2-bd: #fde68a;
+    --l3: #64748b;
+    --l3-bg: #f1f5f9;
+    --l3-bd: #cbd5e1;
+    --border: #e2e8f0;
+    --shadow: 0 6px 20px rgba(15, 23, 42, .07);
+    --radius: 14px;
+    color-scheme: light;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #26354d;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --primary: #60a5fa;
+    --primary-bg: #1e3a8a;
+    --accent: #a78bfa;
+    --accent-bg: #312159;
+    --success: #34d399;
+    --success-bg: #064e3b;
+    --warn: #fbbf24;
+    --warn-bg: #451a03;
+    --danger: #f87171;
+    --danger-bg: #450a0a;
+    --l1: #fb7185;
+    --l1-bg: #3b1220;
+    --l1-bd: #881337;
+    --l2: #fbbf24;
+    --l2-bg: #332208;
+    --l2-bd: #78350f;
+    --l3: #94a3b8;
+    --l3-bg: #182234;
+    --l3-bd: #475569;
+    --border: #334155;
+    --shadow: 0 6px 20px rgba(0, 0, 0, .35);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    min-height: 100vh;
+    overflow-wrap: anywhere;
+    overflow-x: clip;
+  }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button, select, input, textarea {
+    font: inherit;
+    color: inherit;
+    max-width: 100%;
+  }
+  button, summary, select, label { cursor: pointer; touch-action: manipulation; }
+  button {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background .15s, border-color .15s, color .15s, transform .12s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+  button:disabled { opacity: .42; cursor: default; }
+  button:focus-visible, summary:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 2.5px solid var(--primary);
+    outline-offset: 2px;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff !important;
+    border-color: transparent !important;
+    font-weight: 700;
+  }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.07); color: #fff !important; }
+  .btn-soft {
+    background: var(--surface-2);
+    color: var(--primary);
+    border-color: var(--border);
+  }
+  .btn-soft:hover:not(:disabled) { border-color: var(--primary); }
+  .btn-ok { background: var(--success-bg); color: var(--success); border-color: var(--success); }
+  .btn-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn); }
+  .btn-star { background: var(--surface); color: var(--warn); border-color: var(--border); }
+  .btn-star.starred { background: var(--warn-bg); color: var(--warn); border-color: var(--warn); font-weight: 700; }
+
+  /* Sticky Top Header + Sticky Nav (Original Blue-Purple UI) */
+  .top-sticky {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: var(--surface);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, .05);
+  }
+  header.site-header {
+    border-bottom: 1px solid var(--border);
+    padding: 11px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+  .badge {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    white-space: nowrap;
+    letter-spacing: .3px;
+  }
+  .brand h1 { font-size: 17px; font-weight: 800; line-height: 1.35; }
+  .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12.2px;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+  }
+  .pill-danger { background: var(--danger-bg); color: var(--danger); border-color: transparent; }
+  .pill-l1 { background: var(--l1-bg); color: var(--l1); border-color: var(--l1-bd); }
+  .pill-l2 { background: var(--l2-bg); color: var(--l2); border-color: var(--l2-bd); }
+  .pill-l3 { background: var(--l3-bg); color: var(--l3); border-color: var(--l3-bd); }
+  .pill-ok { background: var(--success-bg); color: var(--success); border-color: transparent; }
+  .pill-accent { background: var(--accent-bg); color: var(--accent); border-color: transparent; }
+
+  nav.top-nav {
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .nav-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 7px 18px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .nav-tab {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    padding: 7px 10px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .nav-tab:hover { background: var(--surface-2); color: var(--primary); border-color: var(--border); }
+  .nav-tab.train-tab:not(.active) { background: var(--surface-2); color: var(--primary); }
+  .nav-tab.active {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, .24);
+  }
+  .nav-tab em { font-style: normal; display: none; }
+
+  /* Main Container */
+  main {
+    max-width: 1160px;
+    margin: 20px auto 76px;
+    padding: 0 18px;
+  }
+  body.practicing main {
+    max-width: 920px;
+    margin-top: 14px;
+    padding-bottom: 168px;
+  }
+
+  /* Hero Banner (Original Blue-Purple Gradient) */
+  .hero-banner {
+    background: linear-gradient(118deg, #1d4ed8 0%, #2563eb 52%, #7c3aed 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 24px 28px;
+    box-shadow: 0 10px 28px rgba(37, 99, 235, .18);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    margin-bottom: 20px;
+  }
+  .hero-banner svg.hero-art {
+    position: absolute;
+    right: -12px;
+    bottom: -4px;
+    width: 390px;
+    max-width: 48%;
+    opacity: .22;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #dbeafe;
+    margin-bottom: 4px;
+  }
+  .hero-banner h2 { font-size: clamp(20px, 2.8vw, 26px); font-weight: 800; line-height: 1.35; margin-bottom: 8px; color: #fff; }
+  .hero-banner p.hero-sub { font-size: 13.8px; color: #e0ecff; margin-bottom: 13px; max-width: 780px; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+  .hero-tag {
+    background: rgba(255, 255, 255, .15);
+    border: 1px solid rgba(255, 255, 255, .28);
+    color: #fff;
+    padding: 4px 11px;
+    border-radius: 8px;
+    font-size: 12.4px;
+    font-weight: 700;
+  }
+  .hero-tag.hot { background: rgba(239, 68, 68, .28); border-color: rgba(254, 202, 202, .55); }
+  .prog-bar-wrap {
+    height: 11px;
+    background: rgba(255, 255, 255, .22);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 8px 0 6px;
+  }
+  .prog-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #38bdf8, #34d399);
+    width: 0%;
+    transition: width .35s ease;
+    border-radius: 999px;
+  }
+  .prog-meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12.8px;
+    font-weight: 700;
+    color: #eff6ff;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 15px; }
+  .hero-cta {
+    background: #fff;
+    color: #1d4ed8;
+    border-color: transparent;
+    padding: 9px 18px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .hero-cta:hover { background: #eff6ff; color: #1d4ed8; transform: translateY(-1px); }
+  .hero-ghost {
+    background: rgba(255, 255, 255, .15);
+    color: #fff;
+    border-color: rgba(255, 255, 255, .32);
+    padding: 9px 14px;
+    font-size: 13.5px;
+  }
+  .hero-ghost:hover { background: rgba(255, 255, 255, .24); color: #fff; border-color: #fff; }
+
+  /* Quick Launch Tool Grid */
+  .quick-tools {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 11px;
+    margin-bottom: 20px;
+  }
+  .tool-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 3px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 12px;
+    padding: 12px 14px;
+    box-shadow: var(--shadow);
+    color: var(--text);
+  }
+  .tool-card:hover { transform: translateY(-2px); border-color: var(--primary); color: var(--text); }
+  .tool-card.accent { border-left-color: var(--accent); }
+  .tool-card.success { border-left-color: var(--success); }
+  .tool-card.warn { border-left-color: var(--warn); }
+  .tool-card.l1 { border-left-color: var(--l1); }
+  .tool-card strong { font-size: 13.8px; color: var(--primary); }
+  .tool-card.accent strong { color: var(--accent); }
+  .tool-card.success strong { color: var(--success); }
+  .tool-card.warn strong { color: var(--warn); }
+  .tool-card.l1 strong { color: var(--l1); }
+  .tool-card span { font-size: 12.2px; color: var(--muted); font-weight: 500; }
+
+  /* Matrix Table Box (from Kinetics Blue-Purple UI) */
+  .matrix-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+  }
+  .matrix-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .matrix-head h3 { font-size: 16px; color: var(--primary); font-weight: 800; }
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    max-width: 100%;
+  }
+  table.matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 680px;
+  }
+  table.matrix th, table.matrix td {
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.55;
+  }
+  table.matrix th { background: var(--surface-2); font-weight: 800; }
+  table.matrix th.th-l1 { background: var(--l1-bg); color: var(--l1); }
+  table.matrix th.th-l2 { background: var(--l2-bg); color: var(--l2); }
+  table.matrix th.th-l3 { background: var(--l3-bg); color: var(--l3); }
+  table.matrix td.tbl-ch { width: 145px; background: var(--surface-2); }
+  .tbl-link {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 13.5px;
+    text-align: left;
+    justify-content: flex-start;
+  }
+  .tbl-link:hover { text-decoration: underline; }
+  .tbl-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .matrix-collapsed .table-scroll { display: none; }
+
+  /* Section Title & Chapter Grid Cards */
+  .section-title {
+    font-size: 16.5px;
+    font-weight: 800;
+    margin: 22px 0 12px;
+    padding-left: 11px;
+    border-left: 4px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+    transition: transform .15s ease;
+  }
+  .card:hover { transform: translateY(-2px); }
+  .card-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .ch-num {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--primary-bg);
+    color: var(--primary);
+  }
+  .ch-stat {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  .ch-stat.done { background: var(--success-bg); color: var(--success); }
+  .card h3 { font-size: 16px; margin-top: 6px; color: var(--text); font-weight: 800; }
+  .card-tiers { display: flex; flex-direction: column; gap: 5px; margin-top: 8px; font-size: 12.6px; line-height: 1.5; }
+  .ct-row { padding: 5px 9px; border-radius: 7px; border-left: 3px solid var(--border); }
+  .ct-row.l1 { background: var(--l1-bg); border-left-color: var(--l1); }
+  .ct-row.l2 { background: var(--l2-bg); border-left-color: var(--l2); }
+  .ct-row.accent { background: var(--surface-2); border-left-color: var(--primary); }
+  .ct-row.l3 { background: var(--l3-bg); border-left-color: var(--l3); color: var(--muted); }
+  .ct-row b { margin-right: 4px; }
+  .mini-bar-wrap { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; margin-top: 9px; }
+  .mini-bar { height: 100%; background: linear-gradient(90deg, var(--primary), var(--success)); width: 0%; transition: width .3s; }
+  .card-actions {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    align-items: center;
+  }
+  .link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .link-btn:hover { border-color: var(--primary); color: var(--primary); text-decoration: none; }
+
+  .extra-box {
+    margin-top: 22px;
+    background: var(--warn-bg);
+    border: 1px solid var(--l2-bd);
+    border-left: 4px solid var(--warn);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 13.4px;
+  }
+  .extra-box ul { margin: 7px 0 0 18px; }
+  .extra-box li { margin-bottom: 5px; }
+
+  /* ================= Practice / Drill View ================= */
+  .ch-strip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 2px 0 8px;
+    margin-bottom: 8px;
+    scrollbar-width: thin;
+  }
+  .ch-chip {
+    white-space: nowrap;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12.6px;
+    font-weight: 700;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .ch-chip:hover { border-color: var(--primary); color: var(--primary); }
+  .ch-chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .filter-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 14px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+  }
+  .filter-box summary {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    list-style: none;
+  }
+  .filter-box summary::-webkit-details-marker { display: none; }
+  .filter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .filter-grid select {
+    width: 100%;
+    padding: 7px 9px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+    font-size: 13px;
+  }
+  .filter-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 12.3px;
+    color: var(--muted);
+  }
+
+  .ch-brief {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+  }
+  .ch-brief summary {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .brief-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 10px 0 8px;
+  }
+  .brief-tile {
+    padding: 9px 11px;
+    border-radius: 9px;
+    font-size: 12.8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .brief-tile b { display: block; margin-bottom: 3px; font-size: 12.5px; }
+  .brief-tile.t1 { background: var(--l1-bg); border-color: var(--l1-bd); }
+  .brief-tile.t1 b { color: var(--l1); }
+  .brief-tile.t2 { background: var(--l2-bg); border-color: var(--l2-bd); }
+  .brief-tile.t2 b { color: var(--l2); }
+  .brief-tile.t3 { background: var(--surface-2); border-color: var(--border); }
+  .brief-tile.t3 b { color: var(--primary); }
+  .sec-route { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .sec-btn {
+    font-size: 12.2px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .sec-btn.active { background: var(--primary-bg); color: var(--primary); border-color: var(--primary); font-weight: 700; }
+
+  .warm-box {
+    margin-top: 9px;
+    padding: 8px 12px;
+    background: var(--surface-2);
+    border-radius: 10px;
+    font-size: 13.2px;
+  }
+  .warm-box summary { color: var(--primary); font-size: 13.2px; }
+  .warm-box ol { margin: 8px 0 8px 20px; }
+  .warm-box li { margin-bottom: 4px; }
+
+  /* Tracker bar */
+  .tracker {
+    margin: 8px 0 10px;
+    font-size: 13px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .tracker-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .tracker progress {
+    width: 100%;
+    height: 7px;
+    margin-top: 5px;
+    accent-color: var(--primary);
+    border-radius: 999px;
+  }
+
+  /* Study Card (Original Blue-Purple Flashcard) */
+  #studyCard {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .card-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 8px;
+  }
+  .meta-left { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .seq-badge {
+    font-family: Consolas, monospace;
+    font-size: 12.2px;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--surface-2);
+    padding: 3px 8px;
+    border-radius: 7px;
+  }
+  .q-sec-label { font-size: 12.8px; color: var(--muted); margin-bottom: 4px; }
+  #studyCard h2.q-title { font-size: clamp(18px, 2.5vw, 22px); font-weight: 800; color: var(--text); margin-bottom: 10px; line-height: 1.4; }
+  .q-prompt {
+    font-size: 16px;
+    line-height: 1.85;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin-bottom: 13px;
+  }
+  .q-prompt p { margin: 3px 0; }
+  .q-prompt p.num-item { padding-left: 4px; }
+
+  /* Source & Location Tags */
+  .src-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 10px 0 12px;
+    align-items: center;
+  }
+  .src-btn {
+    font-size: 12.6px;
+    padding: 6px 11px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .src-btn:hover { border-color: var(--primary); background: var(--primary-bg); text-decoration: none; }
+  .src-btn.audio-btn { background: var(--accent-bg); color: var(--accent); border-color: transparent; }
+  .src-btn.audio-btn:hover { border-color: var(--accent); }
+  .loc-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12.4px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .loc-tag.loc-audio { background: var(--accent-bg); color: var(--accent); border-color: transparent; }
+  .loc-tag.loc-slide { background: var(--surface-2); color: var(--primary); }
+
+  /* Sub-details inside Study Card */
+  .card-fold {
+    margin: 10px 0;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 13px;
+  }
+  .card-fold summary { font-size: 13.4px; font-weight: 700; color: var(--primary); }
+  .pages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+    margin: 10px 0 6px;
+  }
+  .thumb-btn {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+    padding: 7px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+  }
+  .thumb-btn img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.415;
+    object-fit: contain;
+    border-radius: 6px;
+    background: #fff;
+    border: 1px solid var(--border);
+  }
+  .thumb-btn small { font-size: 11.5px; color: var(--muted); margin-top: 4px; display: block; }
+
+  .notes-area {
+    width: 100%;
+    min-height: 84px;
+    margin-top: 8px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    resize: vertical;
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+
+  .reveal-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .reveal-btn {
+    padding: 10px 22px;
+    font-size: 15px;
+    min-width: 170px;
+  }
+
+  /* Answer Area & Pure Offline Formulas (Original Blue-Purple Style) */
+  .answer-box {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 2px dashed var(--border);
+    animation: fadeIn .16s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .answer-box h3 {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--primary);
+    padding-left: 10px;
+    border-left: 4px solid var(--accent);
+    margin-bottom: 12px;
+  }
+  .answer-body p { font-size: 15.5px; line-height: 1.9; margin: 7px 0; }
+  .answer-body p.num-item {
+    padding: 4px 10px;
+    background: var(--bg);
+    border-radius: 8px;
+    border-left: 3px solid var(--primary);
+    margin: 7px 0;
+  }
+  .answer-body p.box-fix {
+    background: var(--warn-bg);
+    border: 1px solid var(--l2-bd);
+    border-left: 4px solid var(--warn);
+    color: var(--text);
+    padding: 9px 13px;
+    border-radius: 9px;
+    font-size: 14px;
+    margin: 10px 0;
+  }
+
+  /* Pure HTML/CSS Formulas - Zero LaTeX, Zero Overflow */
+  .formula {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 9px;
+    padding: 11px 15px;
+    margin: 10px 0;
+    overflow-x: auto;
+    max-width: 100%;
+    font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+    font-size: 16.5px;
+    line-height: 2.05;
+    color: var(--text);
+    scrollbar-width: thin;
+  }
+  .f-num {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    font-weight: 800;
+    color: var(--primary);
+    font-size: 14px;
+    margin-right: 4px;
+  }
+  .math-inline {
+    font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+    font-size: 1.05em;
+    background: var(--surface-2);
+    color: var(--primary);
+    padding: 1px 5px;
+    border-radius: 5px;
+    display: inline;
+    line-height: 1.85;
+  }
+  .math-rm, .math-fn { font-style: normal; font-family: "Cambria Math", "Times New Roman", serif; }
+  .math-fn { font-weight: 600; }
+  sub, sup { line-height: 0; font-size: .76em; }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 3px;
+    line-height: 1.18;
+    font-size: .92em;
+  }
+  .frac > span:first-child { border-bottom: 1.3px solid currentColor; padding: 0 5px 2px; }
+  .frac > span:last-child { padding: 2px 5px 0; }
+  .sqrt { display: inline-flex; align-items: baseline; white-space: nowrap; }
+  .sqrt-sym { font-size: 1.06em; margin-right: 1px; }
+  .sqrt-body { border-top: 1.25px solid currentColor; padding: 0 3px; }
+  .math-overbar { border-top: 1.25px solid currentColor; padding-top: 1px; display: inline-block; line-height: 1.1; }
+  .big-paren { font-size: 1.45em; vertical-align: middle; font-weight: 300; margin: 0 1px; }
+
+  .key-box {
+    margin: 14px 0;
+    background: var(--success-bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--success);
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 14.2px;
+  }
+  .key-box b { color: var(--success); margin-right: 6px; }
+
+  .fig-box {
+    margin: 13px 0;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    text-align: center;
+  }
+  .fig-box img { max-width: 100%; height: auto; border-radius: 8px; display: block; margin: 0 auto; }
+  .fig-box small { display: block; margin-top: 6px; color: var(--muted); font-size: 12.4px; }
+
+  .variant-box {
+    margin: 13px 0;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    padding: 13px 15px;
+  }
+  .variant-box .v-head { font-size: 13px; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+  .variant-box .v-q { font-size: 14.8px; font-weight: 600; margin-bottom: 8px; }
+  .variant-box details { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; }
+  .variant-box summary { font-size: 13.4px; font-weight: 700; color: var(--accent); }
+  .variant-ans { margin-top: 8px; }
+
+  .err-panel {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .err-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13.4px; font-weight: 700; }
+  .err-row select {
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 13px;
+  }
+
+  /* Tail Panels below Study Card */
+  .tail-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-top: 12px;
+    box-shadow: var(--shadow);
+  }
+  .tail-panel summary { font-size: 14px; font-weight: 700; color: var(--primary); }
+  .ev-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .ev-card {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 13.2px;
+  }
+  .ev-card p { margin-top: 6px; }
+
+  .q-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+  .q-row {
+    width: 100%;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 9px 11px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .q-row:hover { border-color: var(--primary); background: var(--surface-2); }
+  .q-row.selected { background: var(--primary-bg); border-color: var(--primary); }
+  .q-row-main { flex: 1; min-width: 0; }
+  .q-row-title { font-weight: 700; font-size: 13.8px; color: var(--text); display: block; }
+  .q-row-sub { font-size: 12px; color: var(--muted); display: block; margin-top: 2px; }
+  .q-row .st-pill { margin-left: auto; flex-shrink: 0; }
+
+  /* FIXED BOTTOM PRACTICE DOCK (Always Visible & Clickable Without Scrolling!) */
+  #drillDock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 95;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -6px 24px rgba(15, 23, 42, .12);
+    padding: 9px 14px calc(9px + env(safe-area-inset-bottom));
+  }
+  [data-theme="dark"] #drillDock { box-shadow: 0 -6px 24px rgba(0, 0, 0, .45); }
+  #drillDock[hidden] { display: none !important; }
+  .dock-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .dock-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .dock-row button { min-height: 42px; font-size: 13.8px; padding: 6px 12px; white-space: nowrap; }
+  .dock-row .dock-grow { flex: 1; }
+  .dock-grades { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  .dock-grades button { min-height: 40px; font-size: 13.5px; padding: 6px 6px; }
+  .dock-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .dock-nav button { min-height: 38px; padding: 5px 14px; font-size: 13.5px; }
+  .dock-pos {
+    font-size: 12.6px;
+    color: var(--muted);
+    font-weight: 700;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Syllabus & Index Views */
+  .ch-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+    scroll-margin-top: 120px;
+  }
+  .ch-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border);
+    margin-bottom: 12px;
+  }
+  .ch-section-head h2 { font-size: 19px; color: var(--primary); font-weight: 800; }
+  .sec-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+
+  /* Modals */
+  dialog {
+    width: min(680px, 94vw);
+    max-height: 90dvh;
+    margin: auto;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    color: var(--text);
+    padding: 18px 20px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, .3);
+  }
+  dialog::backdrop { background: rgba(15, 23, 42, .55); backdrop-filter: blur(3px); }
+  .dlg-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .dlg-head h3 { font-size: 16.5px; color: var(--primary); font-weight: 800; }
+  #searchInput {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    font-size: 14.5px;
+    margin-bottom: 9px;
+  }
+  .search-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-bottom: 10px; }
+  .search-filters select {
+    padding: 7px 8px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+    font-size: 13px;
+  }
+  #searchResults { max-height: 52dvh; overflow-y: auto; }
+  #viewerModal { width: min(96vw, 1100px); max-height: 95dvh; padding: 14px; }
+  #viewerTools { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  #viewerCanvas {
+    height: calc(90dvh - 115px);
+    overflow: auto;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-align: center;
+  }
+  #viewerImg { vertical-align: top; cursor: zoom-in; }
+  #audioModal audio { width: 100%; margin: 12px 0; }
+
+  #toast {
+    position: fixed;
+    bottom: 124px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 13.2px;
+    font-weight: 600;
+    z-index: 120;
+    pointer-events: none;
+    max-width: 90vw;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .25);
+  }
+  #toast:empty { display: none; }
+  [hidden] { display: none !important; }
+  .keys-hint { text-align: center; font-size: 12px; color: var(--muted); margin-top: 12px; }
+
+  /* Responsive Mobile (390x844 Zero Overflow) */
+  @media (max-width: 780px) {
+    header.site-header { padding: 9px 12px; gap: 7px; }
+    .brand h1 { font-size: 14.5px; }
+    .badge { font-size: 11px; padding: 3px 8px; }
+    .controls { gap: 5px; }
+    .controls .pill-danger { display: none; }
+    .controls button, .controls .pill { font-size: 11.8px; padding: 4px 8px; }
+    .nav-inner { padding: 6px 10px; gap: 5px; }
+    .nav-tab { padding: 6px 4px; font-size: 12.5px; }
+    .nav-tab span { display: none; }
+    .nav-tab em { display: inline; }
+    main { padding: 0 11px; margin: 12px auto 60px; }
+    body.practicing main { padding: 0 11px 168px; }
+    .hero-banner { padding: 16px 15px; border-radius: 15px; }
+    .hero-banner h2 { font-size: 19px; }
+    .hero-banner p.hero-sub { font-size: 12.8px; }
+    .hero-tag { font-size: 11.4px; padding: 3px 8px; }
+    .quick-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .tool-card { padding: 10px 11px; }
+    .tool-card strong { font-size: 13px; }
+    .tool-card span { font-size: 11.5px; }
+    .grid { grid-template-columns: 1fr; gap: 12px; }
+    .matrix-box { padding: 13px 12px; }
+    .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .brief-grid, .ev-grid { grid-template-columns: 1fr; }
+    #studyCard { padding: 15px 14px; }
+    #studyCard h2.q-title { font-size: 18px; }
+    .q-prompt { font-size: 15px; padding: 10px 12px; }
+    .answer-body p { font-size: 14.8px; }
+    .formula { font-size: 15px; padding: 9px 10px; }
+    .pages-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .ch-section { padding: 14px 13px; }
+    .keys-hint { display: none; }
+    #drillDock { padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
+    .dock-row button { min-height: 40px; font-size: 13px; padding: 5px 8px; }
+    .dock-grades button { min-height: 38px; font-size: 12.8px; padding: 5px 4px; }
+    .dock-nav button { min-height: 36px; font-size: 12.8px; padding: 4px 10px; }
+    .search-filters { grid-template-columns: 1fr; }
+    .reveal-btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="top-sticky">
+  <header class="site-header">
+    <div class="brand">
+      <span class="badge">国科大 · 闭卷冲刺 · 线上版</span>
+      <h1>电化学原理及应用B · 九章闭卷冲刺</h1>
+    </div>
+    <div class="controls">
+      <span class="pill pill-danger">📅 2027-01-08 10:25 教二楼104</span>
+      <span class="pill" id="overallPill">已会 0 / 76 题</span>
+      <button id="favQuickBtn" class="btn-star" title="专刷收藏难题">⭐ 收藏 0</button>
+      <button id="searchBtn" title="搜索题目、公式或校误 (/)">🔍 搜索</button>
+      <button id="themeBtn">🌙 夜间</button>
+    </div>
+  </header>
+  <nav class="top-nav" aria-label="主导航">
+    <div class="nav-inner">
+      <button class="nav-tab active" data-tab="overview"><span>01　📊 冲刺总览</span><em>总览</em></button>
+      <button class="nav-tab train-tab" data-tab="drill"><span>02　🎯 逐题试写</span><em>🎯 试写</em></button>
+      <button class="nav-tab" data-tab="syllabus"><span>03　📖 分章重点</span><em>重点</em></button>
+      <button class="nav-tab" data-tab="atlas"><span>04　📄 课件定位</span><em>定位</em></button>
+    </div>
+  </nav>
+</div>
+
+<main id="app"></main>
+<div id="drillDock" hidden></div>
+<div id="toast" role="status"></div>
+
+<dialog id="searchModal">
+  <div class="dlg-head"><h3>🔍 全局搜索题目 / 公式 / 校误</h3><button onclick="by('searchModal').close()">✕ 关闭</button></div>
+  <input id="searchInput" type="search" placeholder="输入关键词、S55、Tafel、过渡时间、校误…" oninput="runSearch()">
+  <div class="search-filters">
+    <select id="sCh" aria-label="章节" onchange="runSearch()"></select>
+    <select id="sTy" aria-label="题型" onchange="runSearch()">
+      <option value="">全部题型</option>
+      <option>简答</option><option>问答</option><option>计算</option><option>作图</option>
+    </select>
+    <select id="sEv" aria-label="依据" onchange="runSearch()">
+      <option value="">全部依据</option>
+      <option value="明">录音明确</option><option value="补">课件补充</option><option value="疑">听辨待核</option>
+    </select>
+  </div>
+  <div id="searchResults"></div>
+</dialog>
+
+<script>
+const IS_ONLINE = true;
+const Ch = [null,{"t":"电化学体系——电化学池","s":["电化学池基本要素","电化学电极","电极反应","电化学体系内的电荷传输"],"b":"三要素、三电极分工、两套分类","m":"由受力写迁移率，联立扩散系数","g":"接测压回路，认膜与液接界","h":"迁移数和银电极浓度分布 · S49–55","a":"体系、电极分工、pH 结构排障、分类和三种运动都要能说写。","d":"S23 用复合电极示范。加练参比换算、钒电池电势。","u":"仅确认说了 pH 电极，未确认限定复合型。","pre":["参比电极","离子迁移率","外电路由哪种粒子传电","阳极总发生什么反应","电场是电势梯度的几倍","从电场力等于摩擦阻力写到 D 和 u 的关系"],"res":["用于给工作电极提供稳定电势基准的电极。","单位场强下离子的稳态漂移速度。","电子","氧化","−1","先写 ze₀E＝6πηrv，再写 u＝v÷E、D＝RTu÷(zF)。"],"n":14},{"t":"电极电势","s":["电极电势的化学热力学基础","电化学势","原电池电动势","液-液界面电势差","能斯特方程"],"b":"电势来源、界面平衡与参比","m":"组合电势、活度改变的方向和大小","g":"勾画金属、氢气、变价离子三例","h":"溶剂重组长推导、液接细算 · S23–27、65–73","a":"会说来源与测量，三例画步骤，解释配位降势、电场做功和能斯特两项。","d":"三例采用课件能量阶梯。再练变价电势加权。","u":"具体图名和变价元素未听清。08:02–08:11 所指内容不明。","pre":["电化学势","原电池电动势","电势差测量需要什么基准","纯固体标准态活度","组合电势按什么加权","画铁的能量阶梯第一步"],"res":["带电粒子的化学势与电势能之和。","可逆开路条件下正负两极电势之差。","参比电极","1","转移电子数","Fe 固体升华到气态，箭头向上 3.64 eV。"],"n":20},{"t":"电极界面双电层","s":["双电层的成因和特征","双电层理论模型","电极特异性吸附","双电层与超级电容器","胶体 Zeta 电位","半导体表面的双电层"],"b":"成因、内外面、零电荷与空间电荷","m":"S37 模型，S57 电容和能量","g":"画电势、浓度、电容，讲第一思考题","h":"全微分证明、电毛细细节 · S21–26、44–53","a":"把推导变成图像，解释浓度、电势、温度的作用。掌握超级电容与半导体。","d":"扩散模型对照 S17–37，作业匹配 S37。第一思考题来自 S64。","u":"模型全名、作业原句和“30”的单位未听清。三模型作图是训练建议。","pre":["零电荷电位","微分电容","一价盐浓度增大百倍，屏蔽长度变几倍","反离子在带电面附近如何变化","串联由哪一项主导","写 S37 的第一行"],"res":["电极表面自由电荷密度为零时的电位。","界面电荷对相应电势降的导数。","十分之一","富集","较小电容","先写微分电容定义，再用 Boltzmann 分布联系电位与离子浓度。"],"n":18},{"t":"电极反应动力学","s":["电极反应动力学基本概念","电极反应活化能","Butler–Volmer 电极动力学方程","复杂电极反应动力学","半导体电极极化电流"],"b":"势垒、两交点、三种近似条件","m":"S55 拟合，S58–60 三区，S61 单原子","g":"读极化图、效率和半导体电流","h":"Morse、复杂反应细推 · S13–20、67–75","a":"回看所有作业、练习、例题。能估单原子电子数，看图解释极化与效率。","d":"小过电势约 10 mV。Cu、Pt 与具体参数来自课件。","u":"21:26 支持“效率必须考虑”，不能据此称必考。N、P 测试名与方向听辨不清。","pre":["交换电流","过电势","阴极还原电流取何号","正移使还原势垒怎样变","高电流平台能否拟合 Tafel","写 S55 作图第一行"],"res":["平衡时任一方向分电流的幅值。","电极电势减平衡电势。","正","升高","不能","删去平台点，以 η 的伏特数作横轴，电流微安数的自然对数作纵轴。"],"n":22},{"t":"电极反应的传质过程","s":["传质基础理论","电势阶跃技术","恒电流技术","旋转圆盘电极"],"b":"通量三项、两定律、浓差极化","m":"S49、55、66 和 Cottrell 反算","g":"恒流氧化图、超微电极稳态","h":"旋转圆盘与环盘 · S67–70","a":"能写通量、简单方程、超微电极优势，复习恒流练习与作业，两段时间合计。","d":"S66 铅镉数据与 S55 氧化作图按原题补齐。","u":"录音未辨清各方程全名、金属种类和具体秒数。","pre":["扩散通量","过渡时间","恒势扩散电流随时间的幂次","恒流翻倍，τ 变几倍","第二波宽度能否直接开方","写 S55 表面反应物浓度"],"res":["单位时间穿过单位面积的扩散物质的量。","恒流下表面反应物首次耗尽所需时间。","−½","四分之一","不能","初始 R 浓度乘以一减根号下 t 与 τ 的比。"],"n":17},{"t":"伏安检测技术","s":["脉冲伏安法","线性伏安法","循环伏安法"],"b":"可逆边界、脉冲取样、回扫原料","m":"普通脉冲电流、半波参数","g":"脉冲平台、LSV 出峰、CV a–h","h":"准可逆解析与耦联图 · S14–18、43–45","a":"能画普通脉冲曲线、写式和讲实验，解释 LSV 出峰，给 CV 图能认阶段。","d":"原图 S37 为 a–h。加练半波、峰电流反算。","u":"28:37–28:39 未确认脉宽上限。31:37–31:48 弱化精确复画，仍要识图。","pre":["半波电势","循环伏安法","脉冲间需恢复什么","LSV 峰顶对应哪一量最大","CV 转向时电流是否立即反号","写普通脉冲电流的分子"],"res":["达到极限电流一半时的电势。","电极电势按三角波往返扫描并记录电流的技术。","初始浓度场","表面浓度梯度幅值","不一定","同一取样延时的 Cottrell 极限电流。"],"n":11},{"t":"电化学交流阻抗检测技术","s":["电极体系的电学性质","交流电基本概念","电化学交流阻抗基础理论"],"b":"三前提、等效电路串并联","m":"写 Zf，两频点反算 Rct、i₀、k⁰、D","g":"Nyquist 半圆和低频斜线","h":"卷积积分和完整化简 · S29–33、42–44","a":"写法拉第阻抗，用频率解释虚部和扩散距离，回看新发作业。","d":"S23–24 明列因果、稳定、线性。两点题匹配 PDF 第 12 页右下。","u":"第三项语音不清。作业页脚未辨明，[49] 按位置标，未听到指定题号。","pre":["法拉第阻抗","Warburg 阻抗","角频率等于频率乘什么","扩散尾斜率","高频总阻抗趋于什么","把模和相角转成实部"],"res":["电极反应支路的交流电势扰动与法拉第电流响应之比。","由扩散传质产生的阻抗。","2π","1","溶液电阻","模除以根号下 1 加相角正切的平方。"],"n":13},{"t":"电化学腐蚀与防护","s":["电化学腐蚀电池","析氢和吸氧腐蚀","腐蚀的评价和检测","金属防腐"],"b":"两类阴极反应、影响因素与测量原理","m":"氧电势与频移、失重换算","g":"阴极保护接线、S47 钝化图","h":"其他防护手段 · S49–53","a":"两种腐蚀及影响因素，仪器用途与频率测质量，阴极保护，结合图描述阳极钝化。","d":"对照 S36 噪声与 S39–41 微天平，建议自行标出四段。","u":"工作站功能、仪器全名听不清，未确认要求默画全图。首张幻灯片为 S3。","pre":["阴极保护","阳极钝化","缺氧区常是哪一极","牺牲锌发生什么","刚性增重时谐振频率怎样变","写 S47 图的坐标与首段"],"res":["使被保护金属阴极极化以减慢溶解的技术。","阳极极化使表面成膜并显著降低溶解速率的现象。","阳极","氧化溶解","下降","横轴 φ，纵轴 i，活化区先升至致钝峰。"],"n":13},{"t":"电化学技术与环境保护","s":["电化学水处理技术","电化学合成","电化学检测"],"b":"按 S2 列方法，各说一句原理","m":"配平电极反应与法拉第电量","g":"分离路线、絮凝与传感器读数","h":"合成细例与检测应用 · S33–44","a":"无可确认的第九章点名。只把开头半句列为待核。","d":"独立用第九章扫描件。先练水处理，再补合成与检测。","u":"00:00–00:15 疑似水处理，不能确认范围。录音结尾未点名本章也不构成免考。","pre":["间接氧化","电吸附","电渗析靠什么选择性放行","电气浮靠什么","铁碳内电解哪极溶出","写电芬顿阴极第一步"],"res":["先电生氧化剂再由其氧化污染物。","利用带电界面双层富集离子实现分离。","离子交换膜","微气泡","铁阳极","O₂＋2H⁺＋2e⁻→H₂O₂。"],"n":11}];
+const Q = [{"id":"1-1","c":1,"s":1,"ty":"简答","ev":"明","time":"0119-0203","src":[[3,["S10"]],[1,["S3","S4"]]],"t":"电化学池的三个基本要素","q":"画出锌铜原电池，写出每个部分传什么、哪里发生反应。","qH":"<p>画出锌铜原电池，写出每个部分传什么、哪里发生反应。</p>","aH":"<p class=\"num-item\">① 两个接触电解质的电极，空间分开的氧化、还原反应在界面交换电荷。</p><p class=\"num-item\">② 至少一种离子导电的电解质，提供内电路。</p><p class=\"num-item\">③ 连接两极的外电路，提供电子通道。</p><p>放电时 Zn 失电子，电子经外电路到 Cu，铜离子在铜极得电子。盐桥靠离子迁移维持两侧电中性。</p>","aTxt":"① 两个接触电解质的电极，空间分开的氧化、还原反应在界面交换电荷。② 至少一种离子导电的电解质，提供内电路。③ 连接两极的外电路，提供电子通道。放电时 Zn 失电子，电子经外电路到 Cu，铜离子在铜极得电子。盐桥靠离子迁移维持两侧电中性。","k":"两界面 · 离子通路 · 电子通路","v":"只断开盐桥，导线仍通，能持续放电吗？","rH":"<p>不能。电荷积累形成反向电场，持续法拉第电流停止。</p>","rTxt":"不能。电荷积累形成反向电场，持续法拉第电流停止。","longH":"","fig":""},{"id":"1-2","c":1,"s":1,"ty":"计算","ev":"补","time":"-","src":[[2,["S5","S6","S7"]]],"t":"电池符号与全钒电压","q":"写出锌铜电池符号。酸性全钒电池两电对标准还原电势为 +1.00、−0.26 V，判正负极并求电动势。","qH":"<p>写出锌铜电池符号。酸性全钒电池两电对标准还原电势为 +1.00、−0.26 V，判正负极并求电动势。</p>","aH":"<p>Zn｜Zn²⁺‖Cu²⁺｜Cu。单竖线分相，双竖线为盐桥。放电时负极氧化、正极还原。</p><p>正极 VO₂⁺/VO²⁺，负极 V³⁺/V²⁺。<span class=\"math-inline\">E<sup>°</sup> = 1.00−(−0.26) = 1.26 <span class=\"math-rm\">V</span></span>。</p><p class=\"box-fix\">校误 · S6 把两组电势对调了，按还原电势配对。</p>","aTxt":"Zn｜Zn²⁺‖Cu²⁺｜Cu。单竖线分相，双竖线为盐桥。放电时负极氧化、正极还原。正极 VO₂⁺/VO²⁺，负极 V³⁺/V²⁺。E° = 1.00−(−0.26) = 1.26 V。校误 · S6 把两组电势对调了，按还原电势配对。","k":"右减左 · 高电势还原","v":"电解池的阴极是什么极？","rH":"<p>阴极仍还原，接外电源负极。正负由极性定，阴阳由反应定。</p>","rTxt":"阴极仍还原，接外电源负极。正负由极性定，阴阳由反应定。","longH":"","fig":""},{"id":"1-3","c":1,"s":2,"ty":"问答","ev":"明","time":"0211-0232","src":[[3,["S12"]],[4,["S13"]],[5,["S17","S18"]]],"t":"三电极怎样接线","q":"为什么工作电极可多种多样，而辅助和参比电极有共同要求？画出电流与测压回路。","qH":"<p>为什么工作电极可多种多样，而辅助和参比电极有共同要求？画出电流与测压回路。</p>","aH":"<p>工作电极承担待测反应，按体系选材料、面积和表面。</p><p>工作－辅助通电流。辅助电极面积大、极化小，可用惰性或参与反应的电极，必要时隔开副产物。</p><p>工作－参比测电势，参比支路近乎无电流。参比应</p><p class=\"num-item\">① 可逆、服从能斯特关系，</p><p class=\"num-item\">② 稳定、重现好、温度影响小，</p><p class=\"num-item\">③ 便于维护，</p><p class=\"num-item\">④ 无干扰副反应。</p>","aTxt":"工作电极承担待测反应，按体系选材料、面积和表面。工作－辅助通电流。辅助电极面积大、极化小，可用惰性或参与反应的电极，必要时隔开副产物。工作－参比测电势，参比支路近乎无电流。参比应① 可逆、服从能斯特关系，② 稳定、重现好、温度影响小，③ 便于维护，④ 无干扰副反应。","k":"通流与测压分离 · 参比稳定","v":"若让参比承担大电流会怎样？","rH":"<p>参比极化，基准漂移，测得的工作电极电势失真。</p>","rTxt":"参比极化，基准漂移，测得的工作电极电势失真。","longH":"","fig":""},{"id":"1-4","c":1,"s":2,"ty":"作图","ev":"明","time":"0240-0306","src":[[6,["S23","S21","S22","S24"]]],"t":"pH 电极结构与故障","q":"以 S23 复合电极为例，从样液向两侧标出界面。响应慢、漂移、完全失效各查哪里？","qH":"<p>以 S23 复合电极为例，从样液向两侧标出界面。响应慢、漂移、完全失效各查哪里？</p>","aH":"<p>写链图 Ag｜AgCl｜KCl‖样液｜玻璃膜｜内液 HCl｜AgCl｜Ag。</p><p class=\"num-item\">① 水化玻璃敏感膜响应 H⁺ 活度，内液保持恒定。</p><p class=\"num-item\">② 外参比经液接界与样液相通。</p><p class=\"num-item\">③ 高阻测压，标液校准。</p><p>排查建议 · 干膜或污染使响应慢，液接界堵塞、参比液不足会漂移，膜破裂或接线故障可使响应失常。</p>","aTxt":"写链图 Ag｜AgCl｜KCl‖样液｜玻璃膜｜内液 HCl｜AgCl｜Ag。① 水化玻璃敏感膜响应 H⁺ 活度，内液保持恒定。② 外参比经液接界与样液相通。③ 高阻测压，标液校准。排查建议 · 干膜或污染使响应慢，液接界堵塞、参比液不足会漂移，膜破裂或接线故障可使响应失常。","k":"敏感膜 · 内参比 · 外参比 · 液接界","v":"氟离子选择电极换用了什么敏感元件？","rH":"<p>LaF₃ 晶体膜。先看选择性膜，再辨别内、外参比。</p>","rTxt":"LaF₃ 晶体膜。先看选择性膜，再辨别内、外参比。","longH":"","fig":""},{"id":"1-5","c":1,"s":2,"ty":"简答","ev":"补","time":"-","src":[[5,["S19","S20"]],[6,["S21","S22"]],[7,["S25"]]],"t":"参比标尺与制备讨论","q":"按 S25 概述两种参比电极的构成。测得 +0.300 V vs 饱和 Ag/AgCl，换成 SCE 标尺。","qH":"<p>按 S25 概述两种参比电极的构成。测得 +0.300 V vs 饱和 Ag/AgCl，换成 SCE 标尺。</p>","aH":"<p class=\"num-item\">① 银丝表面生成 AgCl 层，浸入定浓度 KCl。</p><p class=\"num-item\">② 金属汞接触甘汞与 KCl，饱和型保持 KCl 饱和，均经液接界接通。</p><p class=\"box-fix\">校误 · S22 甘汞式右端漏系数。</p><div class=\"formula\"><span class=\"math-rm\">Hg<sub>2</sub>Cl<sub>2</sub>+2e<sup>−</sup> ⇌ 2Hg+2Cl<sup>−</sup></span></div><p>按课件给值，先加原参比再减新参比，<span class=\"math-inline\">0.300 + 0.197−0.242 = 0.255 <span class=\"math-rm\">V</span></span>。</p>","aTxt":"① 银丝表面生成 AgCl 层，浸入定浓度 KCl。② 金属汞接触甘汞与 KCl，饱和型保持 KCl 饱和，均经液接界接通。校误 · S22 甘汞式右端漏系数。Hg2Cl2+2e− ⇌ 2Hg+2Cl−按课件给值，先加原参比再减新参比，0.300 + 0.197−0.242 = 0.255 V。","k":"氯离子活度固定 · 统一标尺","v":"标准氢电极为什么用铂黑？","rH":"<p>提供大活性面积，促进氢反应交换，易建立可逆平衡。</p>","rTxt":"提供大活性面积，促进氢反应交换，易建立可逆平衡。","longH":"","fig":""},{"id":"1-6","c":1,"s":3,"ty":"简答","ev":"明","time":"0310-0328","src":[[7,["S28"]],[8,["S29","S30","S31","S32"]]],"t":"三类可逆电极怎么分","q":"按本课分类，给 Zn、Ag/AgCl、Pt｜Fe³⁺,Fe²⁺ 和氢电极归类。","qH":"<p>按本课分类，给 Zn、Ag/AgCl、Pt｜Fe³⁺,Fe²⁺ 和氢电极归类。</p>","aH":"<p>第一类，金属与自身离子或汞齐，如 Zn｜Zn²⁺。</p><p>第二类，金属、难溶盐及同阴离子溶液或金属氧化物，如 Ag｜AgCl｜Cl⁻。</p><p>第三类，同种离子不同价态的氧化还原对或气体电极，如铂载铁离子对、氢电极。</p><p>判可逆性还要看测量条件下表面组成与电势能否及时满足能斯特关系。</p>","aTxt":"第一类，金属与自身离子或汞齐，如 Zn｜Zn²⁺。第二类，金属、难溶盐及同阴离子溶液或金属氧化物，如 Ag｜AgCl｜Cl⁻。第三类，同种离子不同价态的氧化还原对或气体电极，如铂载铁离子对、氢电极。判可逆性还要看测量条件下表面组成与电势能否及时满足能斯特关系。","k":"看组成 · 先写半反应","v":"S32 铅酸电池两个电极怎样答？","rH":"<p>负极 Pb/PbSO₄/SO₄²⁻ 属第二类。正极 PbO₂/PbSO₄ 涉及两种难溶固相及 H⁺、SO₄²⁻，按课件宽口径类比第二类，写清实际组成。</p>","rTxt":"负极 Pb/PbSO₄/SO₄²⁻ 属第二类。正极 PbO₂/PbSO₄ 涉及两种难溶固相及 H⁺、SO₄²⁻，按课件宽口径类比第二类，写清实际组成。","longH":"","fig":""},{"id":"1-7","c":1,"s":4,"ty":"简答","ev":"明","time":"0343-0400","src":[[10,["S38","S39","S40"]],[3,["S11"]]],"t":"离子电极和电子电极","q":"另换一种分类依据，解释为什么锌极和铂载铁离子对要分开。","qH":"<p>另换一种分类依据，解释为什么锌极和铂载铁离子对要分开。</p>","aH":"<p class=\"num-item\">① 离子电极，电极与溶液交换离子，电极表面组成变化，如 Zn 溶出或沉积、Ag/AgCl 转化。</p><p class=\"num-item\">② 电子电极，导体提供电子交换场所，自身不作为反应物，如 Pt 上 Fe³⁺/Fe²⁺ 互变。</p>","aTxt":"① 离子电极，电极与溶液交换离子，电极表面组成变化，如 Zn 溶出或沉积、Ag/AgCl 转化。② 电子电极，导体提供电子交换场所，自身不作为反应物，如 Pt 上 Fe³⁺/Fe²⁺ 互变。","k":"看导体是否参与物质转化","v":"只有双层充电，能否按电量计算析出物？","rH":"<p>不能。法拉第定律 <span class=\"math-inline\">Q = zFξ</span> 只对目标反应电量使用，ξ 为反应进度，单位 mol。</p>","rTxt":"不能。法拉第定律 Q = zFξ 只对目标反应电量使用，ξ 为反应进度，单位 mol。","longH":"","fig":""},{"id":"1-8","c":1,"s":4,"ty":"计算","ev":"明","time":"0412-0545","src":[[12,["S45","S46"]],[13,["S51","S50"]]],"t":"迁移率与扩散系数","q":"从受力平衡写出迁移率，再由 298 K、D＝10⁻⁹ m²/s 求一价阴离子的带符号迁移率。","qH":"<p>从受力平衡写出迁移率，再由 298 K、D＝10⁻⁹ m²/s 求一价阴离子的带符号迁移率。</p>","aH":"<p class=\"num-item\">① 稳态电场力与黏滞阻力平衡。<span class=\"math-inline\">ze<sub>0</sub> E = 6πηr v</span>，<span class=\"math-inline\">u = v/E</span>。</p><p class=\"num-item\">② 稀溶液独立粒子近似，<span class=\"math-inline\">D = <span class=\"frac\"><span>RT</span><span>zF</span></span>u</span>，故</p><div class=\"formula\">u = −3.89×10<sup>−8</sup> <span class=\"math-rm\">m<sup>2</sup>/(V&thinsp;s)</span></div><p class=\"num-item\">③ 扩散由化学势梯度驱动，迁移由电场驱动，同介质同离子的摩擦机制相同。若 u 只记大小，z 也取绝对值。</p>","aTxt":"① 稳态电场力与黏滞阻力平衡。ze0 E = 6πηr v，u = v/E。② 稀溶液独立粒子近似，D = RTzFu，故u = −3.89×10−8 m2/(V&thinsp;s)③ 扩散由化学势梯度驱动，迁移由电场驱动，同介质同离子的摩擦机制相同。若 u 只记大小，z 也取绝对值。","k":"稳态 · 单位场强 · 同一阻力","v":"迁移数与迁移率相同吗？","rH":"<p>迁移数是该离子承担的迁移电流分数，无量纲，各离子之和为 1。</p>","rTxt":"迁移数是该离子承担的迁移电流分数，无量纲，各离子之和为 1。","longH":"","fig":""},{"id":"1-9","c":1,"s":4,"ty":"问答","ev":"明","time":"0500-0545","src":[[13,["S51","S52"]],[14,["S54","S55"]]],"t":"写出三种运动与方向","q":"沿 x 写单一离子的通量。AgNO₃ 电解时 NO₃⁻ 为什么迁移和扩散可以相反？","qH":"<p>沿 x 写单一离子的通量。AgNO₃ 电解时 NO₃⁻ 为什么迁移和扩散可以相反？</p>","aH":"<p>按 S51 的次序，电迁移、扩散、对流。</p><div class=\"formula\">J<sub>i</sub> = −u<sub>i</sub> C<sub>i</sub><span class=\"frac\"><span>∂ψ</span><span>∂x</span></span>−D<sub>i</sub><span class=\"frac\"><span>∂C<sub>i</sub></span><span>∂x</span></span> + v<sub>x</sub> C<sub>i</sub></div><p>单位 mol·m⁻²·s⁻¹，u 带符号。电场为负电势梯度，扩散从高浓度到低浓度，对流随液体。</p><p>银阳极溶出，阴离子向阳极迁移，积累后会向低浓度侧扩散。电流密度为 <span class=\"math-inline\">F∑<sub>i</sub> z<sub>i</sub>J<sub>i</sub></span>。</p>","aTxt":"按 S51 的次序，电迁移、扩散、对流。Ji = −ui Ci∂ψ∂x−Di∂Ci∂x + vx Ci单位 mol·m⁻²·s⁻¹，u 带符号。电场为负电势梯度，扩散从高浓度到低浓度，对流随液体。银阳极溶出，阴离子向阳极迁移，积累后会向低浓度侧扩散。电流密度为 F∑i ziJi。","k":"驱动力 · 方向 · 通量乘电荷","v":"S55 锌铜池放至 Cu²⁺ 近耗尽，如何判断溶液组成和交换金属后的反应？","rH":"<p>按 Zn＋Cu²⁺→Zn²⁺＋Cu 做物料衡算，净增等量 Zn²⁺，阴离子守恒。交换后 Zn 直接接触余下 Cu²⁺ 会置换析铜，Cu 不能自发置换 Zn²⁺。终态还取决于初量和混合。</p>","rTxt":"按 Zn＋Cu²⁺→Zn²⁺＋Cu 做物料衡算，净增等量 Zn²⁺，阴离子守恒。交换后 Zn 直接接触余下 Cu²⁺ 会置换析铜，Cu 不能自发置换 Zn²⁺。终态还取决于初量和混合。","longH":"","fig":""},{"id":"2-1","c":2,"s":1,"ty":"简答","ev":"明","time":"0603-0705","src":[[1,["S2"]],[2,["S7","S8"]],[4,["S14"]]],"t":"电压如何产生与测量","q":"电化学电源与直流电源为何能用同一电压表？如何测单电极电势？","qH":"<p>电化学电源与直流电源为何能用同一电压表？如何测单电极电势？</p>","aH":"<p>外部都由两端电势差驱动电荷运动。电池内部靠反应与界面电荷重排维持电势差。</p><p>高内阻电压表近开路测电动势。单个界面电势差不能直接独立测得，组成含已知参比的电池，报相对电势并注明参比。</p>","aTxt":"外部都由两端电势差驱动电荷运动。电池内部靠反应与界面电荷重排维持电势差。高内阻电压表近开路测电动势。单个界面电势差不能直接独立测得，组成含已知参比的电池，报相对电势并注明参比。","k":"能量来源 · 近零电流 · 参比","v":"负载下的端电压可以直接当电动势吗？","rH":"<p>不能，通流后有极化与欧姆压降。</p>","rTxt":"不能，通流后有极化与欧姆压降。","longH":"","fig":""},{"id":"2-2","c":2,"s":1,"ty":"作图","ev":"明","time":"0705-0750","src":[[3,["S9","S10","S11","S12"]]],"t":"金属与水合离子能量图","q":"按 Fe²⁺/Fe 勾画从固态到水合离子的三步，纵轴向上能量升高。","qH":"<p>按 Fe²⁺/Fe 勾画从固态到水合离子的三步，纵轴向上能量升高。</p>","aH":"<p class=\"num-item\">① Fe(s)→Fe(g)，升华向上 3.64 eV。</p><p class=\"num-item\">② 气态电离放两个真空电子，再升 7.9＋16.3＝24.2 eV。</p><p class=\"num-item\">③ Fe²⁺ 水合向下 20.29 eV，终点 Fe²⁺(aq)＋2e⁻。按 S10 总差 7.55 eV，每电子能级 −3.78 eV，相对课件氢标约 −0.72 V。</p>","aTxt":"① Fe(s)→Fe(g)，升华向上 3.64 eV。② 气态电离放两个真空电子，再升 7.9＋16.3＝24.2 eV。③ Fe²⁺ 水合向下 20.29 eV，终点 Fe²⁺(aq)＋2e⁻。按 S10 总差 7.55 eV，每电子能级 −3.78 eV，相对课件氢标约 −0.72 V。","k":"升华 · 逐级电离 · 水合放能 · 除电子数","v":"S12 银电极换成单电子怎样算？","rH":"<p>按题给净代价 5.21 eV，电子能级 −5.21 eV，相对 −4.50 eV 氢标约 +0.71 V。均为模型估算。</p>","rTxt":"按题给净代价 5.21 eV，电子能级 −5.21 eV，相对 −4.50 eV 氢标约 +0.71 V。均为模型估算。","longH":"","fig":""},{"id":"2-3","c":2,"s":1,"ty":"作图","ev":"明","time":"0705-0750","src":[[4,["S13","S14","S15","S16"]]],"t":"氢电极的能量阶梯","q":"如何从半个氢气分子得到一个水合质子？标箭头和参照零点。","qH":"<p>如何从半个氢气分子得到一个水合质子？标箭头和参照零点。</p>","aH":"<p>课件循环从水中 H₂ 到真空，折合每个 H 约 +0.2 eV。</p><p class=\"num-item\">① ½H₂ 解离为 H，约 +2.1 eV。</p><p class=\"num-item\">② 电离到 H⁺＋e⁻，+13.6 eV。</p><p class=\"num-item\">③ H⁺ 水合，−11.4 eV。</p><p>终点为水合质子与真空电子，课件采用约 4.5 eV 的净代价。真空标尺电子能级约 −4.5 eV，SHE 相对电势约定为零。</p>","aTxt":"课件循环从水中 H₂ 到真空，折合每个 H 约 +0.2 eV。① ½H₂ 解离为 H，约 +2.1 eV。② 电离到 H⁺＋e⁻，+13.6 eV。③ H⁺ 水合，−11.4 eV。终点为水合质子与真空电子，课件采用约 4.5 eV 的净代价。真空标尺电子能级约 −4.5 eV，SHE 相对电势约定为零。","k":"每电子 · 解离 · 电离 · 水合 · 双标尺","v":"能级越高还原电势如何？","rH":"<p>电子带负电，同一参照下电子能级越高，还原电势越低。</p>","rTxt":"电子带负电，同一参照下电子能级越高，还原电势越低。","longH":"","fig":""},{"id":"2-4","c":2,"s":1,"ty":"作图","ev":"明","time":"0705-0750","src":[[5,["S19","S20"]],[7,["S25","S26","S27"]]],"t":"变价离子与溶剂重组","q":"以 Fe³⁺/Fe²⁺ 示范三步。为什么简单热力学图和实际电子转移图要区分？","qH":"<p>以 Fe³⁺/Fe²⁺ 示范三步。为什么简单热力学图和实际电子转移图要区分？</p>","aH":"<p class=\"num-item\">① 水合 Fe²⁺ 去水合，升 20.29 eV。</p><p class=\"num-item\">② 气态第三电离，升 30.8 eV。</p><p class=\"num-item\">③ Fe³⁺ 水合，降 46.48 eV。净值约 4.61 eV。</p><p>电极上电子跃迁快，溶剂构型来不及同步改变，随后弛豫。图上先画竖直跃迁再标重组，简单估算不直接代替实测电势。</p>","aTxt":"① 水合 Fe²⁺ 去水合，升 20.29 eV。② 气态第三电离，升 30.8 eV。③ Fe³⁺ 水合，降 46.48 eV。净值约 4.61 eV。电极上电子跃迁快，溶剂构型来不及同步改变，随后弛豫。图上先画竖直跃迁再标重组，简单估算不直接代替实测电势。","k":"去水合 · 第三电离 · 再水合 · 重组","v":"S26 两路径需 6.7 与 2.5 eV，按对称模型求中值与重组能。","rH":"<p>中值 (6.7＋2.5)/2＝4.6 eV，半差为 2.1 eV。</p>","rTxt":"中值 (6.7＋2.5)/2＝4.6 eV，半差为 2.1 eV。","longH":"","fig":""},{"id":"2-5","c":2,"s":1,"ty":"计算","ev":"补","time":"-","src":[[6,["S21","S22"]],[5,["S18"]]],"t":"组合电势和歧化","q":"Fe³⁺/Fe²⁺ 与 Fe²⁺/Fe 电势为 +0.77、−0.44 V，求 Fe³⁺/Fe。再判断 Cu⁺ 歧化。","qH":"<p>Fe³⁺/Fe²⁺ 与 Fe²⁺/Fe 电势为 +0.77、−0.44 V，求 Fe³⁺/Fe。再判断 Cu⁺ 歧化。</p>","aH":"<p>先按电子数加和标准自由能。</p><div class=\"formula\">φ<sup>°</sup> = <span class=\"frac\"><span>0.77 + 2(−0.44)</span><span>3</span></span> = −0.0367 <span class=\"math-rm\">V</span></div><p>Fe 与 Fe³⁺ 共存会趋于生成 Fe²⁺。同理 Cu²⁺/Cu⁺ 为 2×0.34−0.52＝0.16 V。</p><p>2Cu⁺→Cu²⁺＋Cu，标准电动势 0.52−0.16＝0.36 V，标准条件下自发。</p>","aTxt":"先按电子数加和标准自由能。φ° = 0.77 + 2(−0.44)3 = −0.0367 VFe 与 Fe³⁺ 共存会趋于生成 Fe²⁺。同理 Cu²⁺/Cu⁺ 为 2×0.34−0.52＝0.16 V。2Cu⁺→Cu²⁺＋Cu，标准电动势 0.52−0.16＝0.36 V，标准条件下自发。","k":"自由能相加 · 电子数加权","v":"S18 同族金属稳定性可否只按电离能排？","rH":"<p>不能，还要合计升华和水合贡献，区分热力学与钝化等动力学效应。</p>","rTxt":"不能，还要合计升华和水合贡献，区分热力学与钝化等动力学效应。","longH":"","fig":""},{"id":"2-6","c":2,"s":1,"ty":"问答","ev":"明","time":"0813-0858","src":[[7,["S28"]],[8,["S29","S30"]]],"t":"配体为何使电势下降","q":"总金属量固定，配体稳定溶液中的金属离子，金属单质不配合。写出因果链。","qH":"<p>总金属量固定，配体稳定溶液中的金属离子，金属单质不配合。写出因果链。</p>","aH":"<p>形成稳定配合物，游离金属离子活度下降。</p><div class=\"formula\">φ = φ<sup>°</sup> + <span class=\"frac\"><span>RT</span><span>zF</span></span><span class=\"math-fn\">ln</span>&thinsp;a<sub><span class=\"math-rm\">M</span><sup>z+</sup></sub></div><p>故相对于原来的金属离子/金属对，还原电势降低。</p><p>能量图上配合进一步稳定氧化态，使其更难被还原。</p>","aTxt":"形成稳定配合物，游离金属离子活度下降。φ = φ° + RTzFln&thinsp;aMz+故相对于原来的金属离子/金属对，还原电势降低。能量图上配合进一步稳定氧化态，使其更难被还原。","k":"固定总量 · 游离活度 · 还原电势","v":"两种价态都能配位，方向一定相同吗？","rH":"<p>不一定。比较氧化态与还原态哪一方稳定得更多。只稳定还原态可使电势升高。</p>","rTxt":"不一定。比较氧化态与还原态哪一方稳定得更多。只稳定还原态可使电势升高。","longH":"","fig":""},{"id":"2-7","c":2,"s":2,"ty":"简答","ev":"明","time":"0908-1024","src":[[10,["S38","S39"]],[11,["S42","S43"]],[12,["S46"]]],"t":"电化学势与相间平衡","q":"写出离子和电子的电化学势。跨相平衡时，为什么仍可存在电势差？","qH":"<p>写出离子和电子的电化学势。跨相平衡时，为什么仍可存在电势差？</p>","aH":"<p>摩尔形式 <span class=\"math-inline\"><span class=\"math-overbar\">μ</span><sub>i</sub> = μ<sub>i</sub> + z<sub>i</sub>Fφ</span>，单位 J/mol，内电势 <span class=\"math-inline\">φ = χ + ψ</span>。</p><p>按课件单粒子写电子</p><div class=\"formula\"><span class=\"math-overbar\">μ</span><sub>e</sub> = μ<sub>e</sub>−e<sub>0</sub>χ−e<sub>0</sub>ψ = α<sub>e</sub>−e<sub>0</sub>ψ</div><p>可自由交换的同种粒子达到平衡时两相电化学势相等，化学项差由电项抵消。电极反应平衡则按计量数求和为零。</p>","aTxt":"摩尔形式 μi = μi + ziFφ，单位 J/mol，内电势 φ = χ + ψ。按课件单粒子写电子μe = μe−e0χ−e0ψ = αe−e0ψ可自由交换的同种粒子达到平衡时两相电化学势相等，化学项差由电项抵消。电极反应平衡则按计量数求和为零。","k":"化学项 · 电项 · 电子负号","v":"两金属接触，按 S40 功函数 Cu 4.65、Zn 4.30 eV 求外电势差。","rH":"<p>电子电化学势相等，</p><div class=\"formula\">ψ<sup>Cu</sup>−ψ<sup>Zn</sup> = (4.30−4.65) <span class=\"math-rm\">V</span> = −0.35 <span class=\"math-rm\">V</span></div>","rTxt":"电子电化学势相等，ψCu−ψZn = (4.30−4.65) V = −0.35 V","longH":"","fig":""},{"id":"2-8","c":2,"s":3,"ty":"问答","ev":"明","time":"1024-1123","src":[[15,["S57","S58","S59","S60"]]],"t":"化学能如何驱动外电路做功","q":"勾画 Zn、两段溶液、Cu 之间的电势阶梯，标电动势来自何处。","qH":"<p>勾画 Zn、两段溶液、Cu 之间的电势阶梯，标电动势来自何处。</p>","aH":"<p class=\"num-item\">① 各相对粒子的化学作用不同，界面自发转移产生电荷分离。</p><p class=\"num-item\">② 双层建立静电场，平衡时阻止继续净转移。</p><p class=\"num-item\">③ 沿规定方向代数相加各界面电势差，得两端电压。接负载后电场做功，反应持续补偿电荷变化。</p><p>可逆恒温恒压，<span class=\"math-inline\">Δ<sub>r</sub>G = −nF&thinsp;<span class=\"math-rm\">EMF</span></span>，单位 J/mol。</p>","aTxt":"① 各相对粒子的化学作用不同，界面自发转移产生电荷分离。② 双层建立静电场，平衡时阻止继续净转移。③ 沿规定方向代数相加各界面电势差，得两端电压。接负载后电场做功，反应持续补偿电荷变化。可逆恒温恒压，ΔrG = −nF&thinsp;EMF，单位 J/mol。","k":"界面差 · 静电场 · 化学反应维持","v":"两电极差 1.10 V，沿同一路径液接贡献 −12 mV，读数多少？","rH":"<p class=\"num-item\">1.10−0.012＝1.088 V。各段先统一方向。</p>","rTxt":"1.10−0.012＝1.088 V。各段先统一方向。","longH":"","fig":""},{"id":"2-9","c":2,"s":3,"ty":"问答","ev":"补","time":"-","src":[[16,["S61","S62","S63"]]],"t":"串并联讨论","q":"100 节相同的 3.2 V 电池串联，末节本身电压是多少？两节开路电压不同再并联呢？","qH":"<p>100 节相同的 3.2 V 电池串联，末节本身电压是多少？两节开路电压不同再并联呢？</p>","aH":"<p>整组 320 V，跨末节仍只差 3.2 V。相对整组负端的节点电势可很高，同一节两极同时抬高。</p><p>并联端电压相同，电动势不同将形成环流，高者向低者送电。</p>","aTxt":"整组 320 V，跨末节仍只差 3.2 V。相对整组负端的节点电势可很高，同一节两极同时抬高。并联端电压相同，电动势不同将形成环流，高者向低者送电。","k":"局部电压 · 共同参照 · 环流","v":"相差 0.10 V、总内阻 0.20 Ω 时初始环流多大？","rH":"<p>忽略极化，欧姆近似 0.50 A。</p>","rTxt":"忽略极化，欧姆近似 0.50 A。","longH":"","fig":""},{"id":"2-10","c":2,"s":4,"ty":"简答","ev":"补","time":"-","src":[[17,["S65","S66","S68"]],[18,["S72"]]],"t":"液接电势与盐桥","q":"不同浓度溶液接触为什么有液接电势？盐桥怎么减小它？","qH":"<p>不同浓度溶液接触为什么有液接电势？盐桥怎么减小它？</p>","aH":"<p>阴阳离子扩散速度不同，产生微小电荷分离，电场反作用使开路净电流为零。浓盐桥选迁移率接近的正负离子并避免沉淀反应，减小液接电势。</p>","aTxt":"阴阳离子扩散速度不同，产生微小电荷分离，电场反作用使开路净电流为零。浓盐桥选迁移率接近的正负离子并避免沉淀反应，减小液接电势。","k":"不等速扩散 · 电中性约束","v":"KCl 与 HCl 哪个更适合一般盐桥？","rH":"<p>若无化学干扰，一般选 KCl。H⁺ 迁移率特别大，扩散不对称明显。</p>","rTxt":"若无化学干扰，一般选 KCl。H⁺ 迁移率特别大，扩散不对称明显。","longH":"","fig":""},{"id":"2-11","c":2,"s":5,"ty":"计算","ev":"明","time":"1125-1221","src":[[19,["S74"]],[20,["S77","S78","S79"]]],"t":"能斯特方程的两项","q":"O＋ne⁻⇌R。解释两项物理意义，按 S78 求 25 ℃、锌离子活度 0.001 时电势。","qH":"<p>O＋ne⁻⇌R。解释两项物理意义，按 S78 求 25 ℃、锌离子活度 0.001 时电势。</p>","aH":"<div class=\"formula\">φ = φ<sup>θ</sup> + <span class=\"frac\"><span>RT</span><span>nF</span></span><span class=\"math-fn\">ln</span>&thinsp;<span class=\"frac\"><span>a<sub>O</sub></span><span>a<sub>R</sub></span></span></div><p>标准项反映指定温度、标准态及参照下的反应自由能。活度项来自组成引起的化学势改变，理想溶液可联系混合熵。</p><p>纯 Zn 活度 1，</p><div class=\"formula\">φ = −0.76 + <span class=\"frac\"><span>0.05916</span><span>2</span></span><span class=\"math-fn\">lg</span>&thinsp;10<sup>−3</sup> = −0.849 <span class=\"math-rm\">V</span></div><p>活度无量纲，用于平衡或局部可逆界面。</p>","aTxt":"φ = φθ + RTnFln&thinsp;aOaR标准项反映指定温度、标准态及参照下的反应自由能。活度项来自组成引起的化学势改变，理想溶液可联系混合熵。纯 Zn 活度 1，φ = −0.76 + 0.059162lg&thinsp;10−3 = −0.849 V活度无量纲，用于平衡或局部可逆界面。","k":"还原式 · 活度比 · ln 与 lg","v":"Fe³⁺/Fe²⁺ 活度比从 0.01 变到 100，电势改变多少？","rH":"<p>单电子，升高 4×59.16＝236.64 mV。</p>","rTxt":"单电子，升高 4×59.16＝236.64 mV。","longH":"","fig":""},{"id":"3-1","c":3,"s":1,"ty":"简答","ev":"明","time":"1239-1312","src":[[1,["S3","S4"]],[2,["S5","S6","S8"]]],"t":"双电层为何自发形成","q":"写出成因和界面电荷的空间关系。","qH":"<p>写出成因和界面电荷的空间关系。</p>","aH":"<p>电极与溶液接触，电荷转移或吸附使两侧出现符号相反、总量补偿的过剩电荷，形成界面电势降。</p><p class=\"num-item\">① 自发界面电荷转移，包括离子转移和电子转移。</p><p class=\"num-item\">② 外加电源充电。</p><p class=\"num-item\">③ 化学吸附导致电荷重排。</p><p>如 Zn 溶出留下电子，溶液侧富集反离子，静电作用逐步抑制继续转移。</p>","aTxt":"电极与溶液接触，电荷转移或吸附使两侧出现符号相反、总量补偿的过剩电荷，形成界面电势降。① 自发界面电荷转移，包括离子转移和电子转移。② 外加电源充电。③ 化学吸附导致电荷重排。如 Zn 溶出留下电子，溶液侧富集反离子，静电作用逐步抑制继续转移。","k":"空间分离 · 电荷补偿 · 电势降","v":"开路时没有净电流，双层会消失吗？","rH":"<p>不会。界面平衡可以有双层，正反分电流相等不要求表面电荷为零。</p>","rTxt":"不会。界面平衡可以有双层，正反分电流相等不要求表面电荷为零。","longH":"","fig":""},{"id":"3-2","c":3,"s":2,"ty":"作图","ev":"明","time":"1313-1426","src":[[5,["S17","S19","S20"]],[6,["S23"]],[7,["S25"]]],"t":"分散层的三条剖面","q":"以负电极和对称电解质为例，沿 x 画电势、正负离子浓度，解释浓度、温度和场强的作用。","qH":"<p>以负电极和对称电解质为例，沿 x 画电势、正负离子浓度，解释浓度、温度和场强的作用。</p>","aH":"<p>横轴从表面向本体。ψ 从负值升至 0，阳离子从高于本体降回，阴离子由低升回。</p><p><span class=\"math-inline\">c<sub>i</sub>(x) = c<sub>i</sub><sup>*</sup><span class=\"math-fn\">exp</span>[−z<sub>i</sub>Fψ<sub>x</sub>/(RT)]</span>，电场富集反离子，热运动使分布弥散。</p><div class=\"formula\">x<sub>DL</sub> = <span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\"><span class=\"frac\"><span>εε<sub>0</sub>RT</span><span>2z<sup>2</sup>F<sup>2</sup>c<sup>*</sup></span></span></span></span></div><p>固定介电常数时，升浓度或增大价数使屏蔽长度缩短，升温使之增大。表面电势幅值增大，富集增强，线性化特征长度不变。</p>","aTxt":"横轴从表面向本体。ψ 从负值升至 0，阳离子从高于本体降回，阴离子由低升回。ci(x) = ci*exp[−ziFψx/(RT)]，电场富集反离子，热运动使分布弥散。xDL = √εε0RT2z2F2c*固定介电常数时，升浓度或增大价数使屏蔽长度缩短，升温使之增大。表面电势幅值增大，富集增强，线性化特征长度不变。","k":"Boltzmann · 远处恢复 · 屏蔽长度","v":"298 K 一价水溶液从 0.001 升到 0.10 M，厚度如何变？","rH":"<p>按</p><div class=\"formula\">x<sub>DL</sub> ≈ 0.304/<span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">c<sup>*</sup>/<span class=\"math-rm\">M</span></span></span> <span class=\"math-rm\">nm</span></div><p>9.61 降到 0.961 nm。通式 c* 用 mol/m³。</p>","rTxt":"按xDL ≈ 0.304/√c*/M nm9.61 降到 0.961 nm。通式 c* 用 mol/m³。","longH":"<p>从 Poisson 方程</p><div class=\"formula\">ψ′′ = −ρ/(εε<sub>0</sub>)</div><p>出发。代入 <span class=\"math-inline\">ρ = zF(c<sub>+</sub>−c<sub>−</sub>)</span>，得到</p><div class=\"formula\">ψ′′ = <span class=\"frac\"><span>2zFc<sup>*</sup></span><span>εε<sub>0</sub></span></span><span class=\"math-fn\">sinh</span>&thinsp;<span class=\"frac\"><span>zFψ</span><span>RT</span></span></div><p>小电势下 sinh 的自变量远小于 1，线性化得 <span class=\"math-inline\">ψ′′ = ψ/x<sub>DL</sub><sup>2</sup></span>。用远处为零边界，得 <span class=\"math-inline\">ψ = ψ<sub>0</sub>e<sup>−x/x<sub>DL</sub></sup></span>。大电势不可照用指数近似。</p>","fig":""},{"id":"3-3","c":3,"s":2,"ty":"问答","ev":"明","time":"1313-1426","src":[[10,["S37"]],[7,["S26","S27","S28"]],[9,["S35"]]],"t":"S37 作业 · 电容为什么随电位变","q":"从物理图像和数学模型各写一条论证，补画三种模型的微分电容曲线。","qH":"<p>从物理图像和数学模型各写一条论证，补画三种模型的微分电容曲线。</p>","aH":"<p>微分电容是电荷对电势的局部斜率。紧密层固定间距时斜率恒定。分散层离子按指数重排，表面电势幅值越大，单位电势增量吸引的反离子越多。</p><p>对称 z:z、无特异吸附，</p><div class=\"formula\">C<sub>GC</sub> = <span class=\"frac\"><span>dq<sub>M</sub></span><span>dψ<sub>0</sub></span></span> = <span class=\"frac\"><span>εε<sub>0</sub></span><span>x<sub>DL</sub></span></span><span class=\"math-fn\">cosh</span>&thinsp;<span class=\"frac\"><span>zFψ<sub>0</sub></span><span>2RT</span></span></div><p>横轴相对零电荷点的电势，纵轴面电容 F/m²。Helmholtz 水平，Gouy–Chapman 呈 U 形，Stern 两层串联，两翼趋近紧密层上限。</p><p><span class=\"math-inline\">1/C<sub>S</sub> = 1/C<sub>H</sub> + 1/C<sub>GC</sub></span>，分散层处用其实际电势降。</p>","aTxt":"微分电容是电荷对电势的局部斜率。紧密层固定间距时斜率恒定。分散层离子按指数重排，表面电势幅值越大，单位电势增量吸引的反离子越多。对称 z:z、无特异吸附，CGC = dqMdψ0 = εε0xDLcosh&thinsp;zFψ02RT横轴相对零电荷点的电势，纵轴面电容 F/m²。Helmholtz 水平，Gouy–Chapman 呈 U 形，Stern 两层串联，两翼趋近紧密层上限。1/CS = 1/CH + 1/CGC，分散层处用其实际电势降。","k":"增量斜率 · cosh · 串联上限","v":"固定温度和界面电势，浓度增大四倍，分散层电容怎样变？","rH":"<p>理想模型增至两倍，总电容受紧密层限制。近零电势、介电常数固定时，升温使分散层电容减小。</p>","rTxt":"理想模型增至两倍，总电容受紧密层限制。近零电势、介电常数固定时，升温使分散层电容减小。","longH":"<p>将 Poisson–Boltzmann 方程两边乘以电势的一阶导数。利用远处电势和场强都为零，积分得</p><div class=\"formula\">(ψ′)<sup>2</sup> = <span class=\"frac\"><span>8RTc<sup>*</sup></span><span>εε<sub>0</sub></span></span><span class=\"math-fn\">sinh</span>&thinsp;<sup>2</sup><span class=\"frac\"><span>zFψ</span><span>2RT</span></span></div><p>用高斯定律选使电荷与电势同号的根，</p><div class=\"formula\">q<sub>M</sub> = −εε<sub>0</sub>ψ′(0) = <span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">8RTεε<sub>0</sub>c<sup>*</sup></span></span><span class=\"math-fn\">sinh</span>&thinsp;<span class=\"frac\"><span>zFψ<sub>0</sub></span><span>2RT</span></span></div><p>对表面电势求导得上式。近零时 <span class=\"math-inline\">C<sub>GC</sub>(0) ∝ <span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">c<sup>*</sup></span></span></span>，大电势发散反映点电荷模型局限。</p>","fig":""},{"id":"3-4","c":3,"s":2,"ty":"计算","ev":"补","time":"-","src":[[4,["S13"]],[5,["S19"]],[7,["S25"]],[9,["S35"]]],"t":"模型数值与量纲","q":"水的相对介电常数取 78.5，0.01 M 一价盐在 298 K 的屏蔽长度取 3.04 nm。紧密层 20 μF/cm²，求零点总电容。","qH":"<p>水的相对介电常数取 78.5，0.01 M 一价盐在 298 K 的屏蔽长度取 3.04 nm。紧密层 20 μF/cm²，求零点总电容。</p>","aH":"<div class=\"formula\"><span class=\"f-num\">①</span> C<sub>GC</sub>(0) = 78.5×8.854×10<sup>−12</sup>/(3.04×10<sup>−9</sup>)</div><p>约 0.229 F/m²。</p><p class=\"num-item\">② 1 F/m²＝100 μF/cm²，故约 22.9 μF/cm²。</p><p class=\"num-item\">③ 串联得 20×22.9/(20＋22.9)≈10.7 μF/cm²，小于任一分量。</p>","aTxt":"① CGC(0) = 78.5×8.854×10−12/(3.04×10−9)约 0.229 F/m²。② 1 F/m²＝100 μF/cm²，故约 22.9 μF/cm²。③ 串联得 20×22.9/(20＋22.9)≈10.7 μF/cm²，小于任一分量。","k":"介电常数 · 面积换算 · 串联","v":"S19 如何按金属密度估自由电子浓度？","rH":"<p>ρ 取 g/cm³，摩尔质量 M 取 g/mol，原子浓度为 1000ρ/M mol/L。Cu 取 8.96、63.55 且每原子 1 个，约 141 mol/L。Fe 取 7.87、55.85 且每原子 2 个，约 282 mol/L，属自由电子近似。</p>","rTxt":"ρ 取 g/cm³，摩尔质量 M 取 g/mol，原子浓度为 1000ρ/M mol/L。Cu 取 8.96、63.55 且每原子 1 个，约 141 mol/L。Fe 取 7.87、55.85 且每原子 2 个，约 282 mol/L，属自由电子近似。","longH":"","fig":""},{"id":"3-5","c":3,"s":2,"ty":"简答","ev":"明","time":"1427-1453","src":[[9,["S36","S34"]],[8,["S32"]]],"t":"内、外亥姆霍兹面","q":"从金属向溶液排列 IHP 和 OHP，再画电势降。","qH":"<p>从金属向溶液排列 IHP 和 OHP，再画电势降。</p>","aH":"<p>内亥姆霍兹面 IHP 通过特异吸附离子中心。外亥姆霍兹面 OHP 通过仅受静电吸引、保持溶剂化的离子能最接近表面时的中心。</p><p>横轴 x，纵轴 ψ。无特异吸附的 Stern 简图中，紧密区近直线降，外侧分散区弯曲趋向本体。</p>","aTxt":"内亥姆霍兹面 IHP 通过特异吸附离子中心。外亥姆霍兹面 OHP 通过仅受静电吸引、保持溶剂化的离子能最接近表面时的中心。横轴 x，纵轴 ψ。无特异吸附的 Stern 简图中，紧密区近直线降，外侧分散区弯曲趋向本体。","k":"特异吸附 · 最近水合中心 · 分段","v":"OHP 一定是滑移面吗？","rH":"<p>不一定。前者按离子最近位置定义，后者按液体相对运动定义。</p>","rTxt":"不一定。前者按离子最近位置定义，后者按液体相对运动定义。","longH":"","fig":""},{"id":"3-6","c":3,"s":2,"ty":"简答","ev":"明","time":"1455-1509","src":[[10,["S38","S39","S40"]],[11,["S41","S43"]]],"t":"零电荷电位的判据","q":"定义零电荷电位，并辨析它与平衡电势的关系。","qH":"<p>定义零电荷电位，并辨析它与平衡电势的关系。</p>","aH":"<p>金属表面自由电荷密度 <span class=\"math-inline\">q<sub>M</sub> = 0</span> 时的电极电位为零电荷电位 φ₀。</p><p>固定体系、无特异吸附的简单模型中，φ 高于 φ₀ 带正电，低于它带负电。GC 电容在此最小但不为零。</p><p>平衡电势由氧化和还原速率相等决定，二者一般不同。零自由电荷也不能排除溶剂偶极层。</p><p class=\"box-fix\">校误 · S43 把 Ag⁺/Ag 标准还原电势印成 1.89 V，按第 2 章 S17 表应约为 +0.80 V vs SHE。</p>","aTxt":"金属表面自由电荷密度 qM = 0 时的电极电位为零电荷电位 φ₀。固定体系、无特异吸附的简单模型中，φ 高于 φ₀ 带正电，低于它带负电。GC 电容在此最小但不为零。平衡电势由氧化和还原速率相等决定，二者一般不同。零自由电荷也不能排除溶剂偶极层。校误 · S43 把 Ag⁺/Ag 标准还原电势印成 1.89 V，按第 2 章 S17 表应约为 +0.80 V vs SHE。","k":"表面电荷 · 净电流 · 不同零点","v":"S39 给 φ₀＝1.25 V，平衡电势 0.77 V，平衡时带什么电？","rH":"<p>0.77＜1.25，按课件简化模型带负电，净电流仍为零。</p>","rTxt":"0.77＜1.25，按课件简化模型带负电，净电流仍为零。","longH":"","fig":""},{"id":"3-7","c":3,"s":3,"ty":"作图","ev":"补","time":"-","src":[[11,["S44"]],[12,["S45"]],[13,["S51","S52"]],[14,["S53"]]],"t":"特异吸附与电毛细曲线","q":"怎样用表面张力曲线找零点和微分电容？","qH":"<p>怎样用表面张力曲线找零点和微分电容？</p>","aH":"<p>特异吸附还涉及离子与表面的短程相互作用，可改变界面电荷分布。</p><p>恒温恒压、固定溶液化学势，横轴 φ、纵轴表面张力 σ。<span class=\"math-inline\">q<sub>M</sub> = −dσ/dφ</span>，<span class=\"math-inline\">C<sub>d</sub> = −d<sup>2</sup>σ/dφ<sup>2</sup></span>。</p><p>极大处一阶导数为零，负曲率给面电容。脱附峰不能直接当零电荷点。</p>","aTxt":"特异吸附还涉及离子与表面的短程相互作用，可改变界面电荷分布。恒温恒压、固定溶液化学势，横轴 φ、纵轴表面张力 σ。qM = −dσ/dφ，Cd = −d2σ/dφ2。极大处一阶导数为零，负曲率给面电容。脱附峰不能直接当零电荷点。","k":"斜率 · 曲率 · 极大点","v":"σ＝0.42−0.10(φ＋0.20)²，均用 SI 单位，求零点和电容。","rH":"<p>φ₀＝−0.20 V，面电容 0.20 F/m²＝20 μF/cm²。</p>","rTxt":"φ₀＝−0.20 V，面电容 0.20 F/m²＝20 μF/cm²。","longH":"","fig":""},{"id":"3-8","c":3,"s":4,"ty":"计算","ev":"明","time":"1521-1617","src":[[15,["S57","S58","S60"]],[14,["S55","S56"]]],"t":"S57 平板电容与储能","q":"按图中两组面积和距离，以 εᵣ＝1、1 V 复算。为什么超级电容器能做大？","qH":"<p>按图中两组面积和距离，以 εᵣ＝1、1 V 复算。为什么超级电容器能做大？</p>","aH":"<p>双电层型超级电容利用多孔电极巨大可达面积和纳米级电荷间距储能，充放电快、功率密度大。</p><p>平板近似 <span class=\"math-inline\">C = ε<sub>0</sub>ε<sub>r</sub> S/d</span>，恒电容 <span class=\"math-inline\">E = CU<sup>2</sup>/2</span>。</p><p class=\"num-item\">① 1 m²、10 μm 得 8.85×10⁻⁷ F、4.43×10⁻⁷ J。</p><p class=\"num-item\">② 10 m²、1 nm 得 0.0885 F、0.0443 J。</p><p class=\"box-fix\">校误 · S57 的数量级与所列条件不符，1 F 在 1 V 下也只能存 0.5 J。器件两界面要串联。</p>","aTxt":"双电层型超级电容利用多孔电极巨大可达面积和纳米级电荷间距储能，充放电快、功率密度大。平板近似 C = ε0εr S/d，恒电容 E = CU2/2。① 1 m²、10 μm 得 8.85×10⁻⁷ F、4.43×10⁻⁷ J。② 10 m²、1 nm 得 0.0885 F、0.0443 J。校误 · S57 的数量级与所列条件不符，1 F 在 1 V 下也只能存 0.5 J。器件两界面要串联。","k":"可达面积 · 间距 · 电压平方","v":"第二组若为 Cu(111)，面密度 1.77×10¹⁹ m⁻²，每原子净电荷多少？与 15 Wh 电池比较呢？","rH":"<p>CU 除以电子电荷再除以总表面原子数，约 0.00312 个元电荷/原子。15 Wh＝54000 J，约为第二组的 122 万倍。</p>","rTxt":"CU 除以电子电荷再除以总表面原子数，约 0.00312 个元电荷/原子。15 Wh＝54000 J，约为第二组的 122 万倍。","longH":"","fig":""},{"id":"3-9","c":3,"s":4,"ty":"问答","ev":"补","time":"-","src":[[16,["S64","S61","S62","S63"]]],"t":"第一思考题 · 析气以后还能储能吗","q":"超级电容器一极发生不可逆析氢或析氧，会有什么后果？分别讨论三种器件。","qH":"<p>超级电容器一极发生不可逆析氢或析氧，会有什么后果？分别讨论三种器件。</p>","aH":"<p>通常仍可部分储能。总充电电荷分流给可逆储能和不可逆析气，放电只能取回可逆部分，库仑效率下降。</p><p class=\"num-item\">① 双电层型，离子吸脱附仍可进行，气泡堵孔使可用面积减小、内阻升高。</p><p class=\"num-item\">② 赝电容型，快速可逆的表面氧化还原储能，副反应消耗电荷并可能损害活性位。</p><p class=\"num-item\">③ 混合型，两极总电荷相等，可逆储电量却会失配，电位漂移、可用窗口缩小。</p><p>反复析气还可能导致内压上升、寿命缩短。</p>","aTxt":"通常仍可部分储能。总充电电荷分流给可逆储能和不可逆析气，放电只能取回可逆部分，库仑效率下降。① 双电层型，离子吸脱附仍可进行，气泡堵孔使可用面积减小、内阻升高。② 赝电容型，快速可逆的表面氧化还原储能，副反应消耗电荷并可能损害活性位。③ 混合型，两极总电荷相等，可逆储电量却会失配，电位漂移、可用窗口缩小。反复析气还可能导致内压上升、寿命缩短。","k":"可逆余量 · 电荷分流 · 两极失配","v":"充入 10 C，析气分走 2 C，其余可逆。电压上限从 1.2 降至 1.0 V，恒电容下能量比呢？","rH":"<p>库仑效率 80%，能量比为 (1.0/1.2)²≈69.4%。两个比值衡量的量不同。</p>","rTxt":"库仑效率 80%，能量比为 (1.0/1.2)²≈69.4%。两个比值衡量的量不同。","longH":"","fig":""},{"id":"3-10","c":3,"s":5,"ty":"简答","ev":"疑","time":"1545-1617","src":[[17,["S65","S66","S67","S68"]],[18,["S69"]]],"t":"ζ 电位与分散稳定性","q":"ζ 电位取在哪里？用 S66 的经验分档解释 −40 mV 和 +5 mV。","qH":"<p>ζ 电位取在哪里？用 S66 的经验分档解释 −40 mV 和 +5 mV。</p>","aH":"<p>ζ 是滑移面相对本体溶液的电势。电泳测粒子速度，<span class=\"math-inline\">U = v/E</span>，再按 Henry 关系换算。</p><p>同类带电胶粒通常随绝对值增大而更能抵抗聚集。−40 mV 比 +5 mV 的静电稳定性通常好。约 30 mV 是课件经验尺度，受离子强度、位阻等影响。</p>","aTxt":"ζ 是滑移面相对本体溶液的电势。电泳测粒子速度，U = v/E，再按 Henry 关系换算。同类带电胶粒通常随绝对值增大而更能抵抗聚集。−40 mV 比 +5 mV 的静电稳定性通常好。约 30 mV 是课件经验尺度，受离子强度、位阻等影响。","k":"滑移面 · 绝对值 · 经验界限","v":"能否把负值一律归为不稳定？","rH":"<p>不能。符号主要指带电方向。录音中“30”的单位和方向未核清。</p>","rTxt":"不能。符号主要指带电方向。录音中“30”的单位和方向未核清。","longH":"","fig":""},{"id":"3-11","c":3,"s":6,"ty":"问答","ev":"明","time":"1620-1643","src":[[18,["S70","S71","S72"]]],"t":"半导体空间电荷层","q":"为什么半导体一侧也有明显电势降？写等效电容。","qH":"<p>为什么半导体一侧也有明显电势降？写等效电容。</p>","aH":"<p>载流子密度比金属低，屏蔽距离更长，近表面载流子重排形成净空间电荷区，伴随能带弯曲，可有积累、耗尽或反型。</p><p><span class=\"math-inline\">1/C = 1/C<sub>SC</sub> + 1/C<sub>H</sub> + 1/C<sub>GC</sub></span>。耗尽区较厚、面电容小，分担较大电势降。电容依赖材料、掺杂与电位。</p>","aTxt":"载流子密度比金属低，屏蔽距离更长，近表面载流子重排形成净空间电荷区，伴随能带弯曲，可有积累、耗尽或反型。1/C = 1/CSC + 1/CH + 1/CGC。耗尽区较厚、面电容小，分担较大电势降。电容依赖材料、掺杂与电位。","k":"低载流子密度 · 能带弯曲 · 串联分压","v":"若 Csc 远小于另外两项，测得的电容接近谁？","rH":"<p>近似等于 Csc。电荷增量相同时，电势增量与电容成反比。</p>","rTxt":"近似等于 Csc。电荷增量相同时，电势增量与电容成反比。","longH":"","fig":""},{"id":"4-1","c":4,"s":1,"ty":"简答","ev":"补","time":"-","src":[[1,["S2","S3","S4"]],[3,["S11"]]],"t":"先固定电流符号","q":"写出 O＋ne⁻⇌R 的净电流并说明开路平衡。","qH":"<p>写出 O＋ne⁻⇌R 的净电流并说明开路平衡。</p>","aH":"<p>本章按阴极还原为正，分电流取幅值。</p><div class=\"formula\">i = i<sub>c</sub>−i<sub>a</sub> = nFA[k<sub>c</sub> c<sub>O</sub>(0,t)−k<sub>a</sub> c<sub>R</sub>(0,t)]</div><p>平衡时两分电流均为 i₀，净电流为零。定义 <span class=\"math-inline\">η = φ−φ<sub>eq</sub></span>，阴极极化时 η＜0。</p>","aTxt":"本章按阴极还原为正，分电流取幅值。i = ic−ia = nFA[kc cO(0,t)−ka cR(0,t)]平衡时两分电流均为 i₀，净电流为零。定义 η = φ−φeq，阴极极化时 η＜0。","k":"阴极正 · 幅值之差 · η 的方向","v":"电流密度怎么得到？","rH":"<p>总电流除以面积 A。若电流用 A、面积用 cm²，则 j 用 A/cm²。</p>","rTxt":"总电流除以面积 A。若电流用 A、面积用 cm²，则 j 用 A/cm²。","longH":"","fig":""},{"id":"4-2","c":4,"s":2,"ty":"计算","ev":"明","time":"1710-1728","src":[[6,["S21","S22","S23"]],[7,["S25"]]],"t":"S23 思考 · 势垒随电势改变","q":"从氧化物侧比较正移、负移。β＝0.3，n＝1，电势负移 0.20 V，求两势垒的摩尔变化。","qH":"<p>从氧化物侧比较正移、负移。β＝0.3，n＝1，电势负移 0.20 V，求两势垒的摩尔变化。</p>","aH":"<p>以还原消耗 O 为准，线性交叉模型 <span class=\"math-inline\">g<sub>O</sub> = g<sub>O</sub><sup>0</sup> + βne<sub>0</sub>Δφ</span>，<span class=\"math-inline\">g<sub>R</sub> = g<sub>R</sub><sup>0</sup>−(1−β)ne<sub>0</sub>Δφ</span>。</p><p>正移使还原势垒升高、氧化势垒降低，负移反向。每摩尔把 e₀ 换为 F。</p><p>还原变化 0.3×96485×(−0.20)＝−5.79 kJ/mol。氧化变化＋13.51 kJ/mol。</p>","aTxt":"以还原消耗 O 为准，线性交叉模型 gO = gO0 + βne0Δφ，gR = gR0−(1−β)ne0Δφ。正移使还原势垒升高、氧化势垒降低，负移反向。每摩尔把 e₀ 换为 F。还原变化 0.3×96485×(−0.20)＝−5.79 kJ/mol。氧化变化＋13.51 kJ/mol。","k":"β 给还原 · 互补系数 · 单粒子和摩尔","v":"画两条局部直线，如何检查交点位移？","rH":"<p>两支势垒增量的代数差应为 ne₀Δφ。S22 一电子铁对直接令 n＝1。</p>","rTxt":"两支势垒增量的代数差应为 ne₀Δφ。S22 一电子铁对直接令 n＝1。","longH":"","fig":""},{"id":"4-3","c":4,"s":3,"ty":"作图","ev":"明","time":"1735-1812","src":[[7,["S28"]],[8,["S31","S32"]],[9,["S33"]]],"t":"两张图的交点","q":"分别画速率常数图和分电流幅值图，标明交点坐标及单位。","qH":"<p>分别画速率常数图和分电流幅值图，标明交点坐标及单位。</p>","aH":"<p>横轴均用电极电势 φ，向右更正。还原支随 φ 降，氧化支随 φ 升。</p><p class=\"num-item\">① 纵轴 k，交点 <span class=\"math-inline\">(φ′,k<sup>0</sup>)</span>，式量电势处两速率常数相等，k⁰ 用 cm/s。</p><p class=\"num-item\">② 纵轴分电流幅值，交点 <span class=\"math-inline\">(φ<sub>eq</sub>,i<sub>0</sub>)</span>，净电流为零。</p><div class=\"formula\">i<sub>0</sub> = nFAk<sup>0</sup>(c<sub>O</sub><sup>*</sup>)<sup>1−β</sup>(c<sub>R</sub><sup>*</sup>)<sup>β</sup></div><p>浓度用 mol/cm³，A 用 cm²，i₀ 用 A。</p>","aTxt":"横轴均用电极电势 φ，向右更正。还原支随 φ 降，氧化支随 φ 升。① 纵轴 k，交点 (φ′,k0)，式量电势处两速率常数相等，k⁰ 用 cm/s。② 纵轴分电流幅值，交点 (φeq,i0)，净电流为零。i0 = nFAk0(cO*)1−β(cR*)β浓度用 mol/cm³，A 用 cm²，i₀ 用 A。","k":"式量与平衡 · k⁰ 与 i₀ · 表面浓度","v":"什么时候两个横坐标重合？","rH":"<p>同一浓度标度且形式电势已吸收活度系数时，氧化态和还原态本体浓度相等。</p>","rTxt":"同一浓度标度且形式电势已吸收活度系数时，氧化态和还原态本体浓度相等。","longH":"","fig":""},{"id":"4-4","c":4,"s":3,"ty":"问答","ev":"明","time":"1813-1915","src":[[10,["S40"]],[11,["S43"]],[12,["S46","S48"]],[14,["S53","S56"]]],"t":"B–V 方程的三个区间","q":"排除传质限制，写电流式，分别取小、过渡、大过电势极限。","qH":"<p>排除传质限制，写电流式，分别取小、过渡、大过电势极限。</p>","aH":"<p>先定符号。</p><div class=\"formula\">i = i<sub>0</sub>[e<sup>−βnFη/(RT)</sup>−e<sup>(1−β)nFη/(RT)</sup>]</div><p class=\"num-item\">① 小过电势，两指数保留一阶，<span class=\"math-inline\">i ≈ −i<sub>0</sub>nFη/(RT)</span>，<span class=\"math-inline\">R<sub>ct</sub> = −dη/di|<sub>0</sub> = RT/(nFi<sub>0</sub>)</span>，单位 Ω。</p><p class=\"num-item\">② 过渡区两支均保留。</p><p class=\"num-item\">③ 大负过电势时 <span class=\"math-inline\"><span class=\"math-fn\">ln</span>&thinsp;i = <span class=\"math-fn\">ln</span>&thinsp;i<sub>0</sub>−βnFη/(RT)</span>，大正时</p><div class=\"formula\"><span class=\"math-fn\">ln</span>&thinsp;|i| = <span class=\"math-fn\">ln</span>&thinsp;i<sub>0</sub> + (1−β)nFη/(RT)</div><p>电流数值须统一单位。</p><p>25 ℃ 单电子约 10 mV 是线性近似尺度。两支差百倍取 <span class=\"math-inline\">|η| &gt; 0.118/n <span class=\"math-rm\">V</span></span>，还须排除传质、副反应和欧姆降。</p>","aTxt":"先定符号。i = i0[e−βnFη/(RT)−e(1−β)nFη/(RT)]① 小过电势，两指数保留一阶，i ≈ −i0nFη/(RT)，Rct = −dη/di|0 = RT/(nFi0)，单位 Ω。② 过渡区两支均保留。③ 大负过电势时 ln&thinsp;i = ln&thinsp;i0−βnFη/(RT)，大正时ln&thinsp;|i| = ln&thinsp;i0 + (1−β)nFη/(RT)电流数值须统一单位。25 ℃ 单电子约 10 mV 是线性近似尺度。两支差百倍取 |η| &gt; 0.118/n V，还须排除传质、副反应和欧姆降。","k":"线性化 · 完整双支 · 单支 Tafel","v":"若用 j₀ 替换 i₀，得到什么量？","rH":"<p>面积归一化电阻，Ω·cm²。换用 lg 时斜率与 ln 差 ln 10 倍。</p>","rTxt":"面积归一化电阻，Ω·cm²。换用 lg 时斜率与 ln 差 ln 10 倍。","longH":"<p>用 Arrhenius 关系代入线性势垒。相对平衡点，阴极和阳极分电流各为 i₀ 乘对应指数。若存在浓差，还要分别乘 <span class=\"math-inline\">c<sub>O</sub>(0,t)/c<sub>O</sub><sup>*</sup></span> 和 <span class=\"math-inline\">c<sub>R</sub>(0,t)/c<sub>R</sub><sup>*</sup></span>。</p><p>两指数之比为 <span class=\"math-inline\"><span class=\"math-fn\">exp</span>[−nFη/(RT)]</span>，使之大于 100 或小于 0.01，得到 S53 尺度。近零时常数项抵消，两个一阶系数之和正好为 1。</p>","fig":""},{"id":"4-5","c":4,"s":3,"ty":"计算","ev":"明","time":"1915-1944","src":[[14,["S55","S53","S54"]]],"t":"S55 作业 · 五点拟合 Tafel","q":"25 ℃，O、R 各 0.01 M，面积 0.1 cm²。η/mV 依次 −100、−120、−150、−500、−600，对应 i/μA 为 45.9、62.6、100、965、965。画 ln i–η 并求 i₀、k⁰、α、Rct。","qH":"<p>25 ℃，O、R 各 0.01 M，面积 0.1 cm²。η/mV 依次 −100、−120、−150、−500、−600，对应 i/μA 为 45.9、62.6、100、965、965。画 ln i–η 并求 i₀、k⁰、α、Rct。</p>","aH":"<p class=\"num-item\">① 后两点是传质平台，排除。以 η/V 为横轴，ln(i/μA) 为纵轴。按题意前三点近似线性拟合。</p><p><span class=\"math-inline\">y = −15.577x + 2.2683</span>，<span class=\"math-inline\">i<sub>0</sub> = e<sup>2.2683</sup> = 9.66 μ<span class=\"math-rm\">A</span></span>。</p><div class=\"formula\"><span class=\"f-num\">②</span> −<span class=\"math-rm\">slope</span>·RT/F = αn = 0.400</div><p>题面未给 n，以下假定 n＝1，α 对应本章还原系数 β。</p><p class=\"num-item\">③ 0.01 M＝10⁻⁵ mol/cm³。</p><div class=\"formula\">k<sup>0</sup> = i<sub>0</sub>/(nFAc<sup>*</sup>) = 1.00×10<sup>−4</sup> <span class=\"math-rm\">cm/s</span></div><div class=\"formula\"><span class=\"f-num\">④</span> R<sub>ct</sub> = RT/(nFi<sub>0</sub>) = 2.66 <span class=\"math-rm\">kΩ</span></div><p>−100 mV 未达百倍判据，结果属近似。</p>","aTxt":"① 后两点是传质平台，排除。以 η/V 为横轴，ln(i/μA) 为纵轴。按题意前三点近似线性拟合。y = −15.577x + 2.2683，i0 = e2.2683 = 9.66 μA。② −slope·RT/F = αn = 0.400题面未给 n，以下假定 n＝1，α 对应本章还原系数 β。③ 0.01 M＝10⁻⁵ mol/cm³。k0 = i0/(nFAc*) = 1.00×10−4 cm/s④ Rct = RT/(nFi0) = 2.66 kΩ−100 mV 未达百倍判据，结果属近似。","k":"剔平台 · 横轴 V · 指数还原截距 · 声明 n","v":"改用安培取对数，截距、斜率怎么变？","rH":"<p>截距减 ln 10⁶，约 −11.547，斜率不变。若 n＝2，α、k⁰、Rct 各减半。</p>","rTxt":"截距减 ln 10⁶，约 −11.547，斜率不变。若 n＝2，α、k⁰、Rct 各减半。","longH":"<p>计算器依次录入 (−0.100,3.8265)、(−0.120,4.1368)、(−0.150,4.6052)，选线性回归。</p><p>手算可用</p><div class=\"formula\">m = ∑(x−<span class=\"math-overbar\">x</span>)(y−<span class=\"math-overbar\">y</span>)/∑(x−<span class=\"math-overbar\">x</span>)<sup>2</sup></div><p><span class=\"math-inline\">b = <span class=\"math-overbar\">y</span>−m<span class=\"math-overbar\">x</span></span>。截距是外推单支电流的对数，平衡净电流本身为零。</p>","fig":""},{"id":"4-6","c":4,"s":3,"ty":"计算","ev":"明","time":"1915-1944","src":[[15,["S58","S59","S60"]]],"t":"S58–60 例题 · 三个电流密度","q":"25 ℃，O、R 各 1 M，k⁰＝10⁻³ cm/s，β＝0.5，n＝1。忽略传质，求 j₀ 及 j 为 40、600、1200 mA/cm² 时的 η，再比较 β＝0.3 与 0.5 的图。","qH":"<p>25 ℃，O、R 各 1 M，k⁰＝10⁻³ cm/s，β＝0.5，n＝1。忽略传质，求 j₀ 及 j 为 40、600、1200 mA/cm² 时的 η，再比较 β＝0.3 与 0.5 的图。</p>","aH":"<p class=\"num-item\">① <span class=\"math-inline\">j<sub>0</sub> = Fk<sup>0</sup>c<sup>*</sup> = 96.49 <span class=\"math-rm\">mA/cm<sup>2</sup></span></span>，因 1 M＝10⁻³ mol/cm³。</p><p class=\"num-item\">② 40 用线性式约 −10.65 mV，已近边界。600 用完整式约 −95.18 mV。1200 用 Tafel 得 −129.52 mV。</p><p class=\"num-item\">③ 校误 · S60 的 95.6 mV 漏负号，S59 的 −0.126 V 与代入值略异。完整式依次 −10.58、−95.18、−129.85 mV。</p><p class=\"num-item\">④ 横轴 η，纵轴 lg|j|。远离零的阴极斜率为 <span class=\"math-inline\">−βnF/(2.303RT)</span>，阳极为 <span class=\"math-inline\">(1−β)nF/(2.303RT)</span>。β 降低则阴极变缓、阳极变陡。S60 插图纵轴为普通电流，勿照抄成对数图。</p>","aTxt":"① j0 = Fk0c* = 96.49 mA/cm2，因 1 M＝10⁻³ mol/cm³。② 40 用线性式约 −10.65 mV，已近边界。600 用完整式约 −95.18 mV。1200 用 Tafel 得 −129.52 mV。③ 校误 · S60 的 95.6 mV 漏负号，S59 的 −0.126 V 与代入值略异。完整式依次 −10.58、−95.18、−129.85 mV。④ 横轴 η，纵轴 lg|j|。远离零的阴极斜率为 −βnF/(2.303RT)，阳极为 (1−β)nF/(2.303RT)。β 降低则阴极变缓、阳极变陡。S60 插图纵轴为普通电流，勿照抄成对数图。","k":"单位 · 选区 · 阴极负过电势 · 比斜率","v":"怎么不用试根逐个验算？","rH":"<p>β＝0.5 时两指数对称，</p><div class=\"formula\">η = −<span class=\"frac\"><span>2RT</span><span>nF</span></span><span class=\"math-fn\">asinh</span><span class=\"frac\"><span>j</span><span>2j<sub>0</sub></span></span></div>","rTxt":"β＝0.5 时两指数对称，η = −2RTnFasinhj2j0","longH":"<p>令 <span class=\"math-inline\">x = <span class=\"math-fn\">exp</span>[−nFη/(2RT)]</span>，则 <span class=\"math-inline\">j/j<sub>0</sub> = x−1/x</span>。取正根 <span class=\"math-inline\">x = (j/j<sub>0</sub> + <span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">(j/j<sub>0</sub>)<sup>2</sup> + 4</span></span>)/2</span>，最后 <span class=\"math-inline\">η = −2RT<span class=\"math-fn\">ln</span>&thinsp;x/(nF)</span>。</p><p>以 600 为例，先按 600÷96.485，求根得 x≈6.38，再取自然对数乘 −51.38 mV。</p>","fig":""},{"id":"4-7","c":4,"s":3,"ty":"计算","ev":"明","time":"1945-2029","src":[[16,["S61"]]],"t":"第二思考题 · Cu 与 Pt 单原子速率","q":"表面电流密度 1 mA/cm²，每个 Cu 原子每秒传多少电子？每个 Pt 原子每秒析出多少 H 原子？","qH":"<p>表面电流密度 1 mA/cm²，每个 Cu 原子每秒传多少电子？每个 Pt 原子每秒析出多少 H 原子？</p>","aH":"<p class=\"num-item\">① 取 1 cm²、1 s。<span class=\"math-inline\">N<sub>e</sub> = jtA/e<sub>0</sub> = 6.24×10<sup>15</sup></span>。</p><p class=\"num-item\">② 作业取平整 fcc(111)，<span class=\"math-inline\">n<sub>s</sub> = 4/(<span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">3</span></span>a<sup>2</sup>)</span>。a 分别为 0.3615、0.3924 nm，换成 cm 得面密度 1.77、1.50 ×10¹⁵ cm⁻²。</p><p class=\"num-item\">③ <span class=\"math-inline\">r = j/(e<sub>0</sub>n<sub>s</sub>)</span>。Cu 平均约 3.53 个电子/(原子·s)。Pt 若全部用于析氢，约 4.16 个 H 原子当量/(原子·s)，即 2.08 个 H₂ 分子当量。</p>","aTxt":"① 取 1 cm²、1 s。Ne = jtA/e0 = 6.24×1015。② 作业取平整 fcc(111)，ns = 4/(√3a2)。a 分别为 0.3615、0.3924 nm，换成 cm 得面密度 1.77、1.50 ×10¹⁵ cm⁻²。③ r = j/(e0ns)。Cu 平均约 3.53 个电子/(原子·s)。Pt 若全部用于析氢，约 4.16 个 H 原子当量/(原子·s)，即 2.08 个 H₂ 分子当量。","k":"表面原子 · 面密度 · 一电子一 H · 平均速率","v":"析氢电流效率 80%，真实面积为几何面积两倍，j 按几何面积报，结果呢？","rH":"<p>每 Pt 原子约 4.16×0.80÷2＝1.66 个 H 原子当量每秒。</p>","rTxt":"每 Pt 原子约 4.16×0.80÷2＝1.66 个 H 原子当量每秒。","longH":"","fig":""},{"id":"4-8","c":4,"s":3,"ty":"作图","ev":"明","time":"2031-2142","src":[[16,["S63","S64","S62"]],[17,["S65","S66"]]],"t":"极化图与工作电压","q":"照两图标开路、同一工作电流、两极过电势与内阻压降。为什么效率必须考虑？","qH":"<p>照两图标开路、同一工作电流、两极过电势与内阻压降。为什么效率必须考虑？</p>","aH":"<p>横轴沿 −φ 增大，纵轴 ln|i|。两极平衡电势之差为开路电动势，开路没有输出功率。通流后在相同电流幅值水平线上读两极偏移。</p><p>忽略浓差，令 <span class=\"math-inline\">L = |i|R<sub>cell</sub> + |η<sub>+</sub>| + |η<sub>−</sub>|</span>，单位 V。</p><p class=\"num-item\">① 原电池 <span class=\"math-inline\">E = <span class=\"math-rm\">EMF</span>−L</span>，电压效率 <span class=\"math-inline\">E/<span class=\"math-rm\">EMF</span></span>。</p><p class=\"num-item\">② 电解池 <span class=\"math-inline\">E = <span class=\"math-rm\">EMF</span> + L</span>，电压效率 <span class=\"math-inline\"><span class=\"math-rm\">EMF</span>/E</span>。</p><p>提高交换电流、催化降势垒、降低电流密度和内阻可减损。补充 · 法拉第效率看目标电量占比。录音强调效率必须考虑，没有确认必考。</p>","aTxt":"横轴沿 −φ 增大，纵轴 ln|i|。两极平衡电势之差为开路电动势，开路没有输出功率。通流后在相同电流幅值水平线上读两极偏移。忽略浓差，令 L = |i|Rcell + |η+| + |η−|，单位 V。① 原电池 E = EMF−L，电压效率 E/EMF。② 电解池 E = EMF + L，电压效率 EMF/E。提高交换电流、催化降势垒、降低电流密度和内阻可减损。补充 · 法拉第效率看目标电量占比。录音强调效率必须考虑，没有确认必考。","k":"开路无功 · 放电减 · 电解加 · 两种效率","v":"EMF 为 1.10 V，两极损失 50 和 30 mV，0.20 A 通过 0.50 Ω。","rH":"<p>L＝0.18 V。放电 0.92 V，电压效率 83.6%。电解 1.28 V，电压效率 85.9%。</p>","rTxt":"L＝0.18 V。放电 0.92 V，电压效率 83.6%。电解 1.28 V，电压效率 85.9%。","longH":"","fig":""},{"id":"4-9","c":4,"s":4,"ty":"问答","ev":"补","time":"-","src":[[17,["S67"]],[18,["S70"]],[19,["S73","S74","S75"]]],"t":"复杂反应与双层效应","q":"为什么支持盐浓度改变，Zn 在汞齐上的交换电流密度也可能变？","qH":"<p>为什么支持盐浓度改变，Zn 在汞齐上的交换电流密度也可能变？</p>","aH":"<p>多步反应先找速控步，其他步骤可近似预平衡。双层改变反应面处的局部电势和活性粒子浓度，两种影响可竞争。</p><p>S74 的 0.39、0.41、0.29 mA/cm² 不单调。Boltzmann 因子为 <span class=\"math-inline\"><span class=\"math-fn\">exp</span>[−zFψ<sub>d</sub>/(RT)]</span>，指数须无量纲。</p>","aTxt":"多步反应先找速控步，其他步骤可近似预平衡。双层改变反应面处的局部电势和活性粒子浓度，两种影响可竞争。S74 的 0.39、0.41、0.29 mA/cm² 不单调。Boltzmann 因子为 exp[−zFψd/(RT)]，指数须无量纲。","k":"速控步 · 局部浓度 · 有效电势","v":"SEI 膜为何能抑制持续分解？","rH":"<p>理想 SEI 允许离子迁移而限制电子穿透，减少电解液继续还原。</p>","rTxt":"理想 SEI 允许离子迁移而限制电子穿透，减少电解液继续还原。","longH":"","fig":""},{"id":"4-10","c":4,"s":5,"ty":"作图","ev":"明","time":"2144-2246","src":[[22,["S85","S86","S87"]]],"t":"N 型与 P 型曲线可信吗","q":"结合课件暗态模型，从多数载流子解释两种极化方向。遇到相反的数据先检查什么？","qH":"<p>结合课件暗态模型，从多数载流子解释两种极化方向。遇到相反的数据先检查什么？</p>","aH":"<p>N 型多数载流子为电子，阴极极化时较易供电子还原，反向可受少数载流子限制。P 型以空穴为主，较易支持阳极氧化。</p><p>按横轴实际电势方向、纵轴电流正负检查导通支。核对光照、掺杂、参比、接触与表面态，再评判数据。方向按课件，录音未核清具体测试名。</p>","aTxt":"N 型多数载流子为电子，阴极极化时较易供电子还原，反向可受少数载流子限制。P 型以空穴为主，较易支持阳极氧化。按横轴实际电势方向、纵轴电流正负检查导通支。核对光照、掺杂、参比、接触与表面态，再评判数据。方向按课件，录音未核清具体测试名。","k":"多数载流子 · 暗态 · 读轴","v":"光照下反向电流变大一定造假吗？","rH":"<p>不能这样判断，光生载流子可解除原有少数载流子限制。</p>","rTxt":"不能这样判断，光生载流子可解除原有少数载流子限制。","longH":"","fig":""},{"id":"5-1","c":5,"s":1,"ty":"计算","ev":"明","time":"2310-2420","src":[[3,["S11","S12"]],[1,["S3"]],[2,["S7"]],[5,["S19"]]],"t":"S11 思考 · Cu²⁺ 三项通量","q":"25 ℃，D＝7.2×10⁻⁶ cm²/s，C＝1 mol/L，场强＋1 V/cm，浓度梯度＋1 mol·L⁻¹·cm⁻¹，流速＋10 cm/s。逐项估算通量。","qH":"<p>25 ℃，D＝7.2×10⁻⁶ cm²/s，C＝1 mol/L，场强＋1 V/cm，浓度梯度＋1 mol·L⁻¹·cm⁻¹，流速＋10 cm/s。逐项估算通量。</p>","aH":"<div class=\"formula\">J<sub>i</sub> = −D<sub>i</sub><span class=\"frac\"><span>∂C<sub>i</sub></span><span>∂x</span></span>−<span class=\"frac\"><span>z<sub>i</sub>FD<sub>i</sub>C<sub>i</sub></span><span>RT</span></span><span class=\"frac\"><span>∂ψ</span><span>∂x</span></span> + v<sub>x</sub> C<sub>i</sub></div><p>先把浓度和梯度中的 L 换成 1000 cm³，且 <span class=\"math-inline\">E = −∂ψ/∂x</span>。</p><p class=\"num-item\">① 扩散 −7.20×10⁻⁹。</p><p class=\"num-item\">② 电迁移 ＋2×7.2×10⁻⁶×10⁻³/0.02569＝＋5.61×10⁻⁷。</p><p class=\"num-item\">③ 对流 ＋0.010。均为 mol·cm⁻²·s⁻¹。</p><p>原图的 D 按扩散系数量纲读，通量不是电流密度，后者需乘 zF。</p>","aTxt":"Ji = −Di∂Ci∂x−ziFDiCiRT∂ψ∂x + vx Ci先把浓度和梯度中的 L 换成 1000 cm³，且 E = −∂ψ/∂x。① 扩散 −7.20×10⁻⁹。② 电迁移 ＋2×7.2×10⁻⁶×10⁻³/0.02569＝＋5.61×10⁻⁷。③ 对流 ＋0.010。均为 mol·cm⁻²·s⁻¹。原图的 D 按扩散系数量纲读，通量不是电流密度，后者需乘 zF。","k":"梯度 · 电场负号 · L 换 cm³","v":"后续怎样把问题化成单纯扩散？","rH":"<p>静置、短时抑制对流，加大量惰性支持电解质使反应离子的迁移贡献可忽略。</p>","rTxt":"静置、短时抑制对流，加大量惰性支持电解质使反应离子的迁移贡献可忽略。","longH":"","fig":""},{"id":"5-2","c":5,"s":1,"ty":"简答","ev":"明","time":"2346-2420","src":[[2,["S8"]],[3,["S10"]],[6,["S22","S24"]]],"t":"两条 Fick 定律的联系","q":"写一维扩散通量和浓度随时间变化的关系。为什么会多一次空间求导？","qH":"<p>写一维扩散通量和浓度随时间变化的关系。为什么会多一次空间求导？</p>","aH":"<p>第一定律 <span class=\"math-inline\">J = −D∂c/∂x</span>，负号表示沿浓度下降方向。</p><p>薄层的积累等于流入减流出。无均相源项时</p><div class=\"formula\">∂c/∂t = −∂J/∂x</div><p>代入且 D 恒定得第二定律</p><div class=\"formula\">∂c/∂t = D∂<sup>2</sup>c/∂x<sup>2</sup></div><p>D 用 m²/s 时，c 用 mol/m³，x 用 m。</p>","aTxt":"第一定律 J = −D∂c/∂x，负号表示沿浓度下降方向。薄层的积累等于流入减流出。无均相源项时∂c/∂t = −∂J/∂x代入且 D 恒定得第二定律∂c/∂t = D∂2c/∂x2D 用 m²/s 时，c 用 mol/m³，x 用 m。","k":"通量 · 局部守恒 · 曲率","v":"稳态是否一定没有物质流动？","rH":"<p>不一定。线性浓度剖面曲率为零，仍可有非零恒定扩散通量。</p>","rTxt":"不一定。线性浓度剖面曲率为零，仍可有非零恒定扩散通量。","longH":"","fig":""},{"id":"5-3","c":5,"s":2,"ty":"作图","ev":"明","time":"2421-2456","src":[[9,["S36","S35"]],[7,["S25"]],[8,["S33"]],[10,["S38","S39"]]],"t":"电势阶跃与 Cottrell 反算","q":"写出极限扩散电流，设计一幅图由斜率求 D。为什么不取最早与最晚的点？","qH":"<p>写出极限扩散电流，设计一幅图由斜率求 D。为什么不取最早与最晚的点？</p>","aH":"<p>静止、半无限平面扩散，初始均匀、充分支持电解质，阶跃后表面 O 近零。</p><p><span class=\"math-inline\">i<sub>L</sub>(t) = nFAc<sub>O</sub><sup>*</sup><span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">D<sub>O</sub>/(πt)</span></span></span>。横轴 <span class=\"math-inline\">t<sup>−1/2</sup></span>，纵轴 i，理想过原点，斜率 m 的单位 A·s¹ᐟ²。</p><p><span class=\"math-inline\">D<sub>O</sub> = π[m/(nFAc<sub>O</sub><sup>*</sup>)]<sup>2</sup></span>。A 用 cm²、浓度用 mol/cm³，D 用 cm²/s。早期有充电电流，晚期自然对流会干扰。</p><p>积分后作 Q 对 √t，斜率为 2m，截距可含双层及吸附电量。</p>","aTxt":"静止、半无限平面扩散，初始均匀、充分支持电解质，阶跃后表面 O 近零。iL(t) = nFAcO*√DO/(πt)。横轴 t−1/2，纵轴 i，理想过原点，斜率 m 的单位 A·s¹ᐟ²。DO = π[m/(nFAcO*)]2。A 用 cm²、浓度用 mol/cm³，D 用 cm²/s。早期有充电电流，晚期自然对流会干扰。积分后作 Q 对 √t，斜率为 2m，截距可含双层及吸附电量。","k":"表面耗尽 · 根号时间 · 斜率平方","v":"1 mM、1 cm²、n＝1，1 s 极限电流 172 μA。4 s 时多大，D 约多少？","rH":"<p>电流减半为 86 μA。用 m＝172×10⁻⁶ A·s¹ᐟ²，得 D≈1.00×10⁻⁵ cm²/s。</p>","rTxt":"电流减半为 86 μA。用 m＝172×10⁻⁶ A·s¹ᐟ²，得 D≈1.00×10⁻⁵ cm²/s。","longH":"<p>出发点是阶跃后的浓度场</p><div class=\"formula\">c<sub>O</sub>(x,t) = c<sub>O</sub><sup>*</sup><span class=\"math-fn\">erf</span>[x/(2<span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">D<sub>O</sub>t</span></span>)]</div><p>在 x＝0 处求斜率为 <span class=\"math-inline\">c<sub>O</sub><sup>*</sup>/<span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">πD<sub>O</sub>t</span></span></span>。还原取正，乘 nFAD 得电流。有效扩散层厚度约 <span class=\"math-inline\"><span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">πD<sub>O</sub>t</span></span></span>。</p>","fig":""},{"id":"5-4","c":5,"s":2,"ty":"问答","ev":"明","time":"2457-2520","src":[[10,["S41"]],[11,["S42","S43","S44"]]],"t":"超微电极为何趋于稳态","q":"从球形扩散表达式判断何时近似与时间无关。写出三项优势。","qH":"<p>从球形扩散表达式判断何时近似与时间无关。写出三项优势。</p>","aH":"<p>球形电极 <span class=\"math-inline\">i<sub>L</sub> = nFADc<sup>*</sup>[1/<span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">πDt</span></span> + 1/r<sub>0</sub>]</span>。</p><p class=\"num-item\">① 半径远小于扩散层厚度时，径向扩散从更大区域补给，1/r₀ 项占主导。大小有限的时间内近似稳态，初始仍有瞬态。</p><p class=\"num-item\">② 球稳态 <span class=\"math-inline\">4πnFDr<sub>0</sub>c<sup>*</sup></span>，圆盘为 <span class=\"math-inline\">4nFDr<sub>0</sub>c<sup>*</sup></span>。</p><p class=\"num-item\">③ 响应快，空间分辨率高，绝对电流小、欧姆降小，适用低电导介质。</p>","aTxt":"球形电极 iL = nFADc*[1/√πDt + 1/r0]。① 半径远小于扩散层厚度时，径向扩散从更大区域补给，1/r₀ 项占主导。大小有限的时间内近似稳态，初始仍有瞬态。② 球稳态 4πnFDr0c*，圆盘为 4nFDr0c*。③ 响应快，空间分辨率高，绝对电流小、欧姆降小，适用低电导介质。","k":"尺度比 · 径向补给 · 小 iR","v":"半径减半，稳态电流和特征时间各怎样变化？","rH":"<p>稳态电流减半。特征时间与 r₀²/D 同阶，变为四分之一。</p>","rTxt":"稳态电流减半。特征时间与 r₀²/D 同阶，变为四分之一。","longH":"","fig":""},{"id":"5-5","c":5,"s":3,"ty":"计算","ev":"明","time":"2520-2559","src":[[12,["S49","S46","S47","S48"]],[13,["S50"]]],"t":"S49 练习 · 过渡时间与表面浓度","q":"静止溶液，O＋2e⁻→R。Dₒ＝10⁻⁵ cm²/s，O 初始 0.1 M，R 初始零，恒阴极 j＝0.1 A/cm²。求 τ 及 1 ms 时表面两浓度，取两者 D 相等。","qH":"<p>静止溶液，O＋2e⁻→R。Dₒ＝10⁻⁵ cm²/s，O 初始 0.1 M，R 初始零，恒阴极 j＝0.1 A/cm²。求 τ 及 1 ms 时表面两浓度，取两者 D 相等。</p>","aH":"<p class=\"num-item\">① 扩散控制、平面半无限，O 表面首次耗尽定义 τ。</p><div class=\"formula\">c<sub>O</sub>(0,t) = c<sub>O</sub><sup>*</sup>−<span class=\"frac\"><span>2j</span><span>nF</span></span><span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">t/(πD<sub>O</sub>)</span></span></div><p class=\"num-item\">② 令其为零得 Sand 式 <span class=\"math-inline\"><span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">τ</span></span> = nFc<sub>O</sub><sup>*</sup><span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">πD<sub>O</sub></span></span>/(2j)</span>。0.1 M＝10⁻⁴ mol/cm³，得 √τ＝0.5408 s¹ᐟ²，τ＝0.29246 s。</p><p class=\"num-item\">③ <span class=\"math-inline\"><span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">t/τ</span></span> = 0.05848</span>，O 为 0.1×(1−0.05848)＝0.09415 M，R 为 0.00585 M。</p><p class=\"box-fix\">校读 · S50 例图横轴读数与题给参数不合，按相同条件 τ 应为约 292 ms。</p>","aTxt":"① 扩散控制、平面半无限，O 表面首次耗尽定义 τ。cO(0,t) = cO*−2jnF√t/(πDO)② 令其为零得 Sand 式 √τ = nFcO*√πDO/(2j)。0.1 M＝10⁻⁴ mol/cm³，得 √τ＝0.5408 s¹ᐟ²，τ＝0.29246 s。③ √t/τ = 0.05848，O 为 0.1×(1−0.05848)＝0.09415 M，R 为 0.00585 M。校读 · S50 例图横轴读数与题给参数不合，按相同条件 τ 应为约 292 ms。","k":"先求根 · 1 ms 换秒 · 耗尽条件","v":"若 Dᵣ 变为 Dₒ 的 1/4，O 的 τ 和表面 R 怎么变？","rH":"<p>τ 不变。</p><div class=\"formula\">c<sub>R</sub>(0,t) = <span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">D<sub>O</sub>/D<sub>R</sub></span></span>&thinsp;c<sub>O</sub><sup>*</sup><span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">t/τ</span></span></div><p>R 加倍至约 0.0117 M。</p>","rTxt":"τ 不变。cR(0,t) = √DO/DR&thinsp;cO*√t/τR 加倍至约 0.0117 M。","longH":"","fig":""},{"id":"5-6","c":5,"s":3,"ty":"作图","ev":"明","time":"2520-2559","src":[[14,["S55"]],[13,["S52","S53"]]],"t":"S55 作业 · 恒电流阳极氧化","q":"R−ne⁻⇌O，初始仅有 R。依题号写 1. 两表面浓度 2. 过渡时间 3. φ–t 式与曲线。","qH":"<p>R−ne⁻⇌O，初始仅有 R。依题号写</p><p class=\"num-item\">1. 两表面浓度</p><p class=\"num-item\">2. 过渡时间</p><p class=\"num-item\">3. φ–t 式与曲线。</p>","aH":"<p>取阳极电流幅值 |i|，平面扩散、完全可逆。</p><p class=\"num-item\">1. <span class=\"math-inline\">c<sub>R</sub>(0,t) = c<sub>R</sub><sup>*</sup>(1−<span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">t/τ</span></span>)</span>，</p><div class=\"formula\">c<sub>O</sub>(0,t) = c<sub>R</sub><sup>*</sup><span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">D<sub>R</sub>/D<sub>O</sub></span></span><span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">t/τ</span></span></div><p class=\"num-item\">2. 令 R 为零，</p><div class=\"formula\"><span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">τ</span></span> = nFAc<sub>R</sub><sup>*</sup><span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">πD<sub>R</sub></span></span>/(2|i|)</div><div class=\"formula\"><span class=\"f-num\">3.</span> φ = φ<sup>θ</sup> + <span class=\"frac\"><span>RT</span><span>nF</span></span><span class=\"math-fn\">ln</span>&thinsp;<span class=\"frac\"><span>c<sub>O</sub></span><span>c<sub>R</sub></span></span></div><p>即</p><div class=\"formula\">φ = φ<sub>1/4</sub> + <span class=\"frac\"><span>RT</span><span>nF</span></span><span class=\"math-fn\">ln</span>&thinsp;<span class=\"frac\"><span><span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">t</span></span></span><span><span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">τ</span></span>−<span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">t</span></span></span></span></div><p>横轴 t、纵轴 φ 向上更正，0＜t＜τ 内先快升、变缓、近 τ 陡升。τ/4 处</p><div class=\"formula\">φ<sub>1/4</sub> = φ<sup>θ</sup> + <span class=\"frac\"><span>RT</span><span>2nF</span></span><span class=\"math-fn\">ln</span>&thinsp;(D<sub>R</sub>/D<sub>O</sub>)</div><p>端点发散是理想化极限。</p>","aTxt":"取阳极电流幅值 |i|，平面扩散、完全可逆。1. cR(0,t) = cR*(1−√t/τ)，cO(0,t) = cR*√DR/DO√t/τ2. 令 R 为零，√τ = nFAcR*√πDR/(2|i|)3. φ = φθ + RTnFln&thinsp;cOcR即φ = φ1/4 + RTnFln&thinsp;√t√τ−√t横轴 t、纵轴 φ 向上更正，0＜t＜τ 内先快升、变缓、近 τ 陡升。τ/4 处φ1/4 = φθ + RT2nFln&thinsp;(DR/DO)端点发散是理想化极限。","k":"消耗 R · 生成 O · 正向上升 · 四分之一点","v":"怎样从图上判别可逆性？","rH":"<p>25 ℃ 下 φ(3τ/4)−φ(τ/4) 约 48/n mV。若改为还原，曲线向下，差值反号。</p>","rTxt":"25 ℃ 下 φ(3τ/4)−φ(τ/4) 约 48/n mV。若改为还原，曲线向下，差值反号。","longH":"<p>恒流固定表面通量，两种物质表面浓度改变量大小分别为</p><div class=\"formula\"><span class=\"frac\"><span>2|i|</span><span>nFA</span></span><span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">t/(πD<sub>i</sub>)</span></span></div><p>R 消耗取负，O 生成取正。</p><p>用 τ 消去电流，代入能斯特式。横轴改成 <span class=\"math-inline\"><span class=\"math-fn\">ln</span>&thinsp;[<span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">t</span></span>/(<span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">τ</span></span>−<span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">t</span></span>)]</span>，纵轴 φ，斜率 RT/(nF)，截距 φ₁/₄。</p>","fig":"assets/恒电流_氧化过程_phi_t曲线.png"},{"id":"5-7","c":5,"s":3,"ty":"问答","ev":"明","time":"2604-2637","src":[[15,["S60","S61","S62"]],[16,["S63"]]],"t":"浓差极化与电化学极化","q":"用可逆界面浓度比说明电流如何改变电势。","qH":"<p>用可逆界面浓度比说明电流如何改变电势。</p>","aH":"<p>有净反应电流时，表面消耗或生成可能快于补给，界面浓度偏离本体，局部平衡电势随之改变。</p><div class=\"formula\">η<sub>conc</sub> = <span class=\"frac\"><span>RT</span><span>nF</span></span><span class=\"math-fn\">ln</span>&thinsp;<span class=\"frac\"><span>c<sub>O</sub>(0,t)c<sub>R</sub><sup>*</sup></span><span>c<sub>R</sub>(0,t)c<sub>O</sub><sup>*</sup></span></span></div><p>假定两者本体均非零、以浓度代活度。还原时通常为负。</p><p>电化学极化来自电子转移迟缓。可逆界面仍可能有浓差极化。</p>","aTxt":"有净反应电流时，表面消耗或生成可能快于补给，界面浓度偏离本体，局部平衡电势随之改变。ηconc = RTnFln&thinsp;cO(0,t)cR*cR(0,t)cO*假定两者本体均非零、以浓度代活度。还原时通常为负。电化学极化来自电子转移迟缓。可逆界面仍可能有浓差极化。","k":"表面比值 · 偏离本体 · 电荷转移","v":"怎样分别减小两种极化？","rH":"<p>加强传质减浓差极化，合适催化剂增大交换电流减活化极化。</p>","rTxt":"加强传质减浓差极化，合适催化剂增大交换电流减活化极化。","longH":"","fig":""},{"id":"5-8","c":5,"s":3,"ty":"计算","ev":"明","time":"2638-2720","src":[[16,["S66","S64","S65"]]],"t":"S66 练习 · 铅镉两段时间","q":"汞池阴极。Pb²⁺ 标液 1.00 mM、273 mA、25.9 s，Cd²⁺ 标液 0.69 mM、136 mA、42.0 s。混合液 56.5 mA，两波宽 7.08、7.00 s，分别求浓度。","qH":"<p>汞池阴极。Pb²⁺ 标液 1.00 mM、273 mA、25.9 s，Cd²⁺ 标液 0.69 mM、136 mA、42.0 s。混合液 56.5 mA，两波宽 7.08、7.00 s，分别求浓度。</p>","aH":"<p class=\"num-item\">① 同电极同介质。铅四分之一波电势 −0.38 V 比镉 −0.56 V 更正，先还原。第二次突跃时刻是 7.08＋7.00＝14.08 s。</p><p class=\"num-item\">② 各组分用标液消去扩散常数。</p><div class=\"formula\">c<sub>Pb</sub> = 1.00<span class=\"frac\"><span>56.5<span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">7.08</span></span></span><span>273<span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">25.9</span></span></span></span> = 0.1082 <span class=\"math-rm\">mM</span></div><p class=\"num-item\">③ 铅耗到表面近零后仍扩散供给，第二波两者分担电流。</p><div class=\"formula\">c<sub>Cd</sub> = 0.69<span class=\"frac\"><span>56.5(<span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">14.08</span></span>−<span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">7.08</span></span>)</span><span>136<span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">42.0</span></span></span></span> = 0.04828 <span class=\"math-rm\">mM</span></div><p>先加时间，再开方作差。具体离子和秒数来自原题。</p>","aTxt":"① 同电极同介质。铅四分之一波电势 −0.38 V 比镉 −0.56 V 更正，先还原。第二次突跃时刻是 7.08＋7.00＝14.08 s。② 各组分用标液消去扩散常数。cPb = 1.0056.5√7.08273√25.9 = 0.1082 mM③ 铅耗到表面近零后仍扩散供给，第二波两者分担电流。cCd = 0.6956.5(√14.08−√7.08)136√42.0 = 0.04828 mM先加时间，再开方作差。具体离子和秒数来自原题。","k":"两个时刻 · 先铅后镉 · 根号之差","v":"若题干给的是两次突跃的绝对时刻 7.08 与 14.08 s，还要相加吗？","rH":"<p>不用。直接取两个绝对时刻的平方根之差。</p>","rTxt":"不用。直接取两个绝对时刻的平方根之差。","longH":"<p>按 S64–65，首个突跃有 <span class=\"math-inline\">i<span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">τ<sub>1</sub></span></span> = K<sub>Pb</sub>c<sub>Pb</sub></span>，第二个有</p><div class=\"formula\">i<span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">τ<sub>1</sub> + τ<sub>2</sub></span></span> = K<sub>Pb</sub>c<sub>Pb</sub> + K<sub>Cd</sub>c<sub>Cd</sub></div><p>逐式相减消去铅。各 <span class=\"math-inline\">K = i<sub>std</sub><span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">τ<sub>std</sub></span></span>/c<sub>std</sub></span>，标准和样品电流用同一单位即可。</p>","fig":""},{"id":"5-9","c":5,"s":4,"ty":"作图","ev":"补","time":"-","src":[[17,["S67","S68","S69","S70"]]],"t":"旋转圆盘与环盘","q":"画 Levich 直线，说明怎样反求扩散系数，环电极另测什么。","qH":"<p>画 Levich 直线，说明怎样反求扩散系数，环电极另测什么。</p>","aH":"<p>层流、稳态、扩散极限，</p><div class=\"formula\">i<sub>L</sub> = 0.62nFAD<sup>2/3</sup>ν<sup>−1/6</sup>ω<sup>1/2</sup>c<sup>*</sup></div><p>横轴 √ω，纵轴 iL，理想截距零，斜率 m。<span class=\"math-inline\">D = [mν<sup>1/6</sup>/(0.62nFAc<sup>*</sup>)]<sup>3/2</sup></span>。ω 用 rad/s，运动黏度 ν 和 D 用 cm²/s。</p><p class=\"box-fix\">校误 · S68 系数 0.62 要配面积 πr²、D 的 2/3 次方。环盘用独立控电位的环检测盘生成的中间体。</p>","aTxt":"层流、稳态、扩散极限，iL = 0.62nFAD2/3ν−1/6ω1/2c*横轴 √ω，纵轴 iL，理想截距零，斜率 m。D = [mν1/6/(0.62nFAc*)]3/2。ω 用 rad/s，运动黏度 ν 和 D 用 cm²/s。校误 · S68 系数 0.62 要配面积 πr²、D 的 2/3 次方。环盘用独立控电位的环检测盘生成的中间体。","k":"转速换角速度 · 面积 · 斜率","v":"转速从 400 变到 1600 rpm，扩散极限电流怎样变？","rH":"<p>增至两倍。绝对值计算先用 ω＝2π×rpm/60。</p>","rTxt":"增至两倍。绝对值计算先用 ω＝2π×rpm/60。","longH":"","fig":""},{"id":"6-1","c":6,"s":1,"ty":"简答","ev":"明","time":"2731-2824","src":[[1,["S2","S3","S4"]],[2,["S5"]]],"t":"电势与传质如何同时决定电流","q":"为什么完全可逆也会出现极限电流？写出电势控制和扩散控制各一条边界。","qH":"<p>为什么完全可逆也会出现极限电流？写出电势控制和扩散控制各一条边界。</p>","aH":"<p>电子转移足够快时表面服从能斯特关系，电势规定表面 O/R 比。</p><div class=\"formula\">φ = φ<sup>θ</sup> + (RT/nF)<span class=\"math-fn\">ln</span>&thinsp;[c<sub>O</sub>(0,t)/c<sub>R</sub>(0,t)]</div><p>电流还须满足表面物料守恒，<span class=\"math-inline\">i = nFAD<sub>O</sub>(∂c<sub>O</sub>/∂x)<sub>0</sub></span>。负移至 O 几乎耗尽，继续加大还原驱动力也受扩散供料约束。</p>","aTxt":"电子转移足够快时表面服从能斯特关系，电势规定表面 O/R 比。φ = φθ + (RT/nF)ln&thinsp;[cO(0,t)/cR(0,t)]电流还须满足表面物料守恒，i = nFADO(∂cO/∂x)0。负移至 O 几乎耗尽，继续加大还原驱动力也受扩散供料约束。","k":"表面比值 · 浓度梯度 · 供料上限","v":"若界面反应变慢，哪条边界要换？","rH":"<p>表面能斯特平衡换成有限速率电流方程，物料守恒仍成立。</p>","rTxt":"表面能斯特平衡换成有限速率电流方程，物料守恒仍成立。","longH":"","fig":""},{"id":"6-2","c":6,"s":1,"ty":"作图","ev":"明","time":"2754-2845","src":[[2,["S8","S6","S7"]],[3,["S9","S10"]],[5,["S21"]]],"t":"普通脉冲 · 画波并写式","q":"初始只有 O，平面半无限扩散，完全可逆。画电势程序与还原波，写同延时取样电流。","qH":"<p>初始只有 O，平面半无限扩散，完全可逆。画电势程序与还原波，写同延时取样电流。</p>","aH":"<p class=\"num-item\">① 横轴 t、纵轴 φ。每次从相同基线给出等宽脉冲，终点逐次更负，脉冲间恢复初态，每次相同延时 τ 取样。</p><div class=\"formula\"><span class=\"f-num\">②</span> i(τ) = <span class=\"frac\"><span>i<sub>L</sub>(τ)</span><span>1 + ξ<span class=\"math-fn\">exp</span>[nF(φ−φ<sup>θ</sup>)/(RT)]</span></span></div><p><span class=\"math-inline\">ξ = <span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">D<sub>O</sub>/D<sub>R</sub></span></span></span>，<span class=\"math-inline\">i<sub>L</sub> = nFAc<sub>O</sub><sup>*</sup><span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">D<sub>O</sub>/(πτ)</span></span></span>。</p><p class=\"num-item\">③ 横轴终点 φ 向右更负，纵轴还原电流向上。逐点连成由低到高的 S 波，标半波与平台。τ 单位 s，指取样延时，区别于恒流耗尽时间。</p><p>图中 50、100 ms 是示意条件，不能当录音规定上限。</p>","aTxt":"① 横轴 t、纵轴 φ。每次从相同基线给出等宽脉冲，终点逐次更负，脉冲间恢复初态，每次相同延时 τ 取样。② i(τ) = iL(τ)1 + ξexp[nF(φ−φθ)/(RT)]ξ = √DO/DR，iL = nFAcO*√DO/(πτ)。③ 横轴终点 φ 向右更负，纵轴还原电流向上。逐点连成由低到高的 S 波，标半波与平台。τ 单位 s，指取样延时，区别于恒流耗尽时间。图中 50、100 ms 是示意条件，不能当录音规定上限。","k":"每次恢复 · 同时取样 · 指数项 · 平台","v":"Dₒ＝4Dᵣ，φ＝φᶿ，取样电流是多少？延时四倍呢？","rH":"<p>ξ＝2，i＝iL/3。独立脉冲的延时变四倍时，平台与该点电流都减半。</p>","rTxt":"ξ＝2，i＝iL/3。独立脉冲的延时变四倍时，平台与该点电流都减半。","longH":"<p>设表面比值</p><div class=\"formula\">γ = <span class=\"math-fn\">exp</span>[nF(φ−φ<sup>θ</sup>)/(RT)]</div><p>由 O 消耗通量等于 R 生成通量得</p><div class=\"formula\"><span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">D<sub>O</sub></span></span>(c<sub>O</sub><sup>*</sup>−c<sub>O</sub><sup>s</sup>) = <span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">D<sub>R</sub></span></span>c<sub>R</sub><sup>s</sup></div><p>代入 <span class=\"math-inline\">c<sub>O</sub><sup>s</sup> = γc<sub>R</sub><sup>s</sup></span>，得 <span class=\"math-inline\">c<sub>O</sub><sup>*</sup>−c<sub>O</sub><sup>s</sup> = c<sub>O</sub><sup>*</sup>/(1 + γξ)</span>，用它替换 Cottrell 式中的浓差。</p>","fig":""},{"id":"6-3","c":6,"s":1,"ty":"计算","ev":"补","time":"-","src":[[3,["S9","S10","S11","S13"]]],"t":"反求半波电势和 n","q":"25 ℃，四分之一和四分之三波电势相差 28.2 mV，如何判断电子数并线性拟合？","qH":"<p>25 ℃，四分之一和四分之三波电势相差 28.2 mV，如何判断电子数并线性拟合？</p>","aH":"<div class=\"formula\">φ = φ<sub>1/2</sub> + <span class=\"frac\"><span>RT</span><span>nF</span></span><span class=\"math-fn\">ln</span>&thinsp;[(i<sub>L</sub>−i)/i]</div><p>横轴为该自然对数，纵轴 φ，斜率 RT/(nF)，截距</p><div class=\"formula\">φ<sub>1/2</sub> = φ<sup>θ</sup>−<span class=\"frac\"><span>RT</span><span>nF</span></span><span class=\"math-fn\">ln</span>&thinsp;ξ</div><p>四分之一与四分之三给出 <span class=\"math-inline\">RT<span class=\"math-fn\">ln</span>&thinsp;9/(nF)</span>，约 56.45/n mV，故 n≈2。</p>","aTxt":"φ = φ1/2 + RTnFln&thinsp;[(iL−i)/i]横轴为该自然对数，纵轴 φ，斜率 RT/(nF)，截距φ1/2 = φθ−RTnFln&thinsp;ξ四分之一与四分之三给出 RTln&thinsp;9/(nF)，约 56.45/n mV，故 n≈2。","k":"自然对数 · 截距 · 电流分数","v":"只含 R 做氧化时呢？","rH":"<p>极性反向，取氧化幅值，平台换 Dᵣ、R 初始浓度，分母为</p><div class=\"formula\">1 + ξ<sup>−1</sup><span class=\"math-fn\">exp</span>[−nF(φ−φ<sup>θ</sup>)/(RT)]</div>","rTxt":"极性反向，取氧化幅值，平台换 Dᵣ、R 初始浓度，分母为1 + ξ−1exp[−nF(φ−φθ)/(RT)]","longH":"","fig":""},{"id":"6-4","c":6,"s":2,"ty":"问答","ev":"明","time":"2849-3028","src":[[6,["S22","S23"]],[7,["S27","S28","S29"]],[8,["S30"]]],"t":"LSV 为什么出峰而脉冲是平台","q":"将独立脉冲变为线性扫描。用表面浓度梯度解释峰前、峰顶和峰后。","qH":"<p>将独立脉冲变为线性扫描。用表面浓度梯度解释峰前、峰顶和峰后。</p>","aH":"<p class=\"num-item\">① 取消恢复间隔，缩短每级时间并缩小步长，保持步长与时间比为扫速 v，得到 <span class=\"math-inline\">φ(t) = φ<sub>i</sub>−vt</span> 的阴极线扫。</p><p class=\"num-item\">② 起初还原加快，O 表面浓度下降，浓度梯度增大，电流上升。梯度最大时出现峰。</p><p class=\"num-item\">③ 表面 O 接近耗尽，扩散层持续变厚，梯度减小，电流下降。普通脉冲每次恢复，同延时取样，故极限值相同。</p>","aTxt":"① 取消恢复间隔，缩短每级时间并缩小步长，保持步长与时间比为扫速 v，得到 φ(t) = φi−vt 的阴极线扫。② 起初还原加快，O 表面浓度下降，浓度梯度增大，电流上升。梯度最大时出现峰。③ 表面 O 接近耗尽，扩散层持续变厚，梯度减小，电流下降。普通脉冲每次恢复，同延时取样，故极限值相同。","k":"历史保留 · 表面梯度先增后减 · 扩散层增厚","v":"峰顶是否意味着表面 O 浓度严格等于零？","rH":"<p>不必。峰顶对应通量最大，表面浓度还可继续降低。</p>","rTxt":"不必。峰顶对应通量最大，表面浓度还可继续降低。","longH":"","fig":""},{"id":"6-5","c":6,"s":2,"ty":"计算","ev":"补","time":"-","src":[[6,["S24","S25"]],[7,["S26"]],[8,["S32","S33"]]],"t":"峰电流与扫速作图","q":"可逆平面扩散在 25 ℃ 下如何由多组扫速反求 Dₒ？","qH":"<p>可逆平面扩散在 25 ℃ 下如何由多组扫速反求 Dₒ？</p>","aH":"<p>取峰电流幅值，<span class=\"math-inline\">i<sub>p</sub> = 0.4463nFAc<sub>O</sub><sup>*</sup><span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">nFD<sub>O</sub>v/(RT)</span></span></span>。</p><p>横轴 √v，纵轴 ip，理想截距零。用 A、cm²、mol/cm³、V/s，斜率</p><div class=\"formula\">m = 2.69×10<sup>5</sup> n<sup>3/2</sup>Ac<sub>O</sub><sup>*</sup><span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">D<sub>O</sub></span></span></div><p>移项平方得 Dₒ。</p><p class=\"box-fix\">校误 · 按量纲，S24 的能斯特系数为 RT/(nF)，扫速程序另列。S25 的时间尺度倒数应为 nFv/(RT)。S26 数值系数以 2.69×10⁵ 对应的 0.4463 为准。</p>","aTxt":"取峰电流幅值，ip = 0.4463nFAcO*√nFDOv/(RT)。横轴 √v，纵轴 ip，理想截距零。用 A、cm²、mol/cm³、V/s，斜率m = 2.69×105 n3/2AcO*√DO移项平方得 Dₒ。校误 · 按量纲，S24 的能斯特系数为 RT/(nF)，扫速程序另列。S25 的时间尺度倒数应为 nFv/(RT)。S26 数值系数以 2.69×10⁵ 对应的 0.4463 为准。","k":"根号扫速 · 平面扩散 · 量纲","v":"扫速 25 增至 100 mV/s，峰高与峰位如何变？","rH":"<p>理想可逆峰高加倍，峰位近似不移。不可逆还原峰通常随扫速增大负移。</p>","rTxt":"理想可逆峰高加倍，峰位近似不移。不可逆还原峰通常随扫速增大负移。","longH":"","fig":""},{"id":"6-6","c":6,"s":3,"ty":"作图","ev":"明","time":"3041-3148","src":[[9,["S37","S35","S36"]],[10,["S39"]]],"t":"CV 原图 · 逐点对上 a–h","q":"先打开 S37 原图。初始只有 O，沿上支向右再沿下支返回，说出每个点的物种、梯度和电流方向。","qH":"<p>先打开 S37 原图。初始只有 O，沿上支向右再沿下支返回，说出每个点的物种、梯度和电流方向。</p>","aH":"<p>a 初始，O 均匀、R 近零，电流近零。</p><p>b 负扫，O 表面下降，R 生成，还原电流增加。</p><p>c O 表面梯度最大，还原峰。</p><p>d 峰后 O 表面贫化，扩散层变厚，正电流下降。</p><p>e 转向后浓度场连续，仍可净还原，随后过零。</p><p>f 正扫，表面 R 被氧化，O 回升，氧化电流幅值增大。</p><p>g 反向梯度幅值最大，氧化峰。</p><p>h 表面 R 贫化，远处尚有残留，氧化尾流衰减。</p><p>小图横轴距电极距离，纵轴浓度。原图小写 a–h，扫描页从 S37 跳至 S39。</p>","aTxt":"a 初始，O 均匀、R 近零，电流近零。b 负扫，O 表面下降，R 生成，还原电流增加。c O 表面梯度最大，还原峰。d 峰后 O 表面贫化，扩散层变厚，正电流下降。e 转向后浓度场连续，仍可净还原，随后过零。f 正扫，表面 R 被氧化，O 回升，氧化电流幅值增大。g 反向梯度幅值最大，氧化峰。h 表面 R 贫化，远处尚有残留，氧化尾流衰减。小图横轴距电极距离，纵轴浓度。原图小写 a–h，扫描页从 S37 跳至 S39。","k":"正扫产物供回扫 · 转向不突变 · 读表面斜率","v":"若 R 迅速发生后续化学反应，回扫峰怎样？","rH":"<p>可供氧化的 R 减少，回扫峰降低甚至消失。不能仅凭它断言电子转移不可逆。</p>","rTxt":"可供氧化的 R 减少，回扫峰降低甚至消失。不能仅凭它断言电子转移不可逆。","longH":"","fig":""},{"id":"6-7","c":6,"s":3,"ty":"计算","ev":"补","time":"-","src":[[10,["S40","S41","S42"]],[11,["S43","S44"]]],"t":"循环伏安的可逆性与读图","q":"峰电势 0.171、0.229 V，校正后两峰等高，峰高随 √v 变化。按课件如何判？","qH":"<p>峰电势 0.171、0.229 V，校正后两峰等高，峰高随 √v 变化。按课件如何判？</p>","aH":"<p>峰间差 58 mV，接近 25 ℃、单电子可逆过程的约 57 mV。结合峰电流幅值比约 1、峰位随扫速近似不动、峰电流与 √v 成正比判断。</p><p>两峰中点 0.200 V，D 相近且无明显欧姆降时近似式量电势。</p><p class=\"box-fix\">校读 · S40 扩散修正用平方根，参见 S9。</p>","aTxt":"峰间差 58 mV，接近 25 ℃、单电子可逆过程的约 57 mV。结合峰电流幅值比约 1、峰位随扫速近似不动、峰电流与 √v 成正比判断。两峰中点 0.200 V，D 相近且无明显欧姆降时近似式量电势。校读 · S40 扩散修正用平方根，参见 S9。","k":"峰间距 · 峰比 · 扫速依赖","v":"S42 铂电极上哪些峰不应直接认作溶质峰？","rH":"<p>氢吸脱附与表面氧化物生成、还原均可给峰。应与相同底液空白对照。</p>","rTxt":"氢吸脱附与表面氧化物生成、还原均可给峰。应与相同底液空白对照。","longH":"","fig":""},{"id":"7-1","c":7,"s":1,"ty":"简答","ev":"补","time":"-","src":[[1,["S3","S4"]],[2,["S5","S7"]]],"t":"界面等效电路怎样连","q":"在纸上先画出双层、电子转移、扩散和溶液四个部分。","qH":"<p>在纸上先画出双层、电子转移、扩散和溶液四个部分。</p>","aH":"<p>同一界面电势降下，双层充电与反应电流相加，故 Cd 与法拉第支路并联。传质和电荷转移服务于同一反应通量，两段阻抗串联。溶液电阻串在整个界面外。</p><div class=\"formula\">Z = R<sub>Ω</sub> + [jωC<sub>d</sub> + 1/(R<sub>ct</sub> + Z<sub>w</sub>)]<sup>−1</sup></div><p>此处 j 是虚数单位，ω＝2πf。</p>","aTxt":"同一界面电势降下，双层充电与反应电流相加，故 Cd 与法拉第支路并联。传质和电荷转移服务于同一反应通量，两段阻抗串联。溶液电阻串在整个界面外。Z = RΩ + [jωCd + 1/(Rct + Zw)]−1此处 j 是虚数单位，ω＝2πf。","k":"共电势并联 · 共电流串联","v":"理想阻挡电极没有反应通道时还剩什么？","rH":"<p>法拉第支路开路，剩下溶液电阻与双层电容串联。</p>","rTxt":"法拉第支路开路，剩下溶液电阻与双层电容串联。","longH":"","fig":""},{"id":"7-2","c":7,"s":2,"ty":"计算","ev":"补","time":"-","src":[[4,["S15","S13","S14","S16"]],[5,["S17","S18"]]],"t":"S15 混联练习 · 从导纳起笔","q":"R₁ 与 C₁ 串联后并联 C₂，求实部和虚部，并说明 Nyquist 和 Bode 坐标。","qH":"<p>R₁ 与 C₁ 串联后并联 C₂，求实部和虚部，并说明 Nyquist 和 Bode 坐标。</p>","aH":"<div class=\"formula\"><span class=\"f-num\">①</span> Y = (R<sub>1</sub> + 1/(jωC<sub>1</sub>))<sup>−1</sup> + jωC<sub>2</sub> = G + jB</div><div class=\"formula\"><span class=\"f-num\">②</span> G = ω<sup>2</sup>R<sub>1</sub>C<sub>1</sub><sup>2</sup>/[1 + (ωR<sub>1</sub> C<sub>1</sub>)<sup>2</sup>]</div><div class=\"formula\">B = ωC<sub>1</sub>/[1 + (ωR<sub>1</sub> C<sub>1</sub>)<sup>2</sup>] + ωC<sub>2</sub></div><p class=\"num-item\">③ <span class=\"math-inline\">Z′ = G/(G<sup>2</sup> + B<sup>2</sup>)</span>，<span class=\"math-inline\">Z′′ = −B/(G<sup>2</sup> + B<sup>2</sup>)</span>，单位 Ω。Nyquist 横轴 Z′、纵轴 −Z″，Bode 横轴对数频率，纵轴分别为模和相角。</p>","aTxt":"① Y = (R1 + 1/(jωC1))−1 + jωC2 = G + jB② G = ω2R1C12/[1 + (ωR1 C1)2]B = ωC1/[1 + (ωR1 C1)2] + ωC2③ Z′ = G/(G2 + B2)，Z′′ = −B/(G2 + B2)，单位 Ω。Nyquist 横轴 Z′、纵轴 −Z″，Bode 横轴对数频率，纵轴分别为模和相角。","k":"串加阻抗 · 并加导纳 · 虚部符号","v":"R₁＝100 Ω，两电容各 10 μF，100 Hz 时 Z 是多少？","rH":"<p>代 ω≈628.32 rad/s，Z≈22.75−j86.73 Ω。先把 μF 换成 F。</p>","rTxt":"代 ω≈628.32 rad/s，Z≈22.75−j86.73 Ω。先把 μF 换成 F。","longH":"","fig":""},{"id":"7-3","c":7,"s":3,"ty":"简答","ev":"明","time":"3209-3230","src":[[6,["S23","S24"]]],"t":"EIS 三个前提","q":"按课件顺序写名称，每项都解释它保证测量中的什么。","qH":"<p>按课件顺序写名称，每项都解释它保证测量中的什么。</p>","aH":"<p class=\"num-item\">1. 因果性，输出响应由输入扰动引起，排除外来信号。</p><p class=\"num-item\">2. 稳定性，扰动不引起不可逆改变，停止后能恢复或接近原状态，测试期间工作点不漂移。</p><p class=\"num-item\">3. 线性，小扰动范围内响应与输入成正比，同频，可定义与振幅无关的阻抗。课件常用约 5 mV，一般不超过 10 mV。</p><p>录音第三项读音不清，S24 明列线性。</p>","aTxt":"1. 因果性，输出响应由输入扰动引起，排除外来信号。2. 稳定性，扰动不引起不可逆改变，停止后能恢复或接近原状态，测试期间工作点不漂移。3. 线性，小扰动范围内响应与输入成正比，同频，可定义与振幅无关的阻抗。课件常用约 5 mV，一般不超过 10 mV。录音第三项读音不清，S24 明列线性。","k":"因果 · 稳定 · 线性","v":"降到低频时电极持续腐蚀导致基线漂移，哪条先存疑？","rH":"<p>稳定性。若响应出现明显高次谐波，再检查线性。</p>","rTxt":"稳定性。若响应出现明显高次谐波，再检查线性。","longH":"","fig":""},{"id":"7-4","c":7,"s":3,"ty":"作图","ev":"明","time":"3238-3413","src":[[10,["S39","S38","S40"]],[7,["S27"]],[9,["S33","S34","S36"]]],"t":"法拉第阻抗与频率","q":"写出法拉第阻抗、扩散系数项。解释高频虚部为什么减小，以及怎样作图求参数。","qH":"<p>写出法拉第阻抗、扩散系数项。解释高频虚部为什么减小，以及怎样作图求参数。</p>","aH":"<p>平面半无限扩散、小信号，</p><div class=\"formula\">Z<sub>f</sub> = R<sub>ct</sub> + Z<sub>w</sub> = R<sub>ct</sub> + <span class=\"frac\"><span>σ</span><span><span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">ω</span></span></span></span>(1−j)</div><div class=\"formula\">σ = <span class=\"frac\"><span>RT</span><span>n<sup>2</sup>F<sup>2</sup>A<span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">2</span></span></span></span><span class=\"big-paren\">(</span><span class=\"frac\"><span>1</span><span>c<sub>O</sub><sup>*</sup><span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">D<sub>O</sub></span></span></span></span> + <span class=\"frac\"><span>1</span><span>c<sub>R</sub><sup>*</sup><span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">D<sub>R</sub></span></span></span></span><span class=\"big-paren\">)</span></div><p>单位 Ω·s⁻¹ᐟ²。</p><p class=\"num-item\">① 扩散有等大的实部与负虚部幅值。频率高，每周期短，浓度扰动深度 <span class=\"math-inline\"><span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">2D/ω</span></span></span> 变小，虚部幅值按根号倒数下降。</p><p class=\"num-item\">② 横轴 ω⁻¹ᐟ²，纵轴分离出的 Rf＝Re Zf，截距 Rct，斜率 σ。</p><p class=\"num-item\">③ 高频 Zf 趋于 Rct。含双层的总 Z 趋于 RΩ。</p><p class=\"box-fix\">校读 · S38 的 σ 以 S36、39 的加号为准。</p>","aTxt":"平面半无限扩散、小信号，Zf = Rct + Zw = Rct + σ√ω(1−j)σ = RTn2F2A√2(1cO*√DO + 1cR*√DR)单位 Ω·s⁻¹ᐟ²。① 扩散有等大的实部与负虚部幅值。频率高，每周期短，浓度扰动深度 √2D/ω 变小，虚部幅值按根号倒数下降。② 横轴 ω⁻¹ᐟ²，纵轴分离出的 Rf＝Re Zf，截距 Rct，斜率 σ。③ 高频 Zf 趋于 Rct。含双层的总 Z 趋于 RΩ。校读 · S38 的 σ 以 S36、39 的加号为准。","k":"电荷转移＋扩散 · 实虚两项 · 区分总阻抗","v":"频率从 1 升到 100 Hz，扰动深度和 Warburg 模长怎样变？","rH":"<p>都变为原来的十分之一。<span class=\"math-inline\">|Z<sub>w</sub>| = <span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">2</span></span>σ/<span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">ω</span></span></span>。</p>","rTxt":"都变为原来的十分之一。|Zw| = √2σ/√ω。","longH":"<p>以 <span class=\"math-inline\">R<sub>f</sub></span> 串联等效 <span class=\"math-inline\">C<sub>f</sub></span> 写 <span class=\"math-inline\">Z<sub>f</sub> = R<sub>f</sub>−j/(ωC<sub>f</sub>)</span>。对照得 <span class=\"math-inline\">R<sub>f</sub> = R<sub>ct</sub> + σ/<span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">ω</span></span></span>，<span class=\"math-inline\">C<sub>f</sub> = 1/(σ<span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">ω</span></span>)</span>。二者随频率变化，不是两个恒定元件。</p>","fig":""},{"id":"7-5","c":7,"s":3,"ty":"作图","ev":"补","time":"-","src":[[11,["S45","S42","S43","S44"]],[12,["S46","S47","S48"]]],"t":"S45 算例 · 半圆接斜线","q":"取 RΩ＝10 Ω、Rct＝20 Ω、Cd＝10 μF，n＝1、298 K、1 cm²，两浓度 1 mM，D 均为 10⁻⁵ cm²/s。估 Nyquist 特征点。","qH":"<p>取 RΩ＝10 Ω、Rct＝20 Ω、Cd＝10 μF，n＝1、298 K、1 cm²，两浓度 1 mM，D 均为 10⁻⁵ cm²/s。估 Nyquist 特征点。</p>","aH":"<p class=\"num-item\">① 横轴 Z′，纵轴 −Z″，从左端高频向右降频。忽略扩散的半圆左端 10 Ω，圆心 20 Ω，半径 10 Ω，右截距外推到 30 Ω。</p><p class=\"num-item\">② 近似峰频</p><div class=\"formula\">1/(2πR<sub>ct</sub>C<sub>d</sub>) ≈ 796 <span class=\"math-rm\">Hz</span></div><p>完整电路的扩散使半圆变形。</p><p class=\"num-item\">③ σ≈119.02 Ω·s⁻¹ᐟ²，低频趋向 45° 直线，外推横截距</p><div class=\"formula\">R<sub>Ω</sub> + R<sub>ct</sub>−2σ<sup>2</sup>C<sub>d</sub> ≈ 29.72 Ω</div><div class=\"formula\">i<sub>0</sub> = RT/(nFR<sub>ct</sub>) ≈ 1.284 <span class=\"math-rm\">mA</span></div><p><span class=\"math-inline\">k<sup>0</sup> ≈ 0.0133 <span class=\"math-rm\">cm/s</span></span>。</p>","aTxt":"① 横轴 Z′，纵轴 −Z″，从左端高频向右降频。忽略扩散的半圆左端 10 Ω，圆心 20 Ω，半径 10 Ω，右截距外推到 30 Ω。② 近似峰频1/(2πRctCd) ≈ 796 Hz完整电路的扩散使半圆变形。③ σ≈119.02 Ω·s⁻¹ᐟ²，低频趋向 45° 直线，外推横截距RΩ + Rct−2σ2Cd ≈ 29.72 Ωi0 = RT/(nFRct) ≈ 1.284 mAk0 ≈ 0.0133 cm/s。","k":"横截距 · 直径 · 特征频率 · 扩散尾","v":"高频半圆理想直径翻倍、Cd 不变，峰频和 i₀ 如何变？","rH":"<p>Rct 翻倍，峰频和交换电流都减半。</p>","rTxt":"Rct 翻倍，峰频和交换电流都减半。","longH":"","fig":""},{"id":"7-6","c":7,"s":3,"ty":"计算","ev":"明","time":"3425-3437","src":[[12,["[49]","S46","S47"]],[10,["S39"]]],"t":"两频点作业 · 近似反求四个参数","q":"O＋e⁻⇌R。点 1 为 0.25 Hz、228.3 Ω、tanθ＝0.46，点 2 为 300 Hz、52.0 Ω、1.33。RΩ＝10 Ω，Cd＝10 μF，浓度均 1 mM，n＝1，α＝0.5，25 ℃、1 cm²。求 Rct、i₀、k⁰ 和相等的 D。","qH":"<p>O＋e⁻⇌R。点 1 为 0.25 Hz、228.3 Ω、tanθ＝0.46，点 2 为 300 Hz、52.0 Ω、1.33。RΩ＝10 Ω，Cd＝10 μF，浓度均 1 mM，n＝1，α＝0.5，25 ℃、1 cm²。求 Rct、i₀、k⁰ 和相等的 D。</p>","aH":"<p class=\"num-item\">① 取虚部幅值。<span class=\"math-inline\">x = |Z|/<span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">1 + <span class=\"math-fn\">tan</span>&thinsp;<sup>2</sup>θ</span></span></span>，<span class=\"math-inline\">y = x<span class=\"math-fn\">tan</span>&thinsp;θ</span>。点 1 (207.41,95.41)，点 2 (31.25,41.56)，单位 Ω。</p><p class=\"num-item\">② 点 2 按高频半圆。</p><div class=\"formula\">R<sub>ct</sub> = (x<sub>2</sub>−R<sub>Ω</sub>) + y<sub>2</sub><sup>2</sup>/(x<sub>2</sub>−R<sub>Ω</sub>) = 102.54 Ω</div><p class=\"num-item\">③ <span class=\"math-inline\">i<sub>0</sub> = RT/(nFR<sub>ct</sub>) = 0.251 <span class=\"math-rm\">mA</span></span>。1 mM＝10⁻⁶ mol/cm³，</p><div class=\"formula\">k<sup>0</sup> = i<sub>0</sub>/(nFAc<sup>*</sup>) = 2.60×10<sup>−3</sup> <span class=\"math-rm\">cm/s</span></div><p class=\"num-item\">④ 点 1 用低频主项</p><div class=\"formula\">σ ≈ y<sub>1</sub><span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">2πf<sub>1</sub></span></span> = 119.58 Ω&thinsp;<span class=\"math-rm\">s</span><sup>−1/2</sup></div><div class=\"formula\">D = 2[RT/(n<sup>2</sup>F<sup>2</sup>Ac<sup>*</sup>σ)]<sup>2</sup> = 9.92×10<sup>−6</sup> <span class=\"math-rm\">cm<sup>2</sup>/s</span></div><p>这是分频近似。作业在 PDF 第 12 页右下，页脚号未辨清，按 S48 后顺序记作 [49]。</p>","aTxt":"① 取虚部幅值。x = |Z|/√1 + tan&thinsp;2θ，y = xtan&thinsp;θ。点 1 (207.41,95.41)，点 2 (31.25,41.56)，单位 Ω。② 点 2 按高频半圆。Rct = (x2−RΩ) + y22/(x2−RΩ) = 102.54 Ω③ i0 = RT/(nFRct) = 0.251 mA。1 mM＝10⁻⁶ mol/cm³，k0 = i0/(nFAc*) = 2.60×10−3 cm/s④ 点 1 用低频主项σ ≈ y1√2πf1 = 119.58 Ω&thinsp;s−1/2D = 2[RT/(n2F2Ac*σ)]2 = 9.92×10−6 cm2/s这是分频近似。作业在 PDF 第 12 页右下，页脚号未辨清，按 S48 后顺序记作 [49]。","k":"先分解 · 扣 RΩ · 高频圆 · 低频主项 · Hz 转角频率","v":"能否把两点当作同一组精确 Randles 参数？","rH":"<p>不能。逐点反演的 Rct、σ 不一致，按题目高低频近似报告，并注明假设。</p>","rTxt":"不能。逐点反演的 Rct、σ 不一致，按题目高低频近似报告，并注明假设。","longH":"<p>半圆方程</p><div class=\"formula\">(x−R<sub>Ω</sub>−R<sub>ct</sub>/2)<sup>2</sup> + y<sup>2</sup> = (R<sub>ct</sub>/2)<sup>2</sup></div><p>展开后二次项消去。</p><p>低频按 S47 还可保留</p><div class=\"formula\">y ≈ σ/<span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">ω</span></span> + 2σ<sup>2</sup>C<sub>d</sub></div><p>解正根 σ≈119.22，对应 D≈9.98×10⁻⁶ cm²/s。</p><p>完整核验先移去串联电阻，再扣并联导纳。</p><div class=\"formula\">Z<sub>f</sub> = [1/(Z−R<sub>Ω</sub>)−jωC<sub>d</sub>]<sup>−1</sup></div><p><span class=\"math-inline\">R<sub>ct</sub> = <span class=\"math-fn\">Re</span>&thinsp;Z<sub>f</sub> + <span class=\"math-fn\">Im</span>&thinsp;Z<sub>f</sub></span>，<span class=\"math-inline\">σ = −<span class=\"sqrt\"><span class=\"sqrt-sym\">√</span><span class=\"sqrt-body\">ω</span></span>&thinsp;<span class=\"math-fn\">Im</span>&thinsp;Z<sub>f</sub></span>。</p><p>点 1 得 103.06 Ω、118.98 Ω·s⁻¹ᐟ²。点 2 得 100.13 Ω、102.45 Ω·s⁻¹ᐟ²。不能混拼成精确解。</p>","fig":""},{"id":"8-1","c":8,"s":1,"ty":"简答","ev":"补","time":"-","src":[[2,["S8","S9"]],[3,["S12"]],[4,["S15","S16","S17"]]],"t":"腐蚀微电池与氧浓差","q":"一滴水覆盖铁表面，氧含量不同的部位如何分工？","qH":"<p>一滴水覆盖铁表面，氧含量不同的部位如何分工？</p>","aH":"<p>腐蚀电池中阳极金属溶解，阴极发生去极化反应，电子经金属、离子经电解质传输。</p><p>水滴中心通常较缺氧，Fe→Fe²⁺＋2e⁻。边缘富氧，O₂＋2H₂O＋4e⁻→4OH⁻。组织、应力或表面不均也能形成微电池。</p>","aTxt":"腐蚀电池中阳极金属溶解，阴极发生去极化反应，电子经金属、离子经电解质传输。水滴中心通常较缺氧，Fe→Fe²⁺＋2e⁻。边缘富氧，O₂＋2H₂O＋4e⁻→4OH⁻。组织、应力或表面不均也能形成微电池。","k":"贫氧阳极 · 富氧阴极 · 内部短路","v":"为什么小阳极配大阴极危险？","rH":"<p>总腐蚀电流集中到小阳极，局部溶解电流密度大。</p>","rTxt":"总腐蚀电流集中到小阳极，局部溶解电流密度大。","longH":"","fig":""},{"id":"8-2","c":8,"s":2,"ty":"问答","ev":"明","time":"3454-3528","src":[[4,["S18"]],[5,["S19","S20","S21","S22"]],[6,["S23"]]],"t":"析氢腐蚀的五个因素","q":"写铁在酸中反应，按编号说明加快和减慢的条件。","qH":"<p>写铁在酸中反应，按编号说明加快和减慢的条件。</p>","aH":"<p>阳极 Fe→Fe²⁺＋2e⁻，阴极 2H⁺＋2e⁻→H₂。</p><p class=\"num-item\">1. 材料，活泼金属热力学倾向较大，还要看析氢过电势。</p><p class=\"num-item\">2. 表面形态，粗糙、活性位多常使反应加快。</p><p class=\"num-item\">3. pH 下降，质子供应增加，析氢平衡电势升高。</p><p class=\"num-item\">4. 升温一般促进过程。</p><p class=\"num-item\">5. 吸附型缓蚀剂覆盖活性位，可抑制析氢。</p>","aTxt":"阳极 Fe→Fe²⁺＋2e⁻，阴极 2H⁺＋2e⁻→H₂。1. 材料，活泼金属热力学倾向较大，还要看析氢过电势。2. 表面形态，粗糙、活性位多常使反应加快。3. pH 下降，质子供应增加，析氢平衡电势升高。4. 升温一般促进过程。5. 吸附型缓蚀剂覆盖活性位，可抑制析氢。","k":"材料 · 表面 · pH · 温度 · 添加剂","v":"相同阴极电流下，材料析氢过电势幅值更大意味着什么？","rH":"<p>达到相同析氢速率需要更大驱动，其他条件相同则析氢更困难。</p>","rTxt":"达到相同析氢速率需要更大驱动，其他条件相同则析氢更困难。","longH":"","fig":""},{"id":"8-3","c":8,"s":2,"ty":"计算","ev":"明","time":"3454-3528","src":[[7,["S27","S28","S29","S30"]],[6,["S24","S25","S26"]]],"t":"吸氧腐蚀与含盐量","q":"写中性与酸性阴极式，解释腐蚀速率随含盐量先增后减。按 pH＝7、氧分压比 0.21 估算平衡电势。","qH":"<p>写中性与酸性阴极式，解释腐蚀速率随含盐量先增后减。按 pH＝7、氧分压比 0.21 估算平衡电势。</p>","aH":"<p>中性 O₂＋2H₂O＋4e⁻→4OH⁻。酸性 O₂＋4H⁺＋4e⁻→2H₂O。</p><p class=\"num-item\">1. 金属电负性影响溶解趋势。</p><p class=\"num-item\">2. 溶氧增大，扩散极限电流增大。</p><p class=\"num-item\">3. 升温加快扩散却可降低溶氧。</p><p class=\"num-item\">4. 加盐先提高导电性，过浓使氧溶解度下降。</p><p class=\"num-item\">5. 流动减薄扩散层。</p><p>25 ℃，</p><div class=\"formula\">φ = 1.229−0.05916&thinsp;<span class=\"math-rm\">pH</span> + 0.01479<span class=\"math-fn\">lg</span>&thinsp;(p<sub>O<sub>2</sub></sub>/p<sup>°</sup>)</div><p>约 0.805 V vs SHE。</p><p class=\"box-fix\">校误 · S25 的 0.401 应为 V。</p>","aTxt":"中性 O₂＋2H₂O＋4e⁻→4OH⁻。酸性 O₂＋4H⁺＋4e⁻→2H₂O。1. 金属电负性影响溶解趋势。2. 溶氧增大，扩散极限电流增大。3. 升温加快扩散却可降低溶氧。4. 加盐先提高导电性，过浓使氧溶解度下降。5. 流动减薄扩散层。25 ℃，φ = 1.229−0.05916&thinsp;pH + 0.01479lg&thinsp;(pO2/p°)约 0.805 V vs SHE。校误 · S25 的 0.401 应为 V。","k":"阴极还原 · 溶氧 · 传质 · 竞争因素","v":"中性溶液搅拌一定减缓铁腐蚀吗？","rH":"<p>吸氧扩散控制下通常加快。两类阴极反应也可以同时存在。</p>","rTxt":"吸氧扩散控制下通常加快。两类阴极反应也可以同时存在。","longH":"","fig":""},{"id":"8-4","c":8,"s":3,"ty":"简答","ev":"疑","time":"3528-3618","src":[[9,["S36","S35","S37","S38"]],[10,["S39","S41"]]],"t":"工作站检测与频率测质量","q":"课件中哪项看自发波动，哪项测频率？写出原理和限制。","qH":"<p>课件中哪项看自发波动，哪项测频率？写出原理和限制。</p>","aH":"<p>S36 电化学噪声 EN 在无外加周期扰动时记录自发电流、电势波动，可监测局部腐蚀。与主动施加小信号的 EIS 区分。</p><p>S39 石英晶体微天平 QCM 通过压电谐振把表面质量变化转成频移。薄、刚性、均匀负载下</p><div class=\"formula\">|Δf| ≈ 2.3×10<sup>−6</sup>f<sub>0</sub><sup>2</sup>|Δm|/A</div><p>f 用 Hz，Δm 用 g，A 用 cm²，增重使频率降低。</p><p>EQCM 同步记录电化学量和质量变化。液体黏度等也会影响频率，不能单凭频移鉴定产物。名称按课件匹配。</p>","aTxt":"S36 电化学噪声 EN 在无外加周期扰动时记录自发电流、电势波动，可监测局部腐蚀。与主动施加小信号的 EIS 区分。S39 石英晶体微天平 QCM 通过压电谐振把表面质量变化转成频移。薄、刚性、均匀负载下|Δf| ≈ 2.3×10−6f02|Δm|/Af 用 Hz，Δm 用 g，A 用 cm²，增重使频率降低。EQCM 同步记录电化学量和质量变化。液体黏度等也会影响频率，不能单凭频移鉴定产物。名称按课件匹配。","k":"自发波动 · 压电谐振 · 增重降频","v":"5 MHz、1 cm² 晶片均匀增重 1 μg，估计频移。","rH":"<p>按课件近似系数，Δf≈−57.5 Hz。录音能定位频率测质量，不能确认具体缩写。</p>","rTxt":"按课件近似系数，Δf≈−57.5 Hz。录音能定位频率测质量，不能确认具体缩写。","longH":"","fig":""},{"id":"8-5","c":8,"s":3,"ty":"作图","ev":"补","time":"-","src":[[8,["S31","S32","S33","S34"]],[9,["S35","S38"]]],"t":"腐蚀评价的七类手段","q":"如何从极化曲线取腐蚀电流？与称重法交叉检查。","qH":"<p>如何从极化曲线取腐蚀电流？与称重法交叉检查。</p>","aH":"<p class=\"num-item\">1. 称重，失重除以面积和时间。</p><p class=\"num-item\">2. 极化曲线，在动力学控制的两支 Tafel 直线外推交点，横轴 lg|i|、纵轴 φ，读腐蚀电流与腐蚀电势。</p><p class=\"num-item\">3. 极化电阻，在腐蚀电势附近用微扰斜率 dφ/di。</p><p class=\"num-item\">4. 交流阻抗，拟合界面响应。</p><p class=\"num-item\">5. 电化学噪声。</p><p class=\"num-item\">6. 特殊方法，如深度、容量、电阻变化。</p><p class=\"num-item\">7. 石英晶体微天平。</p><p>若全为金属溶出，<span class=\"math-inline\">Δm = I<sub>corr</sub>tM/(nF)</span>。用 A、s、g/mol 得 g。</p>","aTxt":"1. 称重，失重除以面积和时间。2. 极化曲线，在动力学控制的两支 Tafel 直线外推交点，横轴 lg|i|、纵轴 φ，读腐蚀电流与腐蚀电势。3. 极化电阻，在腐蚀电势附近用微扰斜率 dφ/di。4. 交流阻抗，拟合界面响应。5. 电化学噪声。6. 特殊方法，如深度、容量、电阻变化。7. 石英晶体微天平。若全为金属溶出，Δm = IcorrtM/(nF)。用 A、s、g/mol 得 g。","k":"外推交点 · 小信号斜率 · 失重","v":"腐蚀电势处外测净电流为零，金属还会损失吗？","rH":"<p>会。阳极溶出与阴极消耗电子的分电流幅值相等，均可非零。</p>","rTxt":"会。阳极溶出与阴极消耗电子的分电流幅值相等，均可非零。","longH":"","fig":""},{"id":"8-6","c":8,"s":4,"ty":"问答","ev":"明","time":"3619-3637","src":[[11,["S43","S44","S45","S46"]]],"t":"两种阴极保护的接线","q":"保护钢结构，分别画牺牲阳极和外加电流的接法，说明谁被消耗。","qH":"<p>保护钢结构，分别画牺牲阳极和外加电流的接法，说明谁被消耗。</p>","aH":"<p class=\"num-item\">1. 牺牲阳极，将钢与更活泼的 Zn 等相连，Zn 氧化供电子，钢阴极极化，溶解受抑。</p><p class=\"num-item\">2. 外加电流，将钢接直流负极，辅助阳极接正极，外电源向钢供电子，电流可调。</p><p>两者都使被保护金属成为阴极，电解质提供离子通路。</p>","aTxt":"1. 牺牲阳极，将钢与更活泼的 Zn 等相连，Zn 氧化供电子，钢阴极极化，溶解受抑。2. 外加电流，将钢接直流负极，辅助阳极接正极，外电源向钢供电子，电流可调。两者都使被保护金属成为阴极，电解质提供离子通路。","k":"钢作阴极 · 锌牺牲 · 负极接钢","v":"若把钢接电源正极能否仍称阴极保护？","rH":"<p>不能，变成阳极极化。只有可钝化体系在控制电位后才可能实现阳极保护。</p>","rTxt":"不能，变成阳极极化。只有可钝化体系在控制电位后才可能实现阳极保护。","longH":"","fig":""},{"id":"8-7","c":8,"s":4,"ty":"作图","ev":"明","time":"3637-3707","src":[[12,["S47","S48","S49","S50"]],[13,["S51","S52","S53"]]],"t":"S47 阳极钝化图","q":"按原图从左到右描述电位升高时电流的四段变化。标出阳极保护的工作区。","qH":"<p>按原图从左到右描述电位升高时电流的四段变化。标出阳极保护的工作区。</p>","aH":"<p>横轴电势 φ 向右升高，纵轴电流 i 向上。</p><p class=\"num-item\">① 活化区，金属溶解，阳极电流增至致钝电流。</p><p class=\"num-item\">② 过渡段，保护膜形成，电位升高而溶解电流下降。</p><p class=\"num-item\">③ 钝化区，低维钝电流平台，金属溶解显著受抑。</p><p class=\"num-item\">④ 过钝化区，膜失稳、进一步氧化或析氧，电流再上升。</p><p>阳极保护把金属接电源正极，将电位稳定控制在较宽的钝化区，维钝电流应小。</p>","aTxt":"横轴电势 φ 向右升高，纵轴电流 i 向上。① 活化区，金属溶解，阳极电流增至致钝电流。② 过渡段，保护膜形成，电位升高而溶解电流下降。③ 钝化区，低维钝电流平台，金属溶解显著受抑。④ 过钝化区，膜失稳、进一步氧化或析氧，电流再上升。阳极保护把金属接电源正极，将电位稳定控制在较宽的钝化区，维钝电流应小。","k":"峰后下降 · 低平台 · 过钝化 · 控电位","v":"阳极保护与化学钝化的驱动有什么区别？","rH":"<p>前者由外电源控制阳极电位，后者由氧化性介质使表面成膜。课件另列缓蚀剂、电镀和不锈钢防护。</p>","rTxt":"前者由外电源控制阳极电位，后者由氧化性介质使表面成膜。课件另列缓蚀剂、电镀和不锈钢防护。","longH":"","fig":""},{"id":"9-1","c":9,"s":1,"ty":"简答","ev":"疑","time":"0000-0015","src":[[1,["S2","S3","S4"]],[2,["S5","S7"]],[3,["S10"]]],"t":"水处理九类方法 · 氧化路径","q":"按 S2 列出水处理目录。直接、间接、电催化与光电氧化的关键区别是什么？","qH":"<p>按 S2 列出水处理目录。直接、间接、电催化与光电氧化的关键区别是什么？</p>","aH":"<p class=\"num-item\">一、电化学氧化。</p><p class=\"num-item\">二、电化学还原。</p><p class=\"num-item\">三、电絮凝。</p><p class=\"num-item\">四、电气浮。</p><p class=\"num-item\">五、电渗析。</p><p class=\"num-item\">六、电吸附。</p><p class=\"num-item\">七、电-Fenton。</p><p class=\"num-item\">八、内电解。</p><p class=\"num-item\">九、电化学治污的其他技术。</p><p>直接氧化，污染物在阳极失电子。间接氧化，电生氧化剂进入溶液反应。电催化由活性表面促进传递、降低过电势。光电氧化由光生空穴或活性物种氧化污染物。</p><p>开头只听到若干处理方法及原理，是否指本章水处理仍待核。</p>","aTxt":"一、电化学氧化。二、电化学还原。三、电絮凝。四、电气浮。五、电渗析。六、电吸附。七、电-Fenton。八、内电解。九、电化学治污的其他技术。直接氧化，污染物在阳极失电子。间接氧化，电生氧化剂进入溶液反应。电催化由活性表面促进传递、降低过电势。光电氧化由光生空穴或活性物种氧化污染物。开头只听到若干处理方法及原理，是否指本章水处理仍待核。","k":"界面直接 · 介体间接 · 催化 · 光生空穴","v":"电极先产生有效氯，再氧化水中有机物，属于哪种？","rH":"<p>间接氧化。若问原理，按“电极生成什么、它如何净化”两句回答。</p>","rTxt":"间接氧化。若问原理，按“电极生成什么、它如何净化”两句回答。","longH":"","fig":""},{"id":"9-2","c":9,"s":1,"ty":"问答","ev":"补","time":"-","src":[[3,["S11","S12"]],[4,["S13","S14","S15"]]],"t":"还原、絮凝和气浮","q":"分别写出重金属回收、胶体脱稳、絮体上浮所依赖的电极过程。","qH":"<p>分别写出重金属回收、胶体脱稳、絮体上浮所依赖的电极过程。</p>","aH":"<p class=\"num-item\">二、直接还原使金属离子在阴极得电子析出，间接还原则先生成还原性介体。</p><p class=\"num-item\">三、电絮凝用 Al 或 Fe 阳极溶出，水解形成氢氧化物絮体，吸附、网捕胶体。</p><p class=\"num-item\">四、电气浮利用电解产生的细小气泡黏附絮体，携带其上浮后分离。</p>","aTxt":"二、直接还原使金属离子在阴极得电子析出，间接还原则先生成还原性介体。三、电絮凝用 Al 或 Fe 阳极溶出，水解形成氢氧化物絮体，吸附、网捕胶体。四、电气浮利用电解产生的细小气泡黏附絮体，携带其上浮后分离。","k":"得电子 · 絮体捕集 · 气泡上浮","v":"电絮凝为何能和电气浮联用？","rH":"<p>可溶阳极供絮凝剂，阴极产生的微气泡可带走絮体。</p>","rTxt":"可溶阳极供絮凝剂，阴极产生的微气泡可带走絮体。","longH":"","fig":""},{"id":"9-3","c":9,"s":1,"ty":"作图","ev":"补","time":"-","src":[[4,["S16"]],[5,["S17","S18","S19","S20"]],[6,["S21"]]],"t":"画出两种脱盐路线","q":"电渗析与电吸附分别靠什么分离？画迁移方向与再生阶段。","qH":"<p>电渗析与电吸附分别靠什么分离？画迁移方向与再生阶段。</p>","aH":"<p class=\"num-item\">五、电渗析，在直流场中阴阳离子分别趋向阳极和阴极，交替排列的阴、阳离子交换膜选择性放行，形成浓、淡室。</p><p class=\"num-item\">六、电吸附，多孔电极充电，反离子进入双层，出水淡化。放电脱附再生，得到浓水。</p><p class=\"box-fix\">校误 · S17 若按水电解，阳极 2H₂O→O₂＋4H⁺＋4e⁻，阴极 2H₂O＋2e⁻→H₂＋2OH⁻。</p>","aTxt":"五、电渗析，在直流场中阴阳离子分别趋向阳极和阴极，交替排列的阴、阳离子交换膜选择性放行，形成浓、淡室。六、电吸附，多孔电极充电，反离子进入双层，出水淡化。放电脱附再生，得到浓水。校误 · S17 若按水电解，阳极 2H₂O→O₂＋4H⁺＋4e⁻，阴极 2H₂O＋2e⁻→H₂＋2OH⁻。","k":"选择膜 · 浓淡室 · 双层再生","v":"只去除离子而未降解，能否称为有机物矿化？","rH":"<p>不能。分离改变去向，矿化还要把有机物转成无机终产物。</p>","rTxt":"不能。分离改变去向，矿化还要把有机物转成无机终产物。","longH":"","fig":""},{"id":"9-4","c":9,"s":1,"ty":"问答","ev":"补","time":"-","src":[[6,["S23","S22","S24"]],[7,["S25","S26","S27","S28"]],[8,["S31","S32"]]],"t":"电芬顿、铁碳微电池与修复","q":"写出电-Fenton 的活性物种从哪里来，比较内电解与土壤修复。","qH":"<p>写出电-Fenton 的活性物种从哪里来，比较内电解与土壤修复。</p>","aH":"<p class=\"num-item\">七、阴极 O₂＋2H⁺＋2e⁻→H₂O₂，Fe³⁺＋e⁻→Fe²⁺。Fe²⁺＋H₂O₂→Fe³⁺＋OH⁻＋·OH，羟基自由基氧化有机物。</p><p class=\"num-item\">八、铁碳接触在电解质中形成微电池，铁氧化、碳作阴极，伴随还原和铁盐絮凝。</p><p class=\"num-item\">九、土壤电动修复靠电迁移、电渗等使污染物定向迁移。还包括微生物电化学修复、电化学发酵和 CO₂ 电催化还原。</p>","aTxt":"七、阴极 O₂＋2H⁺＋2e⁻→H₂O₂，Fe³⁺＋e⁻→Fe²⁺。Fe²⁺＋H₂O₂→Fe³⁺＋OH⁻＋·OH，羟基自由基氧化有机物。八、铁碳接触在电解质中形成微电池，铁氧化、碳作阴极，伴随还原和铁盐絮凝。九、土壤电动修复靠电迁移、电渗等使污染物定向迁移。还包括微生物电化学修复、电化学发酵和 CO₂ 电催化还原。","k":"电生过氧化氢 · 铁循环 · 微电池","v":"与传统芬顿相比，电极额外完成了什么？","rH":"<p>可原位产生过氧化氢并使 Fe³⁺ 还原再生 Fe²⁺。</p>","rTxt":"可原位产生过氧化氢并使 Fe³⁺ 还原再生 Fe²⁺。","longH":"","fig":""},{"id":"9-5","c":9,"s":2,"ty":"计算","ev":"补","time":"-","src":[[9,["S33","S34","S35","S36"]],[10,["S37"]]],"t":"合成与电量守恒","q":"按浓盐水电解制氯举例，965 C、氯气电流效率 80% 时产量多少？再举有机电合成一例。","qH":"<p>按浓盐水电解制氯举例，965 C、氯气电流效率 80% 时产量多少？再举有机电合成一例。</p>","aH":"<p>阳极 2Cl⁻→Cl₂＋2e⁻，阴极 2H₂O＋2e⁻→H₂＋2OH⁻。</p><p class=\"box-fix\">校误 · S33 电子符号与数目要按电荷守恒重写。</p><div class=\"formula\">n(<span class=\"math-rm\">Cl<sub>2</sub></span>) = 0.8Q/(2F) = 4.00×10<sup>−3</sup> <span class=\"math-rm\">mol</span></div><p>Kolbe 脱羧，羧酸根在阳极失电子，脱去 CO₂ 形成自由基，偶联成 R–R。</p>","aTxt":"阳极 2Cl⁻→Cl₂＋2e⁻，阴极 2H₂O＋2e⁻→H₂＋2OH⁻。校误 · S33 电子符号与数目要按电荷守恒重写。n(Cl2) = 0.8Q/(2F) = 4.00×10−3 molKolbe 脱羧，羧酸根在阳极失电子，脱去 CO₂ 形成自由基，偶联成 R–R。","k":"阳极失电子 · 有效电量 · 自由基偶联","v":"S36 苯酚氧化成对苯醌的总电子数？","rH":"<p>按酸性配平 C₆H₆O＋H₂O→C₆H₄O₂＋4H⁺＋4e⁻，应为 4，图中 2 个电子不守恒。</p>","rTxt":"按酸性配平 C₆H₆O＋H₂O→C₆H₄O₂＋4H⁺＋4e⁻，应为 4，图中 2 个电子不守恒。","longH":"","fig":""},{"id":"9-6","c":9,"s":3,"ty":"简答","ev":"补","time":"-","src":[[11,["S41","S42","S43"]]],"t":"检测信号怎样对应浓度","q":"离子选择电极、血糖电化学检测和气敏电阻分别读什么信号？","qH":"<p>离子选择电极、血糖电化学检测和气敏电阻分别读什么信号？</p>","aH":"<p class=\"num-item\">① 离子选择膜对目标离子响应，膜电势随活度对数变化。</p><p class=\"num-item\">② 血糖检测利用酶促反应与电子传递，测电流或电量，通过标定换成浓度。</p><p class=\"num-item\">③ N 型氧化物表面吸附氧夺电子，还原性气体使电子回到材料，电阻下降。</p>","aTxt":"① 离子选择膜对目标离子响应，膜电势随活度对数变化。② 血糖检测利用酶促反应与电子传递，测电流或电量，通过标定换成浓度。③ N 型氧化物表面吸附氧夺电子，还原性气体使电子回到材料，电阻下降。","k":"膜电势 · 法拉第信号 · 电阻","v":"玻璃电极在 25 ℃ 理想响应下，pH 增加 1 时电势怎样变？","rH":"<p>按指示电极减参比，斜率约 −59.16 mV/pH，电势降约 59 mV。</p>","rTxt":"按指示电极减参比，斜率约 −59.16 mV/pH，电势降约 59 mV。","longH":"","fig":""}];
+
+const STORAGE_KEY = 'echem_sprint_bp_v1_state';
+const THEME_KEY = 'echem_sprint_bp_v1_theme';
+const NUMS = '〇一二三四五六七八九';
+const EV_LABELS = { '明': '录音明确', '补': '课件补充', '疑': '听辨待核' };
+const MODE_LABELS = {
+  chapter: '本章全部',
+  all9: '全九章全部',
+  work: '作业与例题',
+  ming: '录音明确高频',
+  newq: '未练新题',
+  bad: '待复习 / 错题',
+  star: '⭐ 收藏难题',
+  ok: '已会写',
+  search: '检索结果'
+};
+const ERR_REASONS = ['未记录', '概念混淆', '符号或方向', '漏系数', '单位换算', '画图与读数', '第一步不会写'];
+
+const by = id => document.getElementById(id);
+const esc = s => String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const pad = n => ('0' + n).slice(-2);
+const clockFmt = s => s.slice(0, 2) + ':' + s.slice(2);
+const timeRange = q => q.time === '-' ? '课件独立补充' : q.time.split('-').map(clockFmt).join('–');
+const secCode = q => `§${q.c}-${q.s}`;
+const isWork = q => /作业|练习|思考|例题|算例|讨论|S57|S58/.test(q.t);
+
+let S = { id: Q[0].id, rec: {}, last: {}, tab: 'overview' };
+let storageOk = true;
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  if (saved && typeof saved === 'object') {
+    S = { ...S, ...saved, rec: saved.rec || {}, last: saved.last || {} };
+  }
+} catch { storageOk = false; }
+
+let activeTab = S.tab || 'overview';
+let drillScope = 'chapter'; // chapter, all9, work, ming, newq, bad, star, ok, search
+let drillType = '';
+let drillEv = '';
+let drillOrder = 'sorted';
+let queue = [];
+let answerOpen = false;
+let searchIds = [];
+let atlasCh = 1;
+let matrixCollapsed = false;
+let toastTimer = null;
+
+const getQ = id => Q.find(x => x.id === id) || Q[0];
+const curQ = () => getQ(S.id);
+const recOf = q => S.rec[q.id] || {};
+const isOk = q => recOf(q).state === 'ok';
+const isBad = q => recOf(q).state === 'bad';
+const isStar = q => !!recOf(q).star;
+const statusText = q => isOk(q) ? '已会' : isBad(q) ? '待复习' : '未练';
+const chapterQs = c => Q.filter(q => q.c === c);
+
+function saveState() {
+  S.last[curQ().c] = S.id;
+  S.tab = activeTab;
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(S)); } catch { storageOk = false; }
+}
+
+function patchRec(q, patch) {
+  S.rec[q.id] = { ...recOf(q), ...patch };
+  saveState();
+  updateHeaderStats();
+}
+
+function showToast(msg) {
+  const el = by('toast');
+  el.textContent = msg;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.textContent = ''; }, 1900);
+}
+
+/* Theme */
+let dark = false;
+try { dark = localStorage.getItem(THEME_KEY) === 'dark'; } catch {}
+function applyTheme() {
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  by('themeBtn').textContent = dark ? '☀️ 日间' : '🌙 夜间';
+}
+by('themeBtn').onclick = () => {
+  dark = !dark;
+  try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch {}
+  applyTheme();
+};
+
+function evBadge(ev) {
+  const cls = ev === '明' ? 'pill-l1' : ev === '疑' ? 'pill-l2' : '';
+  return `<span class="pill ${cls}">${EV_LABELS[ev]}</span>`;
+}
+function statusBadge(q) {
+  const cls = isOk(q) ? 'pill-ok' : isBad(q) ? 'pill-l2' : 'pill-l3';
+  return `<span class="pill st-pill ${cls}">${statusText(q)}</span>`;
+}
+
+function slideLocationText(q) {
+  return q.src.map(([p, ss]) => `p.${p}（${ss.join('、')}）`).join(' · ');
+}
+
+function buildQueue(keepCurrent = false) {
+  let base;
+  if (drillScope === 'chapter') base = chapterQs(curQ().c);
+  else if (drillScope === 'all9') base = Q.slice();
+  else if (drillScope === 'work') base = Q.filter(isWork);
+  else if (drillScope === 'ming') base = Q.filter(q => q.ev === '明');
+  else if (drillScope === 'newq') base = Q.filter(q => !recOf(q).state);
+  else if (drillScope === 'bad') base = Q.filter(isBad);
+  else if (drillScope === 'star') base = Q.filter(isStar);
+  else if (drillScope === 'ok') base = Q.filter(isOk);
+  else if (drillScope === 'search') base = Q.filter(q => searchIds.includes(q.id));
+  else base = chapterQs(curQ().c);
+
+  if (drillType) base = base.filter(q => q.ty === drillType);
+  if (drillEv) base = base.filter(q => q.ev === drillEv);
+
+  if (drillOrder === 'shuffle') {
+    const arr = base.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    queue = arr;
+  } else {
+    queue = base;
+  }
+  if (queue.length && (!keepCurrent || !queue.some(x => x.id === S.id))) {
+    S.id = queue[0].id;
+  }
+}
+
+function updateHeaderStats() {
+  const okN = Q.filter(isOk).length;
+  const starN = Q.filter(isStar).length;
+  by('overallPill').textContent = `已会 ${okN} / ${Q.length} 题`;
+  const fb = by('favQuickBtn');
+  fb.textContent = `⭐ 收藏 ${starN}`;
+  fb.classList.toggle('starred', starN > 0);
+}
+
+function switchTab(tab) {
+  activeTab = tab;
+  document.body.classList.toggle('practicing', tab === 'drill');
+  document.querySelectorAll('.nav-tab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === tab);
+  });
+  saveState();
+  renderAll();
+  window.scrollTo(0, 0);
+}
+
+function launchPool(scope, chNum = 0, targetId = '') {
+  drillScope = scope;
+  drillType = '';
+  drillEv = '';
+  if (chNum) {
+    S.id = targetId || S.last[chNum] || chapterQs(chNum)[0].id;
+  } else if (targetId) {
+    S.id = targetId;
+  }
+  buildQueue(!!targetId || scope === 'chapter');
+  if (!queue.length) {
+    showToast(`「${MODE_LABELS[scope] || scope}」当前暂无题目`);
+    return;
+  }
+  answerOpen = false;
+  switchTab('drill');
+}
+
+function openQuestion(id, keepScope = false) {
+  if (!keepScope) {
+    drillScope = 'chapter';
+    drillType = '';
+    drillEv = '';
+  }
+  S.id = id;
+  buildQueue(true);
+  answerOpen = false;
+  if (activeTab !== 'drill') switchTab('drill');
+  else {
+    saveState();
+    renderDrill();
+    window.scrollTo(0, 0);
+  }
+}
+
+function renderAll() {
+  updateHeaderStats();
+  by('drillDock').hidden = activeTab !== 'drill';
+  if (activeTab === 'overview') renderOverview();
+  else if (activeTab === 'drill') renderDrill();
+  else if (activeTab === 'syllabus') renderSyllabus();
+  else if (activeTab === 'atlas') renderAtlas();
+}
+
+/* ==================== TAB 1: OVERVIEW ==================== */
+const HERO_SVG = `<svg class="hero-art" viewBox="0 0 400 220" fill="none" aria-hidden="true"><defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.1" fill="#ffffff" opacity=".4"/></pattern></defs><rect width="400" height="220" fill="url(#dots)"/><circle cx="235" cy="115" r="95" stroke="#ffffff" stroke-opacity=".28" stroke-width="2"/><path d="M150 86v86q0 12 12 12h126q12 0 12-12V86M142 86h166" stroke="#ffffff" stroke-width="3"/><rect x="172" y="68" width="22" height="86" rx="5" fill="#fde68a"/><rect x="256" y="68" width="22" height="86" rx="5" fill="#c4b5fd"/><path d="M22 148h46q12 0 16-24t14 4t12 6t10-42t11 56h22M306 122h16l8-24 12 48 8-24h36" stroke="#7dd3fc" stroke-width="2.5"/></svg>`;
+
+function renderOverview() {
+  const okN = Q.filter(isOk).length;
+  const badN = Q.filter(isBad).length;
+  const starN = Q.filter(isStar).length;
+  const newN = Q.filter(q => !recOf(q).state).length;
+  const workN = Q.filter(isWork).length;
+  const mingN = Q.filter(q => q.ev === '明').length;
+  const pct = Math.round(okN / Q.length * 100);
+
+  const matrixRows = Ch.slice(1).map((o, idx) => {
+    const c = idx + 1;
+    const qs = chapterQs(c);
+    const done = qs.filter(isOk).length;
+    return `<tr>
+      <td class="tbl-ch">
+        <button class="tbl-link" onclick="launchPool('chapter',${c})">第 ${c} 章<br>${esc(o.t)}</button>
+        <div class="tbl-sub">${qs.length} 题 · 已会 ${done}/${qs.length}</div>
+      </td>
+      <td>${esc(o.b)}</td>
+      <td>${esc(o.m)}</td>
+      <td>${esc(o.g)}</td>
+      <td style="color:var(--muted)">${esc(o.h)}</td>
+    </tr>`;
+  }).join('');
+
+  const chCards = Ch.slice(1).map((o, idx) => {
+    const c = idx + 1;
+    const qs = chapterQs(c);
+    const done = qs.filter(isOk).length;
+    const ming = qs.filter(q => q.ev === '明').length;
+    const cpct = Math.round(done / qs.length * 100);
+    const extraBtns = IS_ONLINE
+      ? `<button onclick="atlasCh=${c};switchTab('atlas')">📄 课件定位</button>`
+      : buildLocalCardBtns(c, o);
+    return `<article class="card">
+      <div>
+        <div class="card-top">
+          <span class="ch-num">第 ${c} 章 · ${qs.length} 题</span>
+          <span class="pill pill-l1">🎙️ 录音明确 ${ming} 题</span>
+          <span class="ch-stat ${done === qs.length ? 'done' : ''}">${done}/${qs.length} (${cpct}%)</span>
+        </div>
+        <h3>${esc(o.t)}</h3>
+        <div class="card-tiers">
+          <div class="ct-row l1"><b>🔥 会背</b>${esc(o.b)}</div>
+          <div class="ct-row l2"><b>📐 会推算</b>${esc(o.m)}</div>
+          <div class="ct-row accent"><b>📈 会用图</b>${esc(o.g)}</div>
+          <div class="ct-row l3"><b>⏭️ 可后看</b>${esc(o.h)}</div>
+        </div>
+        <div class="mini-bar-wrap"><div class="mini-bar" style="width:${cpct}%"></div></div>
+      </div>
+      <div class="card-actions">
+        <button class="btn-primary" onclick="launchPool('chapter',${c})">🎯 开始试写</button>
+        <button onclick="jumpSyllabus(${c})">📖 分章重点</button>
+        ${extraBtns}
+      </div>
+    </article>`;
+  }).join('');
+
+  by('app').innerHTML = `
+    <section class="hero-banner">
+      ${HERO_SVG}
+      <div class="hero-eyebrow">国科大 · 电化学原理及应用B · 闭卷冲刺总控台${IS_ONLINE ? '（线上轻量版）' : '（本地完整版）'}</div>
+      <h2>九章老师划重点 · 闭卷试写与公式冲刺平台</h2>
+      <p class="hero-sub">严格继承全部 9 章老师划重点内容、76 道闭卷试写题（简答 / 问答 / 计算 / 作图）、165 处纯离线 HTML/CSS 公式、162 处课件页码定位与 52 处录音时间定位。先遮答试写，再拆卡点、换问法复测。</p>
+      <div class="hero-tags">
+        <span class="hero-tag hot">🕒 2027-01-08 10:25–12:05（100 min · 教二楼104 · 闭卷）</span>
+        <span class="hero-tag">📚 9 章 · 76 题闭卷主练习</span>
+        <span class="hero-tag">🧮 165 处离线公式 · 零 LaTeX 源码</span>
+        <span class="hero-tag">🎙️ 52 处录音定位 · 162 处课件页码</span>
+      </div>
+      <div class="prog-bar-wrap"><div class="prog-bar" style="width:${pct}%"></div></div>
+      <div class="prog-meta">
+        <span>总冲刺进度：已会 ${okN} / ${Q.length} 题（${pct}%） · 待复习 ${badN} · 收藏 ${starN} · 未练 ${newN}</span>
+        <span>${storageOk ? '进度与笔记自动保存在本机浏览器（独立存储键）' : '当前仅临时保存'}</span>
+      </div>
+      <div class="hero-actions">
+        <button class="hero-cta" onclick="launchPool('chapter',${curQ().c},'${curQ().id}')">🎯 继续逐题试写（第 ${curQ().c} 章 · ${curQ().id}）→</button>
+        <button class="hero-ghost" onclick="launchPool('work')">📝 专刷作业与例题（${workN}）</button>
+        <button class="hero-ghost" onclick="openSearch(0,'校误')">⚠️ 速查课件校误</button>
+      </div>
+    </section>
+
+    <div class="quick-tools">
+      <button class="tool-card l1" onclick="launchPool('ming')">
+        <strong>🎙️ 录音明确高频题（${mingN} 题）</strong>
+        <span>老师在课程概述录音中明确点名强调的核心题</span>
+      </button>
+      <button class="tool-card accent" onclick="launchPool('work')">
+        <strong>✍️ 作业 / 例题 / 思考题（${workN} 题）</strong>
+        <span>S37、S55、S58–60、S61、S49、S55、S66、EIS 两点题等</span>
+      </button>
+      <button class="tool-card warn" onclick="launchPool('bad')">
+        <strong>🔁 待复习 / 错题回炉（${badN} 题）</strong>
+        <span>标为待复习的题目与错因分类集中清零</span>
+      </button>
+      <button class="tool-card warn" onclick="launchPool('star')">
+        <strong>⭐ 我的收藏难题（${starN} 题）</strong>
+        <span>考前重点二刷的收藏卡点题单</span>
+      </button>
+      <button class="tool-card success" onclick="launchPool('newq')">
+        <strong>🆕 未练新题队列（${newN} 题）</strong>
+        <span>跳过已标记题目，直接推进剩余新题</span>
+      </button>
+      <button class="tool-card" onclick="launchPool('all9')">
+        <strong>📚 全九章贯通刷题（${Q.length} 题）</strong>
+        <span>1–9 章全量按序或随机乱序综合冲刺</span>
+      </button>
+    </div>
+
+    <section class="matrix-box ${matrixCollapsed ? 'matrix-collapsed' : ''}" id="matrixBox">
+      <div class="matrix-head">
+        <h3>📊 全 9 章「会背 / 会推算 / 会用图 / 可后看」冲刺分级总览表</h3>
+        <button onclick="matrixCollapsed=!matrixCollapsed;renderOverview()">${matrixCollapsed ? '📂 展开总览表' : '📁 收起总览表'}</button>
+      </div>
+      <div class="table-scroll">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>章节</th>
+              <th class="th-l1">🔥 01 会背</th>
+              <th class="th-l2">📐 02 会推算</th>
+              <th>📈 03 会用图</th>
+              <th class="th-l3">⏭️ 可后看</th>
+            </tr>
+          </thead>
+          <tbody>${matrixRows}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="section-title">
+      <span>📘 全 9 章冲刺卡片导航（第 1–9 章 · 点击直接开练）</span>
+      <span class="pill">共 ${Q.length} 题 · 165 公式</span>
+    </div>
+    <div class="grid">${chCards}</div>
+
+    <div class="extra-box">
+      <strong>📌 使用说明与口径提示：</strong>
+      <ul>
+        <li><b>三大依据徽章</b>：<span class="pill pill-l1">录音明确</span> 表示老师在课程概述录音中明确强调；<span class="pill">课件补充</span> 表示结合扫描课件例题/作业补充；<span class="pill pill-l2">听辨待核</span> 表示录音局部待核对，仍建议掌握课件对应内容。</li>
+        <li><b>手机端刷题体验</b>：进入「逐题试写」后，展开参考答案时底部固定操作栏始终可见可点（上一题 / 下一题 / 待复习 / 已会 / 收藏难题），无需来回翻滚页面。</li>
+        ${IS_ONLINE
+          ? '<li><b>隐私与版权隔离说明（线上版）</b>：本线上公开版仅包含纯离线网页文字、纯 HTML/CSS 公式与团队自绘曲线图，<strong>不包含任何老师原版 PDF、PPTX、扫描原页图片与课堂录音文件</strong>。原页缩放查看与录音时间戳跳转回放请在本地离线版使用。</li>'
+          : '<li><b>本地完整版功能</b>：支持 139 页课件原图缩放预览、直接打开分章原版 PDF、思考题 PPTX，以及 52 处录音时间戳精准跳转回放。所有数据与旧版 8 章网页及 Codex 版完全隔离。</li>'}
+      </ul>
+    </div>
+  `;
+}
+
+function jumpSyllabus(c) {
+  switchTab('syllabus');
+  setTimeout(() => {
+    const el = by('syl-ch-' + c);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 40);
+}
+
+/* ==================== TAB 2: DRILL / PRACTICE ==================== */
+function renderDrill() {
+  if (!queue.length) buildQueue(true);
+  const q = curQ();
+  const idx = queue.findIndex(x => x.id === q.id);
+  const o = Ch[q.c];
+  const r = recOf(q);
+
+  const chStrip = `<div class="ch-strip">
+    <button class="ch-chip ${drillScope === 'all9' ? 'active' : ''}" onclick="launchPool('all9')">全九章 (${Q.length})</button>
+    ${Ch.slice(1).map((ch, i) => {
+      const c = i + 1;
+      const isAct = drillScope === 'chapter' && q.c === c;
+      const done = chapterQs(c).filter(isOk).length;
+      return `<button class="ch-chip ${isAct ? 'active' : ''}" onclick="launchPool('chapter',${c})">${pad(c)} ${esc(ch.t.replace('电化学体系——', '').replace('电化学交流阻抗检测技术', '交流阻抗').replace('电化学腐蚀与防护', '腐蚀防护').replace('电化学技术与环境保护', '环保应用'))} (${done}/${chapterQs(c).length})</button>`;
+    }).join('')}
+  </div>`;
+
+  const filterBar = `<details class="filter-box" id="filterDetails">
+    <summary>
+      <span>⚙️ 筛选与题池：${MODE_LABELS[drillScope] || '当前题池'}（${queue.length} 题${drillType ? ' · ' + drillType : ''}${drillEv ? ' · ' + EV_LABELS[drillEv] : ''}）</span>
+      <span style="font-size:12px;color:var(--muted)">点此切换题池 / 题型 / 乱序 ▾</span>
+    </summary>
+    <div class="filter-grid">
+      <select id="fScope" aria-label="题池范围" onchange="onFilterChange()">
+        <option value="chapter" ${drillScope === 'chapter' ? 'selected' : ''}>本章全部（第${q.c}章）</option>
+        <option value="all9" ${drillScope === 'all9' ? 'selected' : ''}>全九章全部（${Q.length}）</option>
+        <option value="work" ${drillScope === 'work' ? 'selected' : ''}>作业与例题（${Q.filter(isWork).length}）</option>
+        <option value="ming" ${drillScope === 'ming' ? 'selected' : ''}>录音明确（${Q.filter(x => x.ev === '明').length}）</option>
+        <option value="newq" ${drillScope === 'newq' ? 'selected' : ''}>未练新题（${Q.filter(x => !recOf(x).state).length}）</option>
+        <option value="bad" ${drillScope === 'bad' ? 'selected' : ''}>待复习错题（${Q.filter(isBad).length}）</option>
+        <option value="star" ${drillScope === 'star' ? 'selected' : ''}>⭐ 收藏难题（${Q.filter(isStar).length}）</option>
+        <option value="ok" ${drillScope === 'ok' ? 'selected' : ''}>已会写（${Q.filter(isOk).length}）</option>
+      </select>
+      <select id="fType" aria-label="题型筛选" onchange="onFilterChange()">
+        <option value="" ${!drillType ? 'selected' : ''}>全部题型</option>
+        ${['简答', '问答', '计算', '作图'].map(t => `<option value="${t}" ${drillType === t ? 'selected' : ''}>${t}</option>`).join('')}
+      </select>
+      <select id="fEv" aria-label="依据筛选" onchange="onFilterChange()">
+        <option value="" ${!drillEv ? 'selected' : ''}>全部依据</option>
+        <option value="明" ${drillEv === '明' ? 'selected' : ''}>录音明确</option>
+        <option value="补" ${drillEv === '补' ? 'selected' : ''}>课件补充</option>
+        <option value="疑" ${drillEv === '疑' ? 'selected' : ''}>听辨待核</option>
+      </select>
+      <select id="fOrder" aria-label="题目顺序" onchange="onFilterChange()">
+        <option value="sorted" ${drillOrder === 'sorted' ? 'selected' : ''}>按章节顺序</option>
+        <option value="shuffle" ${drillOrder === 'shuffle' ? 'selected' : ''}>🔀 随机乱序</option>
+      </select>
+    </div>
+    <div class="filter-foot">
+      <span>当前第 ${q.c} 章：${esc(o.t)}</span>
+      <button onclick="openSearch(${q.c})">🔍 高级搜索 / 校误检索</button>
+    </div>
+  </details>`;
+
+  const chPool = chapterQs(q.c);
+  const briefBox = `<details class="ch-brief">
+    <summary>📌 第 ${q.c} 章重点导图与首轮快写（会背 / 会推算 / 会用图 · 6 项热身）▾</summary>
+    <div class="brief-grid">
+      <div class="brief-tile t1"><b>🔥 01 会背</b>${esc(o.b)}</div>
+      <div class="brief-tile t2"><b>📐 02 会推算</b>${esc(o.m)}</div>
+      <div class="brief-tile t3"><b>📈 03 会用图</b>${esc(o.g)}</div>
+    </div>
+    <div style="font-size:12.5px;color:var(--muted)">⏭️ 可后看：${esc(o.h)}（未提不等于不考）</div>
+    <div class="sec-route">
+      ${o.s.map((sName, i) => {
+        const firstInSec = chPool.find(x => x.s === i + 1);
+        return firstInSec
+          ? `<button class="sec-btn ${q.s === i + 1 ? 'active' : ''}" onclick="openQuestion('${firstInSec.id}')">${i + 1}. ${esc(sName)}</button>`
+          : '';
+      }).join('')}
+    </div>
+    <details class="warm-box">
+      <summary>⚡ 首轮快写热身（2 个定义 · 3 个补全 · 1 道起笔）</summary>
+      <ol>${o.pre.map((t, i) => `<li><b>${i < 2 ? '定义' : i === 5 ? '起笔' : '补全'}</b>：${esc(t)}</li>`).join('')}</ol>
+      <details style="margin-top:6px"><summary>核对六项答案</summary>
+        <ol>${o.res.map(t => `<li>${esc(t)}</li>`).join('')}</ol>
+      </details>
+    </details>
+  </details>`;
+
+  if (!queue.length) {
+    by('app').innerHTML = chStrip + filterBar + `<div class="card"><h3>当前筛选条件下没有匹配题目</h3><p style="color:var(--muted)">请调整上方题池或题型筛选。</p><div class="card-actions"><button class="btn-primary" onclick="launchPool('chapter',${q.c})">回到本章全部</button></div></div>`;
+    by('drillDock').innerHTML = '';
+    return;
+  }
+
+  const posNum = idx >= 0 ? idx + 1 : 1;
+  const pct = Math.round(posNum / queue.length * 100);
+
+  // Source bar (Local vs Online strictly separated!)
+  let srcBarHtml = '';
+  if (IS_ONLINE) {
+    srcBarHtml = `<div class="src-bar">
+      <span class="loc-tag loc-slide">📄 课件定位：第${q.c}章 ${esc(slideLocationText(q))}</span>
+      ${q.time !== '-' ? `<span class="loc-tag loc-audio">🎙️ 录音时间：${esc(timeRange(q))}（原图与录音请在本地版查看）</span>` : ''}
+      ${(q.t.includes('第一思考') || q.t.includes('第二思考')) ? `<span class="loc-tag">📎 思考题汇报 PPTX（请在本地版查看）</span>` : ''}
+    </div>`;
+  } else {
+    srcBarHtml = buildLocalSrcBar(q, o);
+  }
+
+  // Slide preview fold (Local shows thumbnails; Online shows pure text page list!)
+  let slideFoldHtml = '';
+  if (IS_ONLINE) {
+    slideFoldHtml = `<details class="card-fold">
+      <summary>📄 本题涉及课件页码明细（共 ${q.src.length} 页 · 原图仅保留于本地离线版）</summary>
+      <ul style="margin:8px 0 4px 20px;font-size:13.4px;color:var(--muted)">
+        ${q.src.map(([p, ss]) => `<li>第 ${q.c} 章 PDF 第 ${p} 页：幻灯片编号 ${esc(ss.join('、'))}</li>`).join('')}
+      </ul>
+    </details>`;
+  } else {
+    slideFoldHtml = buildLocalSlideFold(q);
+  }
+
+  const answerHtml = answerOpen ? buildAnswerInner(q, r) : '';
+
+  by('app').innerHTML = `
+    ${chStrip}
+    ${filterBar}
+    ${briefBox}
+    <div class="tracker">
+      <div class="tracker-top">
+        <span><b>第 ${posNum} / ${queue.length} 题</b> · ${MODE_LABELS[drillScope] || '题池'} · 第 ${q.c} 章《${esc(o.t)}》</span>
+        <span>本章已会 ${chPool.filter(isOk).length}/${chPool.length}</span>
+      </div>
+      <progress value="${posNum}" max="${queue.length}"></progress>
+    </div>
+
+    <article id="studyCard">
+      <div class="card-meta-row">
+        <div class="meta-left">
+          <span class="seq-badge">#${esc(q.id)}</span>
+          <span class="pill">${esc(secCode(q))}</span>
+          <span class="pill pill-accent">${esc(q.ty)}</span>
+          ${evBadge(q.ev)}
+          ${statusBadge(q)}
+        </div>
+        <button class="btn-star ${isStar(q) ? 'starred' : ''}" id="cardStarBtn" onclick="toggleStar()">
+          ${isStar(q) ? '★ 已收藏' : '☆ 收藏难题'}
+        </button>
+      </div>
+      <div class="q-sec-label">第 ${q.c} 章 · ${esc(secCode(q))} ${esc(o.s[q.s - 1] || '')}</div>
+      <h2 class="q-title">${esc(q.t)}</h2>
+      <div class="q-prompt">${q.qH}</div>
+      ${srcBarHtml}
+      ${slideFoldHtml}
+      <details class="card-fold" ${r.text ? 'open' : ''}>
+        <summary>✍️ 闭卷起笔 / 草稿记录（自动保存）</summary>
+        <textarea class="notes-area" id="draftInput" placeholder="先独立写下定义、核心方程、符号约定或第一步起笔，也可写在草稿纸上…" oninput="onDraftInput(this.value)">${esc(r.text || '')}</textarea>
+      </details>
+      <div class="reveal-row">
+        <button class="btn-primary reveal-btn" id="inlineRevealBtn" onclick="toggleAnswer()">
+          ${answerOpen ? '🙈 隐藏参考答案 ↑' : '📖 展开参考答案 ↓'}
+        </button>
+        <span style="font-size:12.8px;color:var(--muted)">先独立闭卷试写，再展开核对步骤与关键词</span>
+      </div>
+      <div id="answerArea" ${answerOpen ? '' : 'hidden'}>${answerHtml}</div>
+    </article>
+
+    <details class="tail-panel">
+      <summary>📋 第 ${q.c} 章录音依据与待核说明</summary>
+      <div class="ev-grid">
+        <div class="ev-card"><span class="pill pill-l1">录音明确</span><p>${esc(o.a)}</p></div>
+        <div class="ev-card"><span class="pill">课件 / 建议</span><p>${esc(o.d)}</p></div>
+        <div class="ev-card"><span class="pill pill-l2">听辨待核</span><p>${esc(o.u)}</p></div>
+      </div>
+    </details>
+
+    <details class="tail-panel">
+      <summary>📑 当前题单列表（共 ${queue.length} 题 · 点击直达）</summary>
+      <div class="q-list">
+        ${queue.map((x, i) => `<button class="q-row ${x.id === q.id ? 'selected' : ''}" onclick="openQuestion('${x.id}',true)">
+          <span class="seq-badge">${pad(i + 1)}</span>
+          <span class="pill">${esc(x.ty)}</span>
+          <div class="q-row-main">
+            <span class="q-row-title">${isStar(x) ? '★ ' : ''}${esc(x.t)}</span>
+            <span class="q-row-sub">${esc(secCode(x))} · ${esc(timeRange(x))} · p.${x.src[0][0]}</span>
+          </div>
+          ${statusBadge(x)}
+        </button>`).join('')}
+      </div>
+    </details>
+    <div class="keys-hint">快捷键：Space 展开/隐藏答案 · 1 待复习 · 2 已会 · S 收藏难题 · ← / → 上下题 · / 搜索</div>
+  `;
+
+  renderDock(q, posNum);
+}
+
+function buildAnswerInner(q, r) {
+  const figHtml = q.fig
+    ? `<div class="fig-box"><img src="${esc(q.fig)}" alt="恒电流氧化过程 φ-t 曲线"><small>团队自绘曲线：恒电流氧化过程 φ–t 曲线（t→τ 时表面 R 耗尽，电势向正方向陡升）</small></div>`
+    : '';
+  const longHtml = q.longH
+    ? `<details class="card-fold" style="margin-top:12px"><summary>🔬 拆开推导与验算细节</summary><div class="answer-body" style="margin-top:8px">${q.longH}</div></details>`
+    : '';
+  return `<div class="answer-box">
+    <h3>📝 手写参考答案与步骤</h3>
+    <div class="answer-body">${q.aH}</div>
+    ${figHtml}
+    <div class="key-box"><b>🎯 自评关键词：</b>${esc(q.k)}</div>
+    ${longHtml}
+    <div class="variant-box">
+      <div class="v-head">🔄 换问法复测（检验是否真正吃透）</div>
+      <div class="v-q">${esc(q.v)}</div>
+      <details><summary>核对变式答案</summary><div class="answer-body variant-ans">${q.rH}</div></details>
+    </div>
+    <div class="err-panel">
+      <div class="err-row">
+        <label for="whySelect">📌 错因分类：</label>
+        <select id="whySelect" onchange="onWhyChange(this.value)">
+          ${ERR_REASONS.map(x => `<option value="${esc(x)}" ${(r.why || '未记录') === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}
+        </select>
+        <span style="font-size:12px;color:var(--muted);font-weight:500">自动保存到本机</span>
+      </div>
+      <textarea class="notes-area" id="errNoteInput" style="min-height:66px;margin-top:2px" placeholder="记录本题易错点、符号坑或个人记忆口诀（自动保存）…" oninput="onErrNoteInput(this.value)">${esc(r.note || '')}</textarea>
+    </div>
+  </div>`;
+}
+
+function renderDock(q, posNum) {
+  const dock = by('drillDock');
+  dock.hidden = false;
+  const idx = queue.findIndex(x => x.id === q.id);
+  const prevDisabled = idx <= 0 ? 'disabled' : '';
+  const isLast = idx >= queue.length - 1;
+  const nextLabel = !isLast ? '下一题 →' : (drillScope === 'chapter' && q.c < 9 ? `下一章 (第${q.c + 1}章) →` : '本轮小结 →');
+  const starCls = isStar(q) ? 'btn-star starred' : 'btn-star';
+  const starTxt = isStar(q) ? '★ 已收藏' : '☆ 收藏难题';
+
+  if (!answerOpen) {
+    dock.innerHTML = `<div class="dock-inner">
+      <div class="dock-row">
+        <button id="dockPrev" onclick="stepQ(-1)" ${prevDisabled}>← 上一题</button>
+        <button id="dockReveal" class="btn-primary dock-grow" onclick="toggleAnswer()">📖 展开参考答案</button>
+        <button id="dockStar" class="${starCls}" onclick="toggleStar()">${starTxt}</button>
+        <button id="dockNext" onclick="stepQ(1)">${nextLabel}</button>
+      </div>
+    </div>`;
+  } else {
+    dock.innerHTML = `<div class="dock-inner">
+      <div class="dock-grades">
+        <button id="dockBad" class="${isBad(q) ? 'btn-warn' : ''}" onclick="rateQ('bad')">🔁 待复习</button>
+        <button id="dockOk" class="${isOk(q) ? 'btn-ok' : ''}" onclick="rateQ('ok')">✅ 已会写</button>
+        <button id="dockStar" class="${starCls}" onclick="toggleStar()">${starTxt}</button>
+      </div>
+      <div class="dock-nav">
+        <button id="dockPrev" onclick="stepQ(-1)" ${prevDisabled}>← 上一题</button>
+        <span class="dock-pos">第 ${posNum} / ${queue.length} 题 · 第${q.c}章</span>
+        <button id="dockNext" class="btn-primary" onclick="stepQ(1)">${nextLabel}</button>
+      </div>
+    </div>`;
+  }
+}
+
+function onFilterChange() {
+  drillScope = by('fScope').value;
+  drillType = by('fType').value;
+  drillEv = by('fEv').value;
+  drillOrder = by('fOrder').value;
+  buildQueue(false);
+  answerOpen = false;
+  saveState();
+  renderDrill();
+}
+
+function toggleAnswer() {
+  answerOpen = !answerOpen;
+  const q = curQ();
+  const area = by('answerArea');
+  const btn = by('inlineRevealBtn');
+  if (answerOpen) {
+    area.innerHTML = buildAnswerInner(q, recOf(q));
+    area.hidden = false;
+    if (btn) btn.textContent = '🙈 隐藏参考答案 ↑';
+  } else {
+    area.hidden = true;
+    if (btn) btn.textContent = '📖 展开参考答案 ↓';
+  }
+  const posNum = Math.max(1, queue.findIndex(x => x.id === q.id) + 1);
+  renderDock(q, posNum);
+}
+
+function toggleStar() {
+  const q = curQ();
+  const next = !isStar(q);
+  patchRec(q, { star: next });
+  showToast(next ? '⭐ 已加入收藏难题' : '已取消收藏');
+  const cardBtn = by('cardStarBtn');
+  if (cardBtn) {
+    cardBtn.textContent = next ? '★ 已收藏' : '☆ 收藏难题';
+    cardBtn.classList.toggle('starred', next);
+  }
+  const dockStar = by('dockStar');
+  if (dockStar) {
+    dockStar.textContent = next ? '★ 已收藏' : '☆ 收藏难题';
+    dockStar.classList.toggle('starred', next);
+  }
+}
+
+function rateQ(state) {
+  const q = curQ();
+  patchRec(q, { state });
+  if (state === 'bad' && !answerOpen) {
+    answerOpen = true;
+    renderDrill();
+  } else {
+    const posNum = Math.max(1, queue.findIndex(x => x.id === q.id) + 1);
+    // Update status badge on card without resetting scroll
+    const stEl = document.querySelector('#studyCard .st-pill');
+    if (stEl) {
+      stEl.textContent = statusText(q);
+      stEl.className = 'pill st-pill ' + (isOk(q) ? 'pill-ok' : isBad(q) ? 'pill-l2' : 'pill-l3');
+    }
+    renderDock(q, posNum);
+  }
+  showToast(state === 'ok' ? '✅ 已标记为会写' : '🔁 已加入待复习，可在下方记录错因');
+}
+
+function onDraftInput(val) { patchRec(curQ(), { text: val }); }
+function onWhyChange(val) { patchRec(curQ(), { why: val }); showToast('已保存错因：' + val); }
+function onErrNoteInput(val) { patchRec(curQ(), { note: val }); }
+
+function stepQ(delta) {
+  const q = curQ();
+  const idx = queue.findIndex(x => x.id === q.id);
+  const target = queue[idx + delta];
+  if (target) {
+    S.id = target.id;
+    answerOpen = false;
+    saveState();
+    renderDrill();
+    window.scrollTo(0, 0);
+    return;
+  }
+  if (delta > 0 && drillScope === 'chapter' && q.c < 9) {
+    launchPool('chapter', q.c + 1);
+    showToast(`已进入第 ${q.c + 1} 章`);
+    return;
+  }
+  if (delta > 0) {
+    // Round summary
+    const okC = queue.filter(isOk).length;
+    const badC = queue.filter(isBad).length;
+    const newC = queue.filter(x => !recOf(x).state).length;
+    by('drillDock').hidden = true;
+    by('app').innerHTML = `<section class="card" style="max-width:780px;margin:20px auto;text-align:center;padding:28px">
+      <h2 style="color:var(--primary);margin-bottom:8px">🎉 本轮冲刺小结</h2>
+      <p style="color:var(--muted);margin-bottom:16px">本轮共 ${queue.length} 题 · ✅ 已会 ${okC} · 🔁 待复习 ${badC} · 🆕 未练 ${newC}</p>
+      <div class="card-actions" style="justify-content:center;border-top:none">
+        <button class="btn-primary" onclick="launchPool('bad')">🔁 立刻回炉待复习</button>
+        <button class="btn-soft" onclick="launchPool('star')">⭐ 刷收藏难题</button>
+        <button onclick="launchPool('newq')">🆕 继续未练新题</button>
+        <button onclick="switchTab('overview')">🏠 返回冲刺总览</button>
+      </div>
+    </section>`;
+    window.scrollTo(0, 0);
+  }
+}
+
+/* ==================== TAB 3: SYLLABUS ==================== */
+function renderSyllabus() {
+  const navBar = `<div class="ch-strip" style="margin-bottom:14px">
+    ${Ch.slice(1).map((_, i) => `<button class="ch-chip" onclick="by('syl-ch-${i + 1}').scrollIntoView({behavior:'smooth'})">第 ${i + 1} 章</button>`).join('')}
+    <button class="ch-chip active" onclick="launchPool('work')">✍️ 专刷作业与例题</button>
+    <button class="ch-chip" onclick="openSearch(0,'校误')">⚠️ 看校误</button>
+  </div>`;
+
+  const sections = Ch.slice(1).map((o, idx) => {
+    const c = idx + 1;
+    const qs = chapterQs(c);
+    const done = qs.filter(isOk).length;
+    return `<section class="ch-section" id="syl-ch-${c}">
+      <div class="ch-section-head">
+        <div>
+          <h2>${pad(c)}　第${NUMS[c]}章　${esc(o.t)}</h2>
+          <div style="font-size:12.6px;color:var(--muted);margin-top:3px">共 ${qs.length} 题 · 已会 ${done}/${qs.length} · 课件 ${o.n} 页</div>
+        </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap">
+          <button class="btn-primary" onclick="launchPool('chapter',${c})">🎯 开始本章试写 →</button>
+          ${IS_ONLINE ? '' : buildLocalSyllabusPdfBtn(o)}
+        </div>
+      </div>
+      <div class="brief-grid">
+        <div class="brief-tile t1"><b>🔥 01 会背</b>${esc(o.b)}</div>
+        <div class="brief-tile t2"><b>📐 02 会推算</b>${esc(o.m)}</div>
+        <div class="brief-tile t3"><b>📈 03 会用图</b>${esc(o.g)}</div>
+      </div>
+      <div style="font-size:12.6px;color:var(--muted);margin:6px 0 10px">⏭️ 可后看：${esc(o.h)}</div>
+      <div class="ev-grid">
+        <div class="ev-card"><span class="pill pill-l1">录音明确</span><p>${esc(o.a)}</p></div>
+        <div class="ev-card"><span class="pill">课件 / 建议</span><p>${esc(o.d)}</p></div>
+        <div class="ev-card"><span class="pill pill-l2">听辨待核</span><p>${esc(o.u)}</p></div>
+      </div>
+      <div class="sec-tags">${o.s.map((sName, j) => `<span class="pill">${j + 1}. ${esc(sName)}</span>`).join('')}</div>
+      <div class="q-list">
+        ${qs.map(q => `<button class="q-row" onclick="openQuestion('${q.id}')">
+          ${evBadge(q.ev)}
+          <span class="pill pill-accent">${esc(q.ty)}</span>
+          <div class="q-row-main">
+            <span class="q-row-title">${isStar(q) ? '★ ' : ''}${esc(q.t)}</span>
+            <span class="q-row-sub">${esc(secCode(q))} · ${q.time !== '-' ? '🎙️ ' + esc(timeRange(q)) : '课件补充'} · 📄 ${esc(slideLocationText(q))}</span>
+          </div>
+          ${statusBadge(q)}
+        </button>`).join('')}
+      </div>
+    </section>`;
+  }).join('');
+
+  by('app').innerHTML = `
+    <div class="section-title" style="margin-top:6px">
+      <span>📖 九章老师划重点总览与全 76 题目录</span>
+      <span class="pill">点击任意题目直接进入闭卷试写</span>
+    </div>
+    ${navBar}
+    ${sections}
+  `;
+}
+
+/* ==================== TAB 4: ATLAS / SLIDE LOCATION ==================== */
+function renderAtlas() {
+  const chTabs = `<div class="ch-strip" style="margin-bottom:14px">
+    ${Ch.slice(1).map((o, i) => `<button class="ch-chip ${atlasCh === i + 1 ? 'active' : ''}" onclick="atlasCh=${i + 1};renderAtlas()">第 ${i + 1} 章 · ${esc(o.t.replace('电化学体系——', '').slice(0, 8))} (${o.n}页)</button>`).join('')}
+  </div>`;
+  const o = Ch[atlasCh];
+  const qs = chapterQs(atlasCh);
+
+  if (IS_ONLINE) {
+    const rows = qs.map(q => `<tr>
+      <td><button class="tbl-link" onclick="openQuestion('${q.id}')">${esc(q.id)} ${esc(q.t)}</button><div class="tbl-sub">${esc(secCode(q))} · ${esc(q.ty)}</div></td>
+      <td>${evBadge(q.ev)}</td>
+      <td>📄 第${q.c}章 ${esc(slideLocationText(q))}</td>
+      <td>${q.time !== '-' ? '🎙️ ' + esc(timeRange(q)) : '<span style="color:var(--muted)">课件补充</span>'}</td>
+    </tr>`).join('');
+
+    by('app').innerHTML = `
+      <div class="section-title" style="margin-top:6px">
+        <span>📄 课件页码与录音时间戳定位索引（线上安全版）</span>
+        <span class="pill">共 162 处课件定位 · 52 处录音定位</span>
+      </div>
+      <div class="extra-box" style="margin:0 0 14px">
+        <strong>🔒 线上公开版说明：</strong> 为保护老师课件版权与课堂录音隐私，线上版不托管原版 PDF、PPTX、139 页扫描原图及课堂录音文件，仅提供精确的章节页码与录音时间定位；如需浏览原图缩放或点击播放录音片段，请打开本地离线版。
+      </div>
+      ${chTabs}
+      <section class="matrix-box">
+        <div class="matrix-head">
+          <h3>第 ${atlasCh} 章 · ${esc(o.t)}（原课件共 ${o.n} 页 · ${qs.length} 题）</h3>
+          <button class="btn-primary" onclick="launchPool('chapter',${atlasCh})">🎯 试写本章 →</button>
+        </div>
+        <div class="table-scroll">
+          <table class="matrix">
+            <thead><tr><th>题目（点击直接练习）</th><th>依据</th><th>课件页码与 S 编号定位</th><th>录音时间区间</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      </section>
+    `;
+  } else {
+    by('app').innerHTML = buildLocalAtlasHtml(atlasCh, chTabs, o, qs);
+  }
+}
+
+/* ==================== SEARCH MODAL ==================== */
+let foundList = [];
+function openSearch(ch = 0, keyword = '') {
+  by('searchInput').value = keyword;
+  by('sCh').innerHTML = '<option value="0">全九章</option>' + Ch.slice(1).map((o, i) => `<option value="${i + 1}">第${i + 1}章 · ${esc(o.t)}</option>`).join('');
+  by('sCh').value = String(ch);
+  by('sTy').value = '';
+  by('sEv').value = '';
+  runSearch();
+  by('searchModal').showModal();
+  by('searchInput').focus();
+}
+
+function runSearch() {
+  const words = by('searchInput').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const c = +by('sCh').value;
+  const ty = by('sTy').value;
+  const ev = by('sEv').value;
+  foundList = Q.filter(q => {
+    if (c && q.c !== c) return false;
+    if (ty && q.ty !== ty) return false;
+    if (ev && q.ev !== ev) return false;
+    if (!words.length) return true;
+    const r = recOf(q);
+    const hay = [q.id, q.t, q.q, q.aTxt, q.k, q.v, q.rTxt, Ch[q.c].t, Ch[q.c].s[q.s - 1], secCode(q), q.src.flat(2).join(' '), r.why || '', r.text || '', r.note || ''].join(' ').toLowerCase();
+    return words.every(w => hay.includes(w));
+  });
+  by('searchResults').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <b>匹配到 ${foundList.length} 道题</b>
+      <button class="btn-primary" onclick="practiceSearch()" ${foundList.length ? '' : 'disabled'}>练习全部结果 →</button>
+    </div>
+    <div class="q-list">
+      ${foundList.map(q => `<button class="q-row" onclick="practiceSearch('${q.id}')">
+        <span class="seq-badge">${esc(q.id)}</span>
+        <span class="pill">${esc(q.ty)}</span>
+        <div class="q-row-main">
+          <span class="q-row-title">${isStar(q) ? '★ ' : ''}${esc(q.t)}</span>
+          <span class="q-row-sub">第${q.c}章 · ${esc(slideLocationText(q))}</span>
+        </div>
+        ${statusBadge(q)}
+      </button>`).join('') || '<p style="color:var(--muted);padding:12px 0">没有找到匹配题目，请换个关键词试试。</p>'}
+    </div>
+  `;
+}
+
+function practiceSearch(targetId = '') {
+  by('searchModal').close();
+  if (!foundList.length) return;
+  searchIds = foundList.map(q => q.id);
+  drillScope = 'search';
+  drillType = '';
+  drillEv = '';
+  S.id = targetId || foundList[0].id;
+  buildQueue(true);
+  answerOpen = false;
+  switchTab('drill');
+}
+
+/* ==================== LOCAL MEDIA HOOKS (INJECTED ONLY IN LOCAL BUILD) ==================== */
+
+
+/* ==================== KEYBOARD & INIT ==================== */
+document.addEventListener('keydown', e => {
+  if (document.querySelector('dialog[open]') || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  if (e.key === '/') { e.preventDefault(); openSearch(); return; }
+  if (activeTab !== 'drill') return;
+  if (e.key === ' ') { e.preventDefault(); toggleAnswer(); }
+  else if (e.key === 'ArrowRight') { stepQ(1); }
+  else if (e.key === 'ArrowLeft') { stepQ(-1); }
+  else if (e.key === '1') { rateQ('bad'); }
+  else if (e.key === '2') { rateQ('ok'); }
+  else if (e.key === 's' || e.key === 'S') { toggleStar(); }
+});
+
+by('favQuickBtn').onclick = () => launchPool('star');
+by('searchBtn').onclick = () => openSearch();
+document.querySelectorAll('.nav-tab').forEach(btn => {
+  btn.onclick = () => switchTab(btn.dataset.tab);
+});
+
+applyTheme();
+buildQueue(true);
+document.body.classList.toggle('practicing', activeTab === 'drill');
+document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === activeTab));
+renderAll();
+
+</script>
+</body>
+</html>
